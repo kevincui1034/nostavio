@@ -1,0 +1,95 @@
+/* The windowed list: a scroll box, a sizer as tall as every row, rows placed by transform.
+   Flat (no 3D anywhere near it). The manifest's row finish: hover tints, the open row is a
+   paper card with the cobalt needle. */
+
+.scroller {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 8px;
+  contain: strict;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 45, 59, 0.2) transparent;
+}
+
+.scroller:focus {
+  outline: none;
+}
+
+.sizer {
+  position: relative;
+  margin: 6px 0 14px;
+}
+
+.row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 64px;
+  padding: 0 12px;
+  border-radius: 14px;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    background-color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+
+/* The open row's needle: grows from the centre of the left edge. */
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--cobalt);
+  transform: scaleY(0);
+  transition: transform 420ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: rgba(251, 250, 245, 0.6);
+  }
+
+  .row:hover > * {
+    transform: translateX(3px);
+  }
+}
+
+.row[aria-selected="true"] {
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+
+.row[aria-selected="true"]::before {
+  transform: scaleY(1);
+}
+
+.row[aria-selected="true"] > * {
+  transform: translateX(3px);
+}
+
+/* The keyboard's row: a visible ring while the list has focus. */
+.scroller[data-focus]:focus-visible .row[data-active] {
+  box-shadow:
+    inset 0 0 0 2px var(--cobalt),
+    0 0 0 0 transparent;
+}
+
+.scroller[data-focus]:focus-visible .row[data-active][aria-selected="true"] {
+  box-shadow:
+    inset 0 0 0 2px var(--cobalt),
+    var(--shadow-card);
+}
+
+/* Refetching after the catalog changed: the old row stays, a little quieter. */
+.row[data-stale] > * {
+  opacity: 0.7;
+}

@@ -1,0 +1,125 @@
+/* Flight deck view (forked from the website's flightdeck.module.css). The top bar and the
+   tokens moved to the shell (shell/top-bar, theme/surfaces.css); this is the body: manifest
+   rail | stage, the dossier layer and the launch pad host. Owned by area 1 (Deck live). */
+
+.root {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: 0;
+  transition: grid-template-columns var(--hand-over) var(--ease-out);
+}
+
+/* The rail keeps its full width while its column grows or shrinks, so nothing inside reflows. */
+.rail {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  width: var(--rail);
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(251, 250, 245, 0.42), rgba(251, 250, 245, 0.26));
+  transition:
+    transform var(--hand-over) var(--ease-out),
+    opacity 420ms ease 120ms,
+    visibility 0s linear 0s;
+}
+
+/* First run (and nothing loaded yet, data-bare): no rail; the stage (and the empty chart)
+   fills the width. */
+.root[data-first-run],
+.root[data-bare] {
+  grid-template-columns: 0px minmax(0, 1fr);
+}
+
+.root[data-first-run] .rail,
+.root[data-bare] .rail {
+  transform: translate3d(-100%, 0, 0);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform var(--hand-over) var(--ease-out),
+    opacity 300ms ease,
+    visibility 0s linear var(--hand-over);
+}
+
+.rail > * {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+/* No overflow, filter or opacity here: the chart and the dossier deck are real 3D,
+   and the deck rises well above its own box. The shell root clips at the viewport. */
+.stage {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+.chart {
+  position: absolute;
+  inset: 0;
+}
+
+.dossier {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  min-height: 0;
+  outline: none;
+}
+
+.dossier > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Launch pad host: one element in every state (data-pad). */
+.pad {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  padding: 32px var(--side);
+  pointer-events: none;
+  background: rgba(220, 236, 243, 0);
+  transition: background-color 320ms var(--ease-out);
+}
+
+.pad > * {
+  width: min(560px, 100%);
+  pointer-events: auto;
+}
+
+.pad[data-pad="overlay"] {
+  pointer-events: auto;
+  background: rgba(220, 236, 243, 0.5);
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .rail,
+  .root[data-first-run] .rail,
+  .root[data-bare] .rail,
+  .pad {
+    transition: none;
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "window",
+  "description": "The Nostavio windows (main and takeover): the bridge commands and host events, nothing else. No filesystem, shell, dialog or opener permission reaches the page; those run in Rust behind the commands.",
+  "local": true,
+  "windows": ["main", "takeover-*"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-host-call",
+    "allow-host-state",
+    "allow-host-list",
+    "allow-host-switch",
+    "allow-host-forget",
+    "allow-host-pair",
+    "allow-host-pair-cancel",
+    "allow-pick-file",
+    "allow-open-pdf",
+    "allow-open-path",
+    "allow-open-url",
+    "allow-term-attach",
+    "allow-term-detach",
+    "allow-takeover-open",
+    "allow-takeover-frames"
+  ]
+}

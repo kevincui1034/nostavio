@@ -1,0 +1,83 @@
+/* No chat open: one centred column on the stage. The serif line, the agents found, `New chat`. */
+
+.stage {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.fig {
+  position: absolute;
+  top: 1.9rem;
+  right: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.column {
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  width: min(680px, 100%);
+  margin: auto;
+  padding: 4.5rem var(--chat-pad, 2rem) 2.5rem;
+  box-sizing: border-box;
+}
+
+.intro {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.eyebrow,
+.sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 3.6vw, 3rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.found {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  column-gap: 1rem;
+  padding: 0.9rem 0;
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line);
+}
+
+.foundLabel,
+.foundLine,
+.down {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.foundLine {
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}

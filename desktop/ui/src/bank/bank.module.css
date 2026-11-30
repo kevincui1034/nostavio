@@ -1,0 +1,92 @@
+/* The Bank (area 3): the dossier's two-column stage. The pile's geometry is tuned for six
+   sheets: a shorter step than the dossier's four (--rise / --depth), and head room so the back
+   tab clears the FIG. annotation at 1440 × 900 and 1100 × 700. */
+
+.left {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.name {
+  margin: 0.15rem 0 0;
+  max-width: 100%;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.name[data-empty] {
+  color: var(--ink-soft);
+}
+
+.counts {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The pile (deck/pile) reads these. Nothing here may flatten its 3D: no overflow, opacity,
+   filter, mask, clip-path or isolation on this wrapper. */
+.right {
+  min-width: 0;
+  --tab-h: 34px;
+  --tab-gap: 6px;
+  --tab-pad: 0.72rem;
+  --rise: 24px;
+  --depth: 70px;
+  --head: 138px;
+  --sheet-h: clamp(330px, calc(100dvh - var(--bar) - 17.5rem), 560px);
+}
+
+@media (max-width: 1279px) {
+  .right {
+    --tab-gap: 6px;
+    --tab-pad: 0.62rem;
+  }
+}
+
+@media (max-height: 760px) {
+  .right {
+    --rise: 20px;
+    --depth: 56px;
+    --head: 120px;
+    /* shorter, so the centred pile drops clear of the FIG. annotation's rule */
+    --sheet-h: clamp(300px, calc(100dvh - var(--bar) - 17.5rem), 520px);
+  }
+}
+
+/* Round 3 (G): seven sheets with FORMS. The tabs tighten (gap, padding, tracking) so the last
+   one stays on its sheet at 1440 × 900 and 1100 × 700. */
+.right {
+  --tab-gap: 4px;
+  --tab-pad: 0.56rem;
+}
+
+.right [role="tab"] {
+  gap: 0.4rem;
+  letter-spacing: 0.12em;
+}
+
+@media (max-width: 1279px) {
+  .right {
+    --tab-gap: 3px;
+    --tab-pad: 0.46rem;
+  }
+
+  .right [role="tab"] {
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+}

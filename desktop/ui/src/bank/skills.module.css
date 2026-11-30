@@ -1,0 +1,321 @@
+/* Bank › Skills (area 3). */
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-bottom: 0.5rem;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- */
+/* Add a skill                                                       */
+/* ---------------------------------------------------------------- */
+
+.add {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.75rem;
+  padding: 0 0.3rem 0 0.85rem;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 240ms ease;
+}
+
+.field:focus-within {
+  box-shadow:
+    inset 0 0 0 1px rgba(52, 91, 243, 0.7),
+    0 0 0 3px rgba(52, 91, 243, 0.1);
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.92rem;
+  caret-color: var(--cobalt);
+}
+
+.input::placeholder {
+  color: var(--ink-muted);
+}
+
+.cats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cat {
+  height: 1.75rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.cat:hover:not([aria-checked="true"]) {
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.cat[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+/* Pre-selected from what is typed (not picked): the same ink, a dashed edge says "guessed". */
+.catGuess[aria-checked="true"] {
+  border-style: dashed;
+  border-color: var(--ivory);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.cat:focus-visible,
+.chip:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- */
+/* TO CONFIRM band                                                   */
+/* ---------------------------------------------------------------- */
+
+.band {
+  margin-top: 1.1rem;
+  padding: 0.75rem 0.85rem 0.35rem;
+  border: 1px solid rgba(21, 45, 59, 0.12);
+  border-radius: 12px;
+  background: rgba(223, 232, 106, 0.2);
+  box-shadow: inset 3px 0 0 var(--citron);
+}
+
+.bandHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.1rem;
+}
+
+.bandAll {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  margin-left: auto;
+}
+
+.ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bandCount {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--citron);
+  box-shadow: inset 0 0 0 1px rgba(21, 45, 59, 0.2);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--ink);
+}
+
+.proposals {
+  display: grid;
+  margin: 0.35rem 0 0;
+  padding: 0;
+}
+
+.proposal {
+  display: grid;
+  grid-template-columns: minmax(6rem, 0.9fr) minmax(0, 1.1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 2.6rem;
+  border-top: 1px solid rgba(21, 45, 59, 0.1);
+}
+
+.proposal:first-child {
+  border-top: 0;
+}
+
+.proposalName {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.proposalFrom {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.proposalActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.error {
+  margin-top: 0.75rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Groups                                                            */
+/* ---------------------------------------------------------------- */
+
+.groups {
+  display: grid;
+  gap: 1.05rem;
+  margin-top: 1.3rem;
+}
+
+.group {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.groupHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 1.85rem;
+  padding: 0 0.65rem 0 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fffefa;
+  color: var(--ink);
+  font-size: 0.82rem;
+  white-space: nowrap;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.chip:hover {
+  border-color: var(--line-strong);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 0.5px var(--ink);
+}
+
+.mark {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  animation: detailIn 240ms var(--ease-out);
+}
+
+@keyframes detailIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.detailRows {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+
+.detailRows div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.detailRows dt {
+  min-width: 2.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.detailRows dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.none {
+  color: var(--ink-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detail {
+    animation: none;
+  }
+}

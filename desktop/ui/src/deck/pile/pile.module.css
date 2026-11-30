@@ -1,0 +1,236 @@
+/* The pile (extracted from the website's dossier deck; any number of sheets).
+ *
+ * The parent may set: --sheet-h (sheet height), --rise / --depth (slot step, default
+ * 40px / 120px), --head (room above the front sheet for the back tabs), --tab-h, and
+ * (added for the Bank's six sheets) --tab-gap (px between tabs, default 30) and --tab-pad
+ * (a tab's side padding, default 0.95rem).
+ *
+ * 3D rule: nothing between .deck (perspective) and .slot may carry overflow, opacity,
+ * filter, mask, clip-path or isolation — those flatten the stack. Each .paper clips itself.
+ */
+
+.deck {
+  --_rise: var(--rise, 40px);
+  --_depth: var(--depth, 120px);
+  --_head: var(--head, 116px);
+  position: relative;
+  min-width: 0;
+  padding-top: var(--_head);
+  perspective: 1800px;
+  /* the eye sits level with the front sheet's top edge: back sheets rise as a staircase */
+  perspective-origin: 50% var(--_head);
+}
+
+.pile {
+  --tx: 0;
+  --ty: 0;
+  position: relative;
+  height: var(--sheet-h, 460px);
+  transform-style: preserve-3d;
+  transform-origin: 50% 40% calc(var(--_depth) * -1);
+  transform: rotateX(calc(var(--ty) * -2.5deg)) rotateY(calc(var(--tx) * 2.5deg));
+}
+
+.slot {
+  --veil: 0;
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, calc(var(--k) * var(--_rise) * -1), calc(var(--k) * var(--_depth) * -1));
+  translate: 0 0;
+  transition: translate 420ms var(--ease-out);
+  animation: enter 800ms var(--ease-out) var(--enter, 0ms) backwards;
+}
+
+.slot[data-k="1"] {
+  --veil: 0.04;
+}
+
+.slot[data-k="2"] {
+  --veil: 0.09;
+}
+
+.slot[data-k="3"] {
+  --veil: 0.13;
+}
+
+.slot[data-k="4"],
+.slot[data-k="5"] {
+  --veil: 0.16;
+}
+
+.slot:not([data-front]) {
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .slot:not([data-front]):hover {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes enterFlat {
+  from {
+    opacity: 0;
+    transform: translate(0, 42vh) scale(0.9) rotate(-2deg);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 60vh, -400px) rotateX(-35deg);
+  }
+}
+
+/* Folder tab */
+
+.tab {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% - 1px);
+  left: var(--tab-x, calc(1.25rem + var(--i) * 7.4rem));
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: var(--tab-h, 34px);
+  padding: 1px var(--tab-pad, 0.95rem) 0;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--paper);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  transition: color 300ms var(--ease-out);
+}
+
+.slot[data-front] .tab {
+  color: var(--ink);
+}
+
+.tab:hover {
+  color: var(--ink);
+}
+
+.tabCount {
+  font-variant-numeric: tabular-nums;
+  color: var(--cobalt-deep);
+}
+
+/* Extends the hit area without changing the look. */
+.tab::before {
+  content: "";
+  position: absolute;
+  inset: -6px -3px -6px;
+}
+
+/* Paper */
+
+.paper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: clip;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffefa 0, var(--paper) 140px);
+  box-shadow: var(--shadow-sheet);
+}
+
+/* Ink veil on back sheets (leaf pseudo-elements, so the stack stays 3D). */
+.paper::after,
+.tab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  background: var(--ink);
+  opacity: var(--veil);
+  pointer-events: none;
+  transition: opacity 720ms var(--ease-out);
+}
+
+.tab::after {
+  inset: -1px -1px 0;
+}
+
+/* Sheet body: the sheets' roots live here. A flex column with 1.5rem padding that
+   scrolls vertically; back sheets are inert and do not scroll. */
+.body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.body > * {
+  flex: 1 0 auto;
+}
+
+.slot:not([data-front]) .body {
+  overflow: hidden;
+}
+
+/* A back sheet shows its tab and a blank edge only: its content is hidden (kept mounted, so
+   its state stays). `visibility` on the leaf, so the stack stays 3D. The sheet that leaves the
+   front keeps its content until its lift-and-over (760ms) is done; the one coming forward
+   shows it at once. */
+.body {
+  transition: visibility 0s;
+}
+
+.slot:not([data-front]) .body {
+  visibility: hidden;
+  transition: visibility 0s linear 760ms;
+}
+
+/* Narrow (< 860px): a flat pile (negative Z inside a fixed, scrolling overlay punches a hole
+   in Chromium). Depth is faked with rise + scale; stacking is z-index. */
+@media (max-width: 859px) {
+  .deck {
+    perspective: none;
+  }
+
+  .pile {
+    --flat: 1;
+    transform-style: flat;
+    transform: none;
+    isolation: isolate;
+  }
+
+  .slot {
+    z-index: var(--z);
+    transform-origin: 50% 0;
+    transform: translate(0, calc(var(--k) * var(--_rise) * -1)) scale(var(--s));
+    animation-name: enterFlat;
+  }
+
+  .body {
+    padding: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot {
+    animation: none;
+  }
+
+  /* No shuffle to wait for: a sheet sent back hides its content at once. */
+  .slot:not([data-front]) .body {
+    transition-delay: 0s;
+  }
+
+  .pile {
+    transform: none;
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "build": {
+    "beforeBuildCommand": null
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "externalBin": ["binaries/nostavio-host"],
+    "createUpdaterArtifacts": true
+  }
+}

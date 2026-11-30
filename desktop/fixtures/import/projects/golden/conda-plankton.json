@@ -1,0 +1,38 @@
+{
+  "card": {
+    "commits": null,
+    "files": 4,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "Python"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 16,
+    "manifests": [
+      "environment.yml"
+    ],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "NumPy",
+      "pandas",
+      "PyTorch",
+      "scikit-learn"
+    ],
+    "yourShare": null
+  },
+  "name": "Conda Plankton",
+  "skills": [
+    "NumPy",
+    "pandas",
+    "PyTorch",
+    "scikit-learn",
+    "Python"
+  ],
+  "summary": ""
+}

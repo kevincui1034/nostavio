@@ -1,0 +1,208 @@
+/* The found-projects checklist: a mono head with the filter and the bulk ticks, then a scroller
+   of fixed-height rows (88px: projects-list.tsx PROJECT_ROW_H). */
+
+.wrap {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 0 0.4rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+
+.title {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin: 0;
+  margin-right: auto;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.ticked {
+  color: var(--cobalt-deep);
+}
+
+.filter {
+  width: min(16rem, 100%);
+  min-height: 2rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+
+.filter::placeholder {
+  color: var(--ink-muted);
+}
+
+.bulk {
+  display: inline-flex;
+  gap: 0.8rem;
+}
+
+.text {
+  min-height: 2rem;
+  padding: 0 0.1rem;
+  border: 0;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+}
+
+.text:hover:not(:disabled) {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.text:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.empty {
+  margin: 0;
+  padding: 0.8rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.scroller {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 45, 59, 0.22) transparent;
+}
+
+.row {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.8rem;
+  height: 88px;
+  padding: 0.65rem 0.4rem 0 0.2rem;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.row[data-ticked] {
+  background: rgba(52, 91, 243, 0.035);
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.1rem;
+  padding: 0;
+  border: 1.5px solid var(--ink-soft);
+  border-radius: 5px;
+  background: var(--paper);
+  color: var(--ivory);
+}
+
+.tick[aria-checked="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+}
+
+.tick:focus-visible,
+.filter:focus-visible,
+.text:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.what {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0;
+  min-width: 0;
+}
+
+.nameText {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.from {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.line {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.chips {
+  display: flex;
+  gap: 0.3rem;
+  margin: 0.1rem 0 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.chip {
+  flex: none;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.68rem;
+  color: var(--ink);
+}
+
+.facts {
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+  padding-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.yours {
+  color: var(--cobalt-deep);
+}

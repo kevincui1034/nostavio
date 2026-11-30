@@ -1,0 +1,41 @@
+{
+  "card": {
+    "commits": null,
+    "files": 5,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 4,
+        "language": "Python"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 24,
+    "manifests": [
+      "requirements.txt",
+      "setup.py"
+    ],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "Flask",
+      "Redis",
+      "AWS",
+      "Celery",
+      "XGBoost"
+    ],
+    "yourShare": null
+  },
+  "name": "Setup Gullwing",
+  "skills": [
+    "Flask",
+    "Redis",
+    "AWS",
+    "Celery",
+    "XGBoost",
+    "Python"
+  ],
+  "summary": ""
+}

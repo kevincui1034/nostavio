@@ -1,0 +1,61 @@
+/* Example prompts: quiet hairline buttons, an arrow that slides on hover. */
+
+.wrap {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.example {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 0.35rem 0 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 0.92rem;
+  text-align: left;
+}
+
+.example svg {
+  flex: none;
+  color: var(--ink-soft);
+  transition:
+    transform 320ms var(--ease-out),
+    color 200ms ease;
+}
+
+.example:hover svg,
+.example:focus-visible svg {
+  color: var(--cobalt);
+  transform: translateX(4px);
+}
+
+.example:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+  border-radius: 6px;
+}

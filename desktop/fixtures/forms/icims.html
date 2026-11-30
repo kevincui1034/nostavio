@@ -1,0 +1,285 @@
+<!doctype html>
+<!--
+  iCIMS-like replica (round 3), served by the Nostavio sandbox under /ic/{tenant}/. Invented
+  from the generic shape of such flows: company, wording and markup are fictional. An
+  email-first gate; the application runs in a same-origin iframe (`#icims_content_iframe`);
+  step saves are form posts inside the frame; the final submit posts to its own endpoint and
+  lands the whole window on the confirmation. The server fills `window.NV`; this script draws
+  the page (the outer page and the framed steps alike). Fixed routes: fixtures/forms/README.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<style>
+  body { font-family: Verdana, sans-serif; margin: 0; color: #222; font-size: 14px; }
+  body.inner { padding: 8px 14px; }
+  header { display: flex; justify-content: space-between; padding: 10px 24px; border-bottom: 3px solid #2f6f4f; }
+  header a { margin-left: 12px; color: #2f6f4f; }
+  main { max-width: 860px; margin: 16px auto; padding: 0 16px; }
+  label, .q { display: block; margin: 9px 0 3px; }
+  input[type=text], input[type=email], input[type=password], input[type=date], select, textarea { width: 100%; padding: 6px; box-sizing: border-box; }
+  .btn { display: inline-block; padding: 7px 16px; background: #2f6f4f; color: #fff; border: 0; cursor: pointer; text-decoration: none; }
+  .btn.light { background: #e6efe9; color: #2f6f4f; }
+  iframe#icims_content_iframe { width: 100%; height: 1100px; border: 1px solid #cfd8d3; }
+  .row { border: 1px solid #ddd; padding: 8px 12px; margin: 8px 0; }
+  .errors { color: #a00; border: 1px solid #a00; padding: 6px 10px; }
+  .banner { background: #fff4d6; padding: 8px 12px; margin: 10px 0; }
+  dl { display: grid; grid-template-columns: 1fr 2fr; gap: 4px 12px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; }
+  .inline { display: flex; gap: 8px; align-items: center; }
+  .inline label { margin: 0; }
+</style>
+</head>
+<body>
+<script>window.NV = /*NV*/null;</script>
+<script>
+(function () {
+  'use strict';
+  var NV = window.NV || {};
+  var job = NV.job || {};
+  var base = NV.base || '';
+  var values = NV.values || {};
+  var jobBase = base + '/jobs/' + job.id;
+
+  function E(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : String(v));
+    });
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined) return;
+      el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return el;
+  }
+  function val(name, i) { var a = values[name]; return a && a[i || 0] !== undefined ? a[i || 0] : ''; }
+  var uid = 0;
+  function text(name, label, required, type) {
+    var id = 'f-' + name + '-' + (++uid);
+    return E('div', {}, [E('label', { 'for': id }, [label + (required ? ' *' : '')]), E('input', { type: type || 'text', id: id, name: name, value: type === 'password' ? '' : val(name) })]);
+  }
+  function select(name, label, options, required) {
+    var id = 's-' + name + '-' + (++uid);
+    return E('div', {}, [E('label', { 'for': id }, [label + (required ? ' *' : '')]), E('select', { id: id, name: name }, [E('option', { value: '' }, ['-- Make a Selection --'])].concat(options.map(function (o) { return E('option', { value: o, selected: val(name) === o }, [o]); })))]);
+  }
+  function radios(name, label, options, required) {
+    var fs = E('fieldset', {}, [E('legend', {}, [label + (required ? ' *' : '')])]);
+    options.forEach(function (o, i) {
+      var id = 'r-' + name + '-' + i;
+      fs.appendChild(E('div', { 'class': 'inline' }, [E('input', { type: 'radio', id: id, name: name, value: o, checked: val(name) === o }), E('label', { 'for': id }, [o])]));
+    });
+    return fs;
+  }
+  function errorsBox(form) {
+    (NV.errors || []).forEach(function (t) { form.appendChild(E('p', { 'class': 'errors', role: 'alert' }, [t])); });
+  }
+  function outer() {
+    var h = E('header', {}, [E('span', {}, [(job.company || 'Company') + ' Careers'])]);
+    var right = E('span');
+    if (NV.signedIn) {
+      right.appendChild(E('span', {}, ['Signed in as ' + (NV.email || '')]));
+      right.appendChild(E('a', { href: base + '/candidate/dashboard' }, ['Dashboard']));
+      right.appendChild(E('a', { href: base + '/logout' }, ['Log out']));
+    } else {
+      right.appendChild(E('a', { href: jobBase + '/' + job.slug + '/login' }, ['Log in']));
+    }
+    h.appendChild(right);
+    document.body.appendChild(h);
+    var m = E('main');
+    document.body.appendChild(m);
+    if (NV.banner) m.appendChild(E('div', { 'class': 'banner', role: 'status' }, [NV.banner]));
+    return m;
+  }
+
+  var STEPS = [['profile', 'Contact Information'], ['resume', 'Résumé'], ['questions', 'Screening Questions'], ['eeo', 'Voluntary Self-Identification'], ['review', 'Review']];
+  function expRow(i, r, template) {
+    var row = E('div', { 'class': 'row' + (template ? ' template' : ''), style: template ? 'display:none' : null }, [E('h4', {}, ['Experience' + (template ? '' : ' ' + (i + 1))])]);
+    [['exp_employer', 'Employer'], ['exp_title', 'Title'], ['exp_start', 'Start Date'], ['exp_end', 'End Date']].forEach(function (f) {
+      var id = 'x-' + f[0] + '-' + (++uid);
+      row.appendChild(E('label', { 'for': id }, [f[1]]));
+      row.appendChild(E('input', { type: 'text', id: id, name: f[0], value: (r && r[f[0]]) || '', disabled: template ? true : null }));
+    });
+    row.appendChild(E('button', { type: 'button', 'class': 'btn light', onclick: function () { row.remove(); } }, ['Delete']));
+    return row;
+  }
+  function inner() {
+    document.body.className = 'inner';
+    var idx = STEPS.findIndex(function (s) { return s[0] === NV.stepName; });
+    if (idx < 0) idx = 0;
+    var name = STEPS[idx][0];
+    document.body.appendChild(E('p', { 'data-progress': '' }, ['Step ' + (idx + 1) + ' of ' + STEPS.length]));
+    document.body.appendChild(E('h2', { 'data-step-title': '' }, [STEPS[idx][1]]));
+    var action = jobBase + '/candidate?in_iframe=1&step=' + name;
+    var form = E('form', { method: 'post', action: action, id: 'ic-form' });
+    errorsBox(form);
+    var prev = idx > 0 ? E('a', { 'class': 'btn light', href: jobBase + '/candidate?in_iframe=1&step=' + STEPS[idx - 1][0] }, ['Previous']) : null;
+    if (name === 'profile') {
+      form.appendChild(text('first_name', 'First Name', true));
+      form.appendChild(text('last_name', 'Last Name', true));
+      form.appendChild(text('email', 'Email', true, 'email'));
+      form.appendChild(text('phone', 'Phone', false));
+      form.appendChild(text('address1', 'Address', false));
+      form.appendChild(text('city', 'City', false));
+      form.appendChild(select('country', 'Country', ['United States', 'Canada', 'Mexico'], false));
+      form.appendChild(text('postal', 'Zip/Postal Code', false));
+    } else if (name === 'resume') {
+      var exp = E('section', { id: 'experience' }, [E('h3', {}, ['Experience'])]);
+      var tpl = expRow(-1, null, true);
+      function draw(rows) {
+        exp.querySelectorAll('.row:not(.template)').forEach(function (r) { r.remove(); });
+        rows.forEach(function (r, i) { exp.insertBefore(expRow(i, r), tpl); });
+      }
+      var note = E('p', { 'class': 'note' }, [val('resume_name') ? 'Résumé on file: ' + val('resume_name') : '']);
+      var file = E('input', { type: 'file', id: 'resume_file', name: 'resume_upload', accept: '.pdf,.doc,.docx' });
+      var nameHidden = E('input', { type: 'hidden', name: 'resume_name', value: val('resume_name') });
+      file.addEventListener('change', function () {
+        var f = file.files && file.files[0];
+        if (!f) return;
+        form.setAttribute('aria-busy', 'true');
+        var fd = new FormData();
+        fd.append('resume_file', f);
+        fetch(jobBase + '/candidate/resume', { method: 'POST', body: fd }).then(function (r) {
+          if (!r.ok) throw new Error(String(r.status));
+          return r.json();
+        }).then(function (x) {
+          form.removeAttribute('aria-busy');
+          nameHidden.value = x.name;
+          note.textContent = 'Résumé on file: ' + x.name;
+          draw(x.experience || []);
+        }).catch(function () {
+          form.removeAttribute('aria-busy');
+          note.textContent = 'The upload did not work. Try again.';
+        });
+      });
+      form.appendChild(E('section', { id: 'resume-section' }, [E('h3', {}, ['Upload your résumé']), E('label', { 'for': 'resume_file' }, ['Résumé']), file, note, nameHidden]));
+      var emps = values.exp_employer || [];
+      var rows = emps.map(function (e, i) { return { exp_employer: e, exp_title: (values.exp_title || [])[i], exp_start: (values.exp_start || [])[i], exp_end: (values.exp_end || [])[i] }; }).filter(function (r) { return r.exp_employer || r.exp_title; });
+      exp.appendChild(tpl);
+      exp.appendChild(E('button', { type: 'button', 'class': 'btn light', onclick: function () { exp.insertBefore(expRow(exp.querySelectorAll('.row:not(.template)').length, null), tpl); } }, ['Add Experience']));
+      draw(rows);
+      form.appendChild(exp);
+    } else if (name === 'questions') {
+      form.appendChild(select('eligible', 'Are you legally eligible to work in the country of this position?', ['Yes', 'No'], true));
+      form.appendChild(radios('sponsorship', 'Will you require sponsorship now or in the future?', ['Yes', 'No'], true));
+      form.appendChild(text('start_date', 'When can you start?', true, 'date'));
+      var id = 'essay-' + (++uid);
+      var ta = E('textarea', { id: id, name: 'essay', rows: 5 });
+      ta.value = val('essay');
+      form.appendChild(E('div', {}, [E('label', { 'for': id }, ['Describe a system you made faster or more reliable. *']), ta]));
+    } else if (name === 'eeo') {
+      form.appendChild(E('p', {}, ['Answering is voluntary.']));
+      form.appendChild(select('gender', 'Gender', ['Female', 'Male', 'Decline to self-identify'], false));
+      form.appendChild(select('race', 'Race/Ethnicity', ['Asian', 'Black or African American', 'Hispanic or Latino', 'White', 'Two or more races', 'Decline to self-identify'], false));
+      form.appendChild(select('veteran', 'Veteran Status', ['Protected veteran', 'Not a protected veteran', 'Decline to self-identify'], false));
+      form.appendChild(select('disability', 'Disability Status', ['Yes, I have a disability', 'No, I do not have a disability', 'I do not wish to answer'], false));
+    } else {
+      var sum = NV.all || {};
+      STEPS.slice(0, 4).forEach(function (s) {
+        form.appendChild(E('h3', {}, [s[1]]));
+        var dl = E('dl');
+        Object.keys(sum[s[0]] || {}).forEach(function (k) {
+          var shown = (sum[s[0]][k] || []).filter(Boolean).join(', ');
+          if (shown) { dl.appendChild(E('dt', {}, [k.replace(/_/g, ' ')])); dl.appendChild(E('dd', {}, [shown])); }
+        });
+        form.appendChild(dl);
+      });
+      document.body.appendChild(form);
+      // The final submit: its own endpoint, the whole window moves to the confirmation.
+      var sub = E('form', { method: 'post', action: jobBase + '/candidate/submit', target: '_top', id: 'ic-submit' }, [
+        E('input', { type: 'hidden', name: 'submit_application', value: '1' }),
+        E('p', {}, [prev, ' ', E('button', { type: 'submit', 'class': 'btn' }, ['Submit Application'])])]);
+      document.body.appendChild(sub);
+      return;
+    }
+    form.appendChild(E('p', {}, [prev, ' ', E('button', { type: 'submit', 'class': 'btn' }, ['Next'])]));
+    document.body.appendChild(form);
+  }
+
+  function table(rows) {
+    var t = E('table', {}, [E('thead', {}, [E('tr', {}, ['Job ID', 'Job Title', 'Status', 'Date'].map(function (h) { return E('th', {}, [h]); }))])]);
+    var tb = E('tbody');
+    rows.forEach(function (r) { tb.appendChild(E('tr', {}, [r.req, r.title, r.status, r.date].map(function (c) { return E('td', {}, [c]); }))); });
+    t.appendChild(tb);
+    return t;
+  }
+
+  var pages = {
+    posting: function () {
+      var m = outer();
+      m.appendChild(E('h1', {}, [job.role]));
+      m.appendChild(E('p', {}, [job.company + ' · ' + job.location + ' · Job ID ' + job.id]));
+      m.appendChild(E('a', { 'class': 'btn', href: jobBase + '/' + job.slug + '/login' }, ['Apply for this job online']));
+      (job.description || '').split('\n').forEach(function (l) { if (l.trim()) m.appendChild(E('p', {}, [l])); });
+      var ld = E('script', { type: 'application/ld+json' });
+      ld.textContent = JSON.stringify({ '@context': 'https://schema.org/', '@type': 'JobPosting', title: job.role, description: job.description,
+        identifier: { '@type': 'PropertyValue', name: job.company, value: job.id }, hiringOrganization: { '@type': 'Organization', name: job.company },
+        jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: job.location } }, datePosted: '2026-11-12' });
+      document.head.appendChild(ld);
+    },
+    login: function () {
+      var m = outer();
+      m.appendChild(E('h1', {}, [job.role]));
+      var form = E('form', { method: 'post', action: jobBase + '/login', id: 'ic-login' });
+      errorsBox(form);
+      if (NV.stage === 'password') {
+        form.appendChild(E('h2', {}, ['Welcome back']));
+        form.appendChild(E('input', { type: 'hidden', name: 'email', value: NV.email || '' }));
+        form.appendChild(E('p', {}, ['Signing in as ' + (NV.email || '')]));
+        form.appendChild(text('password', 'Password', true, 'password'));
+        form.appendChild(E('p', {}, [E('button', { type: 'submit', 'class': 'btn' }, ['Log In'])]));
+      } else if (NV.stage === 'create') {
+        form.setAttribute('action', jobBase + '/register');
+        form.appendChild(E('h2', {}, ['Create a profile']));
+        form.appendChild(E('input', { type: 'hidden', name: 'email', value: NV.email || '' }));
+        form.appendChild(text('first_name', 'First Name', true));
+        form.appendChild(text('last_name', 'Last Name', true));
+        form.appendChild(text('password', 'Password', true, 'password'));
+        form.appendChild(text('password_confirm', 'Re-enter Password', true, 'password'));
+        form.appendChild(E('p', {}, [E('button', { type: 'submit', 'class': 'btn' }, ['Create Profile'])]));
+      } else {
+        form.appendChild(E('h2', {}, ['Enter your email to begin']));
+        form.appendChild(text('email', 'Email Address', true, 'email'));
+        form.appendChild(E('p', {}, [E('button', { type: 'submit', 'class': 'btn' }, ['Next'])]));
+      }
+      m.appendChild(form);
+    },
+    outer: function () {
+      var m = outer();
+      m.appendChild(E('h1', {}, [job.role]));
+      m.appendChild(E('iframe', { id: 'icims_content_iframe', name: 'icims_content_iframe', title: 'Job application', src: jobBase + '/candidate?in_iframe=1&step=' + encodeURIComponent(NV.stepName || 'profile') }));
+    },
+    inner: inner,
+    expired: function () {
+      document.body.className = 'inner';
+      document.body.appendChild(E('div', { role: 'alert', 'class': 'banner' }, ['Your session has expired. Log in again to continue.']));
+      document.body.appendChild(E('a', { href: jobBase + '/' + job.slug + '/login', target: '_top' }, ['Log in']));
+    },
+    confirmation: function () {
+      var m = outer();
+      m.appendChild(E('h2', {}, ['Thank you for your interest']));
+      m.appendChild(E('p', { role: 'status' }, ['Your application for ' + job.role + ' has been submitted. Confirmation: ' + (NV.number || '') + '.']));
+      m.appendChild(E('a', { href: base + '/candidate/applications' }, ['View my applications']));
+    },
+    dashboard: function () {
+      var m = outer();
+      m.appendChild(E('h1', {}, ['Candidate Dashboard']));
+      m.appendChild(E('h2', {}, ['Recent applications']));
+      m.appendChild(table(NV.applied || []));
+      m.appendChild(E('a', { href: base + '/candidate/applications' }, ['All applications']));
+    },
+    list: function () {
+      var m = outer();
+      m.appendChild(E('h1', {}, ['My Applications']));
+      m.appendChild(table(NV.applied || []));
+    }
+  };
+  (pages[NV.page] || function () { outer().appendChild(E('h1', {}, ['Page not found'])); })();
+})();
+</script>
+</body>
+</html>

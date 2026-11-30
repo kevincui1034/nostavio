@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-term-detach"
+description = "Enables the term_detach command without any pre-configured scope."
+commands.allow = ["term_detach"]
+
+[[permission]]
+identifier = "deny-term-detach"
+description = "Denies the term_detach command without any pre-configured scope."
+commands.deny = ["term_detach"]

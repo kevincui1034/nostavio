@@ -1,0 +1,44 @@
+/* Devices: the manifest's rail at left, the orbit filling the stage, the cards over it. */
+
+.root {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: 0;
+  /* The backdrop chart stays faint behind this view, so only the orbit reads as a disc. */
+  background: color-mix(in srgb, var(--sky) 62%, transparent);
+}
+
+.rail {
+  position: relative;
+  z-index: 3;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(251, 250, 245, 0.42), rgba(251, 250, 245, 0.26));
+}
+
+/* No overflow, filter or opacity here: the orbit is real 3D. A soft sky wash hides the
+   backdrop chart behind this view, so only one disc reads. */
+.stage {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 0;
+  background: radial-gradient(75% 85% at 50% 55%, color-mix(in srgb, var(--sky) 92%, transparent), color-mix(in srgb, var(--sky) 70%, transparent));
+}
+
+.cards {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+.cards > * {
+  pointer-events: auto;
+}

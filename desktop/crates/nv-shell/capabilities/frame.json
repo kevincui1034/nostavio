@@ -1,0 +1,15 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "frame",
+  "description": "Round 4: the main and takeover windows are frameless and the page draws their title bar. Exactly what that needs: drag the window from the top bar (start-dragging; a double-click on a `data-tauri-drag-region` toggles maximise through internal-toggle-maximize), the three controls (minimize, toggle-maximize, close) and is-maximized for the maximise/restore glyph. The change event (`onResized`) is an event listen, granted by `window`. Nothing else: no set-size, set-position, resize-dragging or always-on-top.",
+  "local": true,
+  "windows": ["main", "takeover-*"],
+  "permissions": [
+    "core:window:allow-start-dragging",
+    "core:window:allow-internal-toggle-maximize",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-is-maximized"
+  ]
+}

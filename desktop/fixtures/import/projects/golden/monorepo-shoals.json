@@ -1,0 +1,46 @@
+{
+  "card": {
+    "commits": null,
+    "files": 9,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 4,
+        "language": "JavaScript"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 17,
+    "manifests": [
+      "package.json",
+      "packages/api/package.json",
+      "packages/web/package.json"
+    ],
+    "readmeLine": "Fish-count survey tools: a web form for volunteers and an API that totals the counts.",
+    "readmeTitle": "Shoals",
+    "remote": null,
+    "stack": [
+      "ESLint",
+      "Turborepo",
+      "Express",
+      "Node.js",
+      "PostgreSQL",
+      "React",
+      "Vite"
+    ],
+    "yourShare": null
+  },
+  "name": "Shoals",
+  "skills": [
+    "ESLint",
+    "Turborepo",
+    "Express",
+    "Node.js",
+    "PostgreSQL",
+    "React",
+    "Vite",
+    "JavaScript"
+  ],
+  "summary": "Fish-count survey tools: a web form for volunteers and an API that totals the counts."
+}

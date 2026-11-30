@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore">
+      <Version>7.2.0</Version>
+    </PackageReference>
+    <PackageReference Include="Fictional.Lantern.Helpers" Version="1.0.0" />
+  </ItemGroup>
+</Project>

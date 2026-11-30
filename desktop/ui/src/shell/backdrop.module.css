@@ -1,0 +1,14 @@
+/* The backdrop chart layer: under the views, fading in when a non-deck view shows. */
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-out);
+}
+
+.backdrop[data-on] {
+  opacity: 1;
+}

@@ -1,0 +1,70 @@
+/* The stage frame shared by the non-deck views. */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  min-height: 0;
+  padding: 4.75rem clamp(1.5rem, 3vw, 2.75rem) 2.25rem;
+  /* A soft wash of sky so the backdrop chart never fights the text. */
+  background: radial-gradient(60% 70% at 30% 55%, color-mix(in srgb, var(--sky) 80%, transparent), transparent 100%);
+}
+
+.fig {
+  position: absolute;
+  top: 1.9rem;
+  right: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.content {
+  min-width: 0;
+  min-height: 0;
+}
+
+.stage[data-layout="two-column"] .content {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(420px, 1.25fr);
+  align-items: center;
+  column-gap: clamp(2.5rem, 4vw, 3.5rem);
+  justify-self: center;
+  width: 100%;
+  max-width: 1120px;
+}
+
+.stage[data-layout="sheet"] .content {
+  justify-self: center;
+  width: min(720px, 100%);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffefa 0, var(--paper) 140px);
+  box-shadow: var(--shadow-sheet);
+  padding: 2rem 2.25rem;
+}
+
+.stage[data-layout="rail-sheet"] .content {
+  display: grid;
+  justify-self: center;
+  width: min(984px, 100%);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffefa 0, var(--paper) 140px);
+  box-shadow: var(--shadow-sheet);
+}
+
+.stage[data-layout="panel"] .content {
+  display: grid;
+  border-radius: 18px;
+  background: var(--ink);
+  color: var(--ivory);
+  box-shadow: var(--shadow-panel);
+  overflow: hidden;
+}
+
+.stage[data-layout="center"] .content {
+  display: grid;
+  justify-self: center;
+  align-content: center;
+  width: min(1120px, 100%);
+}

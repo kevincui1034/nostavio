@@ -1,0 +1,567 @@
+<!doctype html>
+<!--
+  Workday-like replica (round 3), served by the Nostavio sandbox (`nv-host/src/sandbox.rs`)
+  under /wd/{tenant}/{site}/. Invented from the generic shape of such wizards: the company,
+  wording and markup are fictional and copy no real page. The server fills `window.NV` (the
+  page to draw, the sandbox posting's job, the session, the saved draft); this script draws it.
+  Step saves are `fetch` PUTs; the page re-renders without a document navigation. Fixed routes:
+  fixtures/forms/README.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; margin: 0; color: #1d1d1d; background: #f6f7f8; }
+  header { display: flex; justify-content: space-between; align-items: center; background: #fff; border-bottom: 1px solid #ddd; padding: 10px 24px; }
+  header .brand { font-weight: bold; }
+  header a { margin-left: 14px; color: #0b5cad; }
+  main { max-width: 820px; margin: 18px auto; background: #fff; padding: 18px 26px; border: 1px solid #e2e2e2; }
+  label { display: block; margin: 10px 0 3px; font-size: 14px; }
+  input[type=text], input[type=email], input[type=password], input[type=date], select, textarea { width: 100%; padding: 7px; box-sizing: border-box; border: 1px solid #999; border-radius: 3px; }
+  .row { border: 1px solid #e0e0e0; border-radius: 4px; padding: 10px 14px; margin: 10px 0; }
+  .row h4 { margin: 0 0 6px; }
+  .btn { display: inline-block; padding: 8px 18px; border-radius: 16px; border: 1px solid #0b5cad; background: #fff; color: #0b5cad; cursor: pointer; text-decoration: none; font-size: 14px; }
+  .btn.primary { background: #0b5cad; color: #fff; }
+  .nav { display: flex; justify-content: space-between; margin-top: 18px; }
+  .nav.top { margin: 0 0 12px; justify-content: flex-end; }
+  ol.wd-progress { display: flex; gap: 6px; list-style: none; padding: 0; margin: 0 0 6px; font-size: 12px; }
+  ol.wd-progress li { flex: 1; border-top: 4px solid #ccc; padding-top: 4px; color: #666; cursor: default; }
+  ol.wd-progress li[aria-current] { border-color: #0b5cad; color: #000; font-weight: bold; }
+  .picker { position: relative; }
+  .picker [role=combobox] { border: 1px solid #999; border-radius: 3px; padding: 7px; background: #fff; cursor: pointer; min-height: 18px; }
+  .picker [role=listbox] { border: 1px solid #999; background: #fff; margin-top: 2px; }
+  .picker [role=option] { padding: 6px 10px; cursor: pointer; }
+  .picker [role=option][aria-controls]::after { content: "  \203A"; color: #888; }
+  .picker [role=group] [role=option] { padding-left: 26px; }
+  .picker [role=option]:hover { background: #eef4fb; }
+  .spinner { width: 22px; height: 22px; margin: 8px; border: 3px solid #bbb; border-top-color: transparent; border-radius: 50%; animation: spin 0.9s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .wd-errors p { color: #b00020; margin: 4px 0; }
+  .banner { background: #fff4d6; border: 1px solid #e5c56b; padding: 8px 12px; margin: 10px 0; }
+  .modal-back { position: fixed; inset: 0; background: rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; }
+  .modal { background: #fff; padding: 20px 26px; border-radius: 6px; width: 420px; }
+  .modal .btn { display: block; margin: 10px 0; text-align: center; }
+  dl { display: grid; grid-template-columns: 1fr 2fr; gap: 4px 12px; }
+  dt { color: #555; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; }
+  .check { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
+  .check label { margin: 0; }
+</style>
+</head>
+<body>
+<header id="wd-header"></header>
+<div id="wd-banner-slot"></div>
+<main id="app"></main>
+<script>window.NV = /*NV*/null;</script>
+<script>
+(function () {
+  'use strict';
+  var NV = window.NV || {};
+  var job = NV.job || {};
+  var app = document.getElementById('app');
+  var base = NV.base || '';
+  var req = job.req || '';
+
+  function E(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'text') el.textContent = v;
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : String(v));
+    });
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined) return;
+      el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return el;
+  }
+  function banner(text, role) {
+    var slot = document.getElementById('wd-banner-slot');
+    slot.innerHTML = '';
+    if (text) slot.appendChild(E('div', { 'class': 'banner', role: role || 'status' }, [text]));
+  }
+
+  // ---- header
+  (function () {
+    var h = document.getElementById('wd-header');
+    h.appendChild(E('span', { 'class': 'brand' }, [(job.company || 'Company') + ' Careers']));
+    var right = E('span');
+    if (NV.signedIn) {
+      right.appendChild(E('span', {}, ['Signed in as ' + (NV.email || '')]));
+      right.appendChild(E('a', { href: base + '/userHome' }, ['Candidate Home']));
+      right.appendChild(E('a', { href: base + '/logout' }, ['Sign Out']));
+    } else {
+      right.appendChild(E('a', { href: base + '/login' }, ['Sign In']));
+    }
+    h.appendChild(right);
+  })();
+  if (NV.banner) banner(NV.banner, NV.bannerRole);
+
+  // ---- the posting
+  function posting() {
+    var ld = E('script', { type: 'application/ld+json' });
+    ld.textContent = JSON.stringify({
+      '@context': 'https://schema.org/', '@type': 'JobPosting', title: job.role,
+      description: job.description, identifier: { '@type': 'PropertyValue', name: job.company, value: req },
+      hiringOrganization: { '@type': 'Organization', name: job.company },
+      jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: job.location } },
+      employmentType: 'FULL_TIME', datePosted: '2026-11-18'
+    });
+    document.head.appendChild(ld);
+    app.appendChild(E('h1', {}, [job.role]));
+    app.appendChild(E('p', {}, [job.company + ' · ' + job.location + ' · ' + req]));
+    var applyBtn = E('button', { type: 'button', 'class': 'btn primary', onclick: openModal }, ['Apply']);
+    app.appendChild(applyBtn);
+    (job.description || '').split('\n').forEach(function (line) { if (line.trim()) app.appendChild(E('p', {}, [line])); });
+    function openModal() {
+      var back = E('div', { 'class': 'modal-back' });
+      var m = E('div', { 'class': 'modal', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'start-title' }, [
+        E('h2', { id: 'start-title' }, ['Start Your Application']),
+        E('a', { 'class': 'btn primary', href: base + '/job/' + job.slug + '_' + req + '/apply?mode=autofill' }, ['Autofill with Resume']),
+        E('a', { 'class': 'btn', href: base + '/job/' + job.slug + '_' + req + '/apply?mode=manual' }, ['Apply Manually']),
+        E('a', { 'class': 'btn', href: base + '/job/' + job.slug + '_' + req + '/apply?mode=last' }, ['Use My Last Application']),
+        E('button', { type: 'button', 'class': 'btn', onclick: function () { back.remove(); } }, ['Close'])
+      ]);
+      back.appendChild(m);
+      document.body.appendChild(back);
+    }
+  }
+
+  // ---- the account gate (signed out) and the sign-in page
+  function signInForm() {
+    return E('form', { method: 'post', action: base + '/login', id: 'signin' }, [
+      E('input', { type: 'hidden', name: 'next', value: NV.next || '' }),
+      E('label', { 'for': 'si-email' }, ['Email Address']),
+      E('input', { type: 'email', id: 'si-email', name: 'email', autocomplete: 'username' }),
+      E('label', { 'for': 'si-pass' }, ['Password']),
+      E('input', { type: 'password', id: 'si-pass', name: 'password', autocomplete: 'current-password' }),
+      E('p', {}, [E('button', { type: 'submit', 'class': 'btn primary' }, ['Sign In'])])
+    ]);
+  }
+  function gate() {
+    app.appendChild(E('h2', {}, ['Sign In']));
+    app.appendChild(E('p', {}, ['Sign in or create an account to apply for ' + job.role + '.']));
+    if (NV.errors && NV.errors.length) app.appendChild(E('div', { 'class': 'wd-errors' }, NV.errors.map(function (t) { return E('p', { role: 'alert' }, [t]); })));
+    app.appendChild(signInForm());
+    var reg = E('form', { method: 'post', action: base + '/register', id: 'register', hidden: true }, [
+      E('input', { type: 'hidden', name: 'next', value: NV.next || '' }),
+      E('h3', {}, ['Create Account']),
+      E('label', { 'for': 'rg-email' }, ['Email Address']),
+      E('input', { type: 'email', id: 'rg-email', name: 'email' }),
+      E('label', { 'for': 'rg-pass' }, ['Password']),
+      E('input', { type: 'password', id: 'rg-pass', name: 'password', autocomplete: 'new-password' }),
+      E('label', { 'for': 'rg-pass2' }, ['Verify New Password']),
+      E('input', { type: 'password', id: 'rg-pass2', name: 'password_confirm', autocomplete: 'new-password' }),
+      E('p', {}, [E('button', { type: 'submit', 'class': 'btn primary' }, ['Create Account'])])
+    ]);
+    app.appendChild(E('p', {}, [
+      E('button', { type: 'button', 'class': 'btn', onclick: function () { reg.hidden = false; } }, ['Create Account']),
+      ' ',
+      E('button', { type: 'button', 'class': 'btn' }, ['Continue with Google'])
+    ]));
+    app.appendChild(reg);
+  }
+
+  // ---- the wizard
+  var SOURCE = [
+    ['Online', ['Company Website', 'Job Board', 'Social Media']],
+    ['Referral', ['Employee Referral', 'Former Employee']],
+    ['Event', ['Career Fair', 'Conference']],
+    ['Other', null]
+  ];
+  var LEVELS = ['Basic', 'Conversational', 'Fluent', 'Native'];
+  var RATING = ['No experience', 'Some exposure', 'Working knowledge', 'Advanced', 'Expert'];
+  var STEPS = [
+    { title: 'My Information', fields: [
+      { n: 'source', l: 'How Did You Hear About Us?', t: 'picker', req: true },
+      { n: 'worked_before', l: 'Have you previously worked for us?', t: 'radio', o: ['Yes', 'No'], req: true },
+      { t: 'heading', l: 'Legal Name' },
+      { n: 'first_name', l: 'First Name', req: true },
+      { n: 'last_name', l: 'Last Name', req: true },
+      { n: 'preferred', l: 'I have a preferred name', t: 'check' },
+      { t: 'heading', l: 'Address' },
+      { n: 'address1', l: 'Address Line 1', req: true },
+      { n: 'address2', l: 'Address Line 2' },
+      { n: 'city', l: 'City', req: true },
+      { n: 'state', l: 'State', t: 'select', o: ['Alabama', 'California', 'Oregon', 'Texas', 'Washington'], req: true },
+      { n: 'postal', l: 'Postal Code', req: true },
+      { n: 'country', l: 'Country', t: 'select', o: ['United States of America', 'Canada', 'Mexico'], req: true, def: 'United States of America' },
+      { t: 'heading', l: 'Phone' },
+      { n: 'phone_type', l: 'Phone Device Type', t: 'select', o: ['Personal Cell', 'Residence', 'Business Line'], req: true },
+      { n: 'phone', l: 'Phone Number', req: true },
+      { n: 'phone_ext', l: 'Phone Extension' }
+    ] },
+    { title: 'My Experience', fields: [
+      { t: 'rep', n: 'work', l: 'Work Experience', row: 'Work Experience', fields: [
+        { n: 'title', l: 'Job Title', req: true }, { n: 'company', l: 'Company', req: true },
+        { n: 'location', l: 'Location' }, { n: 'current', l: 'I currently work here', t: 'check' },
+        { n: 'from', l: 'From', ph: 'MM/YYYY' }, { n: 'to', l: 'To', ph: 'MM/YYYY' },
+        { n: 'description', l: 'Role Description', t: 'area' }] },
+      { t: 'rep', n: 'edu', l: 'Education', row: 'Education', fields: [
+        { n: 'school', l: 'School or University', req: true },
+        { n: 'degree', l: 'Degree', t: 'select', o: ["Associate's Degree", "Bachelor's Degree", "Master's Degree", 'Doctorate', 'High School'] },
+        { n: 'field', l: 'Field of Study' }, { n: 'from', l: 'From (year)' }, { n: 'to', l: 'To (year)' }] },
+      { t: 'resume' },
+      { t: 'rep', n: 'web', l: 'Websites', row: 'Website', fields: [{ n: 'url', l: 'URL', req: true }] },
+      { t: 'dead', n: 'skills', l: 'Skills' }
+    ] },
+    { title: 'Application Questions', fields: [
+      { n: 'work_auth', l: 'Are you legally authorized to work in the United States?', t: 'select', o: ['Yes', 'No'], req: true },
+      { n: 'sponsorship', l: 'Will you now or in the future require sponsorship for employment visa status?', t: 'radio', o: ['Yes', 'No'], req: true },
+      { n: 'salary', l: 'Expected salary', req: true },
+      { n: 'start_date', l: 'Earliest start date', t: 'date', req: true }
+    ] },
+    { title: 'Additional Questions', top: true, fields: [
+      { n: 'rate_kubernetes', l: 'Rate your experience with Kubernetes', t: 'select', o: RATING, req: true },
+      { n: 'rate_terraform', l: 'Rate your experience with Terraform', t: 'select', o: RATING, req: true },
+      { t: 'rep', n: 'lang', l: 'Languages', row: 'Language', fields: [
+        { n: 'language', l: 'Language', t: 'select', o: ['English', 'Spanish', 'French', 'German', 'Mandarin'], req: true },
+        { n: 'spoken', l: 'Spoken', t: 'select', o: LEVELS }, { n: 'written', l: 'Written', t: 'select', o: LEVELS }] }
+    ] },
+    { title: 'Voluntary Disclosures', fields: [
+      { n: 'gender', l: 'Gender', t: 'select', o: ['Female', 'Male', 'Non-binary', 'I do not wish to self-identify'], req: true },
+      { n: 'ethnicity', l: 'Ethnicity', t: 'select', o: ['Asian', 'Black or African American', 'Hispanic or Latino', 'White', 'Two or More Races', 'I do not wish to answer'], req: true },
+      { n: 'veteran', l: 'Veteran Status', t: 'select', o: ['I am a protected veteran', 'I am not a protected veteran', "I don't wish to answer"], req: true },
+      { n: 'terms', l: 'I agree to the terms', t: 'check', req: true, trusted: true }
+    ] },
+    { title: 'Self Identify', fields: [
+      { n: 'si_name', l: 'Name', req: true },
+      { n: 'si_date', l: "Today's Date", t: 'date', req: true },
+      { n: 'disability', l: 'Please check one of the boxes below', t: 'radio', req: true, o: [
+        'Yes, I have a disability (or previously had a disability)', 'No, I do not have a disability', 'I do not want to answer'] }
+    ] },
+    { title: 'Review', review: true, fields: [] }
+  ];
+  var TOTAL = STEPS.length;
+  var mem = {};
+  Object.keys(NV.all || {}).forEach(function (k) { mem[k] = JSON.parse(JSON.stringify(NV.all[k])); });
+  function vals(n) { return (mem[n] = mem[n] || {}); }
+  var trusted = {};
+  var uid = 0;
+
+  function control(spec, store, key, idPrefix) {
+    var id = idPrefix + '-' + (++uid);
+    var v = store[key];
+    if (v === undefined && spec.def) { v = spec.def; store[key] = v; }
+    var wrap = E('div', { 'class': 'field' });
+    var lab = spec.l + (spec.req ? ' *' : '');
+    var set = function (x) { store[key] = x; };
+    if (spec.t === 'select') {
+      wrap.appendChild(E('label', { 'for': id }, [lab]));
+      var sel = E('select', { id: id, name: idPrefix + '_' + key, onchange: function () { set(sel.value); } },
+        [E('option', { value: '' }, ['Select One'])].concat(spec.o.map(function (o) { return E('option', { value: o, selected: v === o }, [o]); })));
+      wrap.appendChild(sel);
+    } else if (spec.t === 'radio') {
+      var fs = E('fieldset', {}, [E('legend', {}, [lab])]);
+      spec.o.forEach(function (o, i) {
+        var rid = id + '-' + i;
+        fs.appendChild(E('div', { 'class': 'check' }, [
+          E('input', { type: 'radio', id: rid, name: idPrefix + '_' + key, value: o, checked: v === o, onchange: function () { set(o); } }),
+          E('label', { 'for': rid }, [o])]));
+      });
+      wrap.appendChild(fs);
+    } else if (spec.t === 'check') {
+      // Registers a real click only: a script setting `.checked` changes nothing here.
+      var cb = E('input', { type: 'checkbox', id: id, name: idPrefix + '_' + key, checked: v === true });
+      if (v === true) trusted[idPrefix + key] = true;
+      cb.addEventListener('click', function (e) {
+        if (!e.isTrusted) { e.preventDefault(); return; }
+        set(cb.checked);
+      });
+      wrap.appendChild(E('div', { 'class': 'check' }, [cb, E('label', { 'for': id }, [lab])]));
+    } else if (spec.t === 'area') {
+      wrap.appendChild(E('label', { 'for': id }, [lab]));
+      var ta = E('textarea', { id: id, name: idPrefix + '_' + key, rows: 3, oninput: function () { set(ta.value); } });
+      ta.value = v || '';
+      wrap.appendChild(ta);
+    } else {
+      wrap.appendChild(E('label', { 'for': id }, [lab]));
+      var inp = E('input', { type: spec.t === 'date' ? 'date' : 'text', id: id, name: idPrefix + '_' + key, placeholder: spec.ph || null, oninput: function () { set(inp.value); }, onchange: function () { set(inp.value); } });
+      inp.value = v || '';
+      wrap.appendChild(inp);
+    }
+    return wrap;
+  }
+
+  function picker(spec, store) {
+    var id = 'src';
+    var lblId = 'lbl-' + id;
+    var hidden = E('input', { type: 'hidden', name: 'source', value: store.source || '' });
+    var cb = E('div', { role: 'combobox', id: id, tabindex: 0, 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-controls': id + '-list', 'aria-labelledby': lblId, 'aria-required': 'true' });
+    var lb = E('div', { role: 'listbox', id: id + '-list', hidden: true });
+    var spin = E('div', { 'class': 'spinner', 'aria-busy': 'true', hidden: true });
+    var opts = E('div', { 'class': 'opts' });
+    function leafText(v) { var p = String(v || '').split(' > '); return p[p.length - 1]; }
+    SOURCE.forEach(function (s, i) {
+      if (!s[1]) {
+        opts.appendChild(E('div', { role: 'option', 'data-value': s[0], 'aria-selected': store.source === s[0] ? 'true' : 'false' }, [s[0]]));
+        return;
+      }
+      var gid = id + '-g' + i;
+      opts.appendChild(E('div', { role: 'option', 'data-value': s[0], 'aria-controls': gid }, [s[0]]));
+      opts.appendChild(E('div', { role: 'group', id: gid, hidden: true }, s[1].map(function (leaf) {
+        var dv = s[0] + ' > ' + leaf;
+        return E('div', { role: 'option', 'data-value': dv, 'aria-selected': store.source === dv ? 'true' : 'false' }, [leaf]);
+      })));
+    });
+    lb.appendChild(spin);
+    lb.appendChild(opts);
+    cb.textContent = store.source ? leafText(store.source) : 'Select One';
+    cb.addEventListener('click', function () {
+      if (!lb.hidden) { lb.hidden = true; cb.setAttribute('aria-expanded', 'false'); return; }
+      lb.hidden = false;
+      cb.setAttribute('aria-expanded', 'true');
+      opts.hidden = true;
+      spin.hidden = false;
+      // The options come from the server each time; a stale session leaves the spinner on.
+      fetch(base + '/apply/' + req + '/options/source').then(function (r) {
+        if (!r.ok) throw new Error('status ' + r.status);
+        spin.hidden = true;
+        opts.hidden = false;
+      }).catch(function () { /* spins forever */ });
+    });
+    lb.addEventListener('click', function (e) {
+      var o = e.target.closest('[role=option]');
+      if (!o) return;
+      var g = o.getAttribute('aria-controls');
+      if (g) { var grp = document.getElementById(g); grp.hidden = !grp.hidden; return; }
+      lb.querySelectorAll('[role=option]').forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+      o.setAttribute('aria-selected', 'true');
+      store.source = o.getAttribute('data-value');
+      hidden.value = store.source;
+      cb.textContent = o.textContent;
+      lb.hidden = true;
+      cb.setAttribute('aria-expanded', 'false');
+      lb.querySelectorAll('[role=group]').forEach(function (x) { x.hidden = true; });
+    });
+    return E('div', { 'class': 'field picker' }, [E('span', { id: lblId }, [spec.l + ' *']), cb, lb, hidden]);
+  }
+
+  function deadPicker(spec) {
+    var cb = E('div', { role: 'combobox', id: 'skills', tabindex: 0, 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-controls': 'skills-list', 'aria-labelledby': 'lbl-skills' }, ['Search']);
+    var lb = E('div', { role: 'listbox', id: 'skills-list', hidden: true }, [E('p', {}, ['No Items.'])]);
+    cb.addEventListener('click', function () { lb.hidden = !lb.hidden; });
+    return E('div', { 'class': 'field picker' }, [E('span', { id: 'lbl-skills' }, [spec.l]), cb, lb, E('input', { type: 'hidden', name: 'skills', value: '' })]);
+  }
+
+  function repeater(spec, store, rerender) {
+    var rows = (store[spec.n] = store[spec.n] || []);
+    var sec = E('section', { 'class': 'rep', id: 'rep-' + spec.n }, [E('h3', {}, [spec.l])]);
+    rows.forEach(function (r, i) {
+      var row = E('div', { 'class': 'row' }, [E('h4', {}, [spec.row + ' ' + (i + 1)])]);
+      spec.fields.forEach(function (f) { row.appendChild(control(f, r, f.n, spec.n + i)); });
+      row.appendChild(E('button', { type: 'button', 'class': 'btn', onclick: function () { rows.splice(i, 1); rerender(); } }, ['Delete']));
+      sec.appendChild(row);
+    });
+    // The template the page clones from: never shown.
+    var tpl = E('div', { 'class': 'row template', style: 'display:none' }, [E('h4', {}, [spec.row])]);
+    spec.fields.forEach(function (f) { tpl.appendChild(E('input', { type: 'text', name: spec.n + '_template_' + f.n })); });
+    tpl.appendChild(E('button', { type: 'button' }, ['Delete']));
+    sec.appendChild(tpl);
+    sec.appendChild(E('button', { type: 'button', 'class': 'btn', onclick: function () { rows.push({}); rerender(); } }, [rows.length ? 'Add Another' : 'Add']));
+    return sec;
+  }
+
+  function resumeBlock(store, rerender) {
+    var sec = E('section', { id: 'resume-section' }, [E('h3', {}, ['Resume/CV'])]);
+    if (NV.resume) {
+      sec.appendChild(E('p', {}, ['Resume on file: ' + NV.resume]));
+      return sec;
+    }
+    var id = 'resume-file';
+    var inp = E('input', { type: 'file', id: id, name: 'resume', accept: '.pdf,.doc,.docx' });
+    var note = E('p', { 'class': 'note' });
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0];
+      if (!f) return;
+      var form = document.getElementById('wd-form');
+      form.setAttribute('aria-busy', 'true');
+      var fd = new FormData();
+      fd.append('file', f);
+      fetch(base + '/apply/' + req + '/resume', { method: 'POST', body: fd }).then(function (r) {
+        if (!r.ok) throw new Error('upload ' + r.status);
+        return fetch(base + '/apply/' + req + '/resume/parse', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ file: f.name }) });
+      }).then(function (r) {
+        if (!r.ok) throw new Error('parse ' + r.status);
+        return r.json();
+      }).then(function (p) {
+        form.removeAttribute('aria-busy');
+        NV.resume = f.name;
+        store.work = p.experience || [];
+        store.edu = p.education || [];
+        store.web = (p.websites || []).map(function (u) { return { url: u }; });
+        rerender();
+      }).catch(function () {
+        form.removeAttribute('aria-busy');
+        note.textContent = 'We could not upload your resume. Try again.';
+        note.setAttribute('role', 'alert');
+      });
+    });
+    sec.appendChild(E('label', { 'for': id }, ['Upload a file (5MB max)']));
+    sec.appendChild(inp);
+    sec.appendChild(note);
+    return sec;
+  }
+
+  function missing(spec, store) {
+    var out = [];
+    spec.fields.forEach(function (f) {
+      if (f.t === 'rep') {
+        (store[f.n] || []).forEach(function (r, i) {
+          f.fields.forEach(function (g) { if (g.req && !r[g.n]) out.push(f.row + ' ' + (i + 1) + ', ' + g.l + ': the field is required and must have a value.'); });
+        });
+        return;
+      }
+      if (!f.req || !f.n) return;
+      var v = store[f.n];
+      if (v === undefined || v === '' || v === false || v === null) out.push(f.l + ': the field is required and must have a value.');
+    });
+    return out;
+  }
+
+  function stepPage(n) {
+    app.innerHTML = '';
+    var spec = STEPS[n - 1];
+    var store = vals(n);
+    var bar = E('ol', { 'class': 'wd-progress', 'aria-label': 'Application progress' });
+    STEPS.forEach(function (s, i) { bar.appendChild(E('li', { 'aria-current': i === n - 1 ? 'step' : null }, [s.title])); });
+    app.appendChild(bar);
+    app.appendChild(E('p', { 'data-progress': '' }, ['Step ' + n + ' of ' + TOTAL]));
+    app.appendChild(E('h2', { 'data-step-title': '' }, [spec.title]));
+    var form = E('form', { id: 'wd-form', novalidate: true, onsubmit: function (e) { e.preventDefault(); } });
+    var errs = E('div', { id: 'wd-errors', 'class': 'wd-errors' });
+    form.appendChild(errs);
+    function rerender() { stepPage(n); }
+    function nav(top) {
+      var d = E('div', { 'class': 'nav' + (top ? ' top' : '') });
+      if (n > 1 && !top) d.appendChild(E('button', { type: 'button', 'class': 'btn', onclick: function () { go(n - 1); } }, ['Back']));
+      else d.appendChild(E('span'));
+      if (spec.review) d.appendChild(E('button', { type: 'button', 'class': 'btn primary', onclick: submit }, ['Submit']));
+      else d.appendChild(E('button', { type: 'button', 'class': 'btn primary', onclick: save }, ['Save and Continue']));
+      return d;
+    }
+    if (spec.top) form.appendChild(nav(true));
+    if (spec.review) {
+      STEPS.slice(0, TOTAL - 1).forEach(function (s, i) {
+        var v = vals(i + 1);
+        form.appendChild(E('h3', {}, [s.title]));
+        var dl = E('dl');
+        s.fields.forEach(function (f) {
+          if (!f.n) return;
+          var shown = v[f.n];
+          if (f.t === 'rep') shown = (shown || []).map(function (r) { return Object.keys(r).map(function (k) { return r[k]; }).filter(Boolean).join(', '); }).join(' | ');
+          if (f.n === 'source' && shown) shown = String(shown).split(' > ').pop();
+          dl.appendChild(E('dt', {}, [f.l]));
+          dl.appendChild(E('dd', {}, [shown === true ? 'Yes' : String(shown || '')]));
+        });
+        form.appendChild(dl);
+      });
+    }
+    spec.fields.forEach(function (f) {
+      if (f.t === 'heading') form.appendChild(E('h3', {}, [f.l]));
+      else if (f.t === 'picker') form.appendChild(picker(f, store));
+      else if (f.t === 'dead') form.appendChild(deadPicker(f));
+      else if (f.t === 'rep') form.appendChild(repeater(f, store, rerender));
+      else if (f.t === 'resume') form.appendChild(resumeBlock(store, rerender));
+      else form.appendChild(control(f, store, f.n, 'f' + n));
+    });
+    if (!spec.top || spec.review) form.appendChild(nav(false));
+    else form.appendChild(E('div', { 'class': 'nav' }, [E('button', { type: 'button', 'class': 'btn', onclick: function () { go(n - 1); } }, ['Back'])]));
+    app.appendChild(form);
+
+    function showErrors(list) {
+      errs.innerHTML = '';
+      if (!list.length) return;
+      errs.appendChild(E('h3', {}, ['Errors Found']));
+      list.forEach(function (t) { errs.appendChild(E('p', { role: 'alert' }, [t])); });
+    }
+    function save() {
+      var miss = missing(spec, store);
+      if (miss.length) { showErrors(miss); return; }
+      showErrors([]);
+      form.setAttribute('aria-busy', 'true');
+      var spin = E('div', { 'class': 'spinner' });
+      form.appendChild(spin);
+      fetch(base + '/apply/' + req + '/step/' + n, {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ step: n, fields: store })
+      }).then(function (r) {
+        if (r.status === 401) { banner('Your session has expired. Sign in again to continue.', 'alert'); throw new Error('401'); }
+        if (!r.ok) throw new Error('status ' + r.status);
+        return r.json();
+      }).then(function (x) {
+        go(x.next || n + 1);
+      }).catch(function (e) {
+        form.removeAttribute('aria-busy');
+        spin.remove();
+        if (String(e.message) !== '401') showErrors(['Something went wrong. Try again.']);
+      });
+    }
+    function submit() {
+      form.setAttribute('aria-busy', 'true');
+      fetch(base + '/apply/' + req + '/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'submit', req: req })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('status ' + r.status);
+        return r.json();
+      }).then(function () {
+        location.href = base + '/apply/' + req + '/confirmation';
+      }).catch(function () {
+        form.removeAttribute('aria-busy');
+        showErrors(['Something went wrong submitting your application. Try again.']);
+      });
+    }
+  }
+  function go(n) {
+    history.pushState({ step: n }, '', base + '/apply/' + req + '/step/' + n);
+    stepPage(n);
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('popstate', function (e) { if (e.state && e.state.step) stepPage(e.state.step); });
+
+  // ---- after
+  function table(rows) {
+    var t = E('table', {}, [E('thead', {}, [E('tr', {}, ['Requisition', 'Job Title', 'Status', 'Date Submitted'].map(function (h) { return E('th', {}, [h]); }))])]);
+    var tb = E('tbody');
+    rows.forEach(function (r) { tb.appendChild(E('tr', {}, [r.req, r.title, r.status, r.date].map(function (c) { return E('td', {}, [c]); }))); });
+    t.appendChild(tb);
+    return t;
+  }
+  function confirmation() {
+    app.appendChild(E('h2', {}, ['Application Submitted']));
+    app.appendChild(E('p', { role: 'status' }, ['Thank you for applying to ' + job.role + ' at ' + job.company + '. Your confirmation number is ' + (NV.number || '') + '.']));
+    app.appendChild(E('p', {}, [E('a', { href: base + '/userHome' }, ['Go to Candidate Home'])]));
+  }
+  function home() {
+    app.appendChild(E('h1', {}, ['Candidate Home']));
+    app.appendChild(E('h2', {}, ['My Applications']));
+    app.appendChild(table(NV.applied || []));
+    app.appendChild(E('p', {}, [E('a', { href: base + '/userHome/applications?offset=0&limit=20' }, ['View All Applications'])]));
+  }
+  function list() {
+    var all = NV.applied || [], p = NV.paging || { offset: 0, size: 20, total: all.length };
+    app.appendChild(E('h1', {}, ['My Applications']));
+    app.appendChild(table(all));
+    app.appendChild(E('p', {}, ['Showing ' + (all.length ? p.offset + 1 : 0) + '–' + (p.offset + all.length) + ' of ' + p.total]));
+    if (p.offset + all.length < p.total) app.appendChild(E('a', { href: base + '/userHome/applications?offset=' + (p.offset + p.size) + '&limit=' + p.size }, ['Next']));
+  }
+
+  var pages = { posting: posting, gate: gate, login: gate, confirmation: confirmation, home: home, list: list };
+  if (NV.page === 'step') {
+    var n = Math.max(1, Math.min(TOTAL, NV.step || 1));
+    history.replaceState({ step: n }, '', location.href);
+    stepPage(n);
+  } else if (pages[NV.page]) {
+    pages[NV.page]();
+  } else {
+    app.appendChild(E('h1', {}, ['Page not found']));
+  }
+})();
+</script>
+</body>
+</html>

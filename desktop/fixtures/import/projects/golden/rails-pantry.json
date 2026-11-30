@@ -1,0 +1,40 @@
+{
+  "card": {
+    "commits": null,
+    "files": 6,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "Ruby"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 21,
+    "manifests": [
+      "Gemfile"
+    ],
+    "readmeLine": "A food-bank stock tracker: donations in, parcels out, shelf life watched.",
+    "readmeTitle": "Pantry",
+    "remote": null,
+    "stack": [
+      "Rails",
+      "PostgreSQL",
+      "Sidekiq",
+      "RSpec",
+      "Docker"
+    ],
+    "yourShare": null
+  },
+  "name": "Pantry",
+  "skills": [
+    "Rails",
+    "PostgreSQL",
+    "Sidekiq",
+    "RSpec",
+    "Docker",
+    "Ruby"
+  ],
+  "summary": "A food-bank stock tracker: donations in, parcels out, shelf life watched."
+}

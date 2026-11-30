@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  Fictional replica of the SHAPE of a classic Greenhouse hosted application form
+  (boards.greenhouse.io/<board>/jobs/<id>): `job_application[...]` field names, custom
+  questions as `answers_attributes` rows with a hidden `question_id`, a multipart POST back to the
+  job URL. Company, job and text are invented; nothing is copied from a real page.
+  Served by the nv-browser tests on 127.0.0.1; it posts to the local test server only.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Job Application for Senior Platform Engineer at Fernway Labs</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 24px auto; max-width: 720px; color: #222; }
+  .field { margin: 14px 0; }
+  .field > label { display: block; font-weight: bold; margin-bottom: 4px; }
+  .asterisk { color: #b00; }
+  input[type=text], select, textarea { width: 100%; padding: 6px; box-sizing: border-box; }
+  .attach-or-paste { display: flex; gap: 8px; align-items: center; }
+  .filename { font-style: italic; }
+  #submit_buttons { margin-top: 24px; }
+</style>
+</head>
+<body>
+<div id="app_body">
+  <h1 class="app-title">Senior Platform Engineer</h1>
+  <div class="company-name">at Fernway Labs</div>
+  <div class="location">Remote</div>
+
+  <div id="application">
+    <form id="application_form" action="/gh-classic/fernway/jobs/4012345" method="post" enctype="multipart/form-data" accept-charset="UTF-8">
+      <input type="hidden" name="utf8" value="&#x2713;">
+      <input type="hidden" name="authenticity_token" value="fixture-token">
+      <input type="hidden" name="job_application[job_id]" value="4012345">
+
+      <div id="main_fields">
+        <div class="field">
+          <label for="first_name">First Name <span class="asterisk">*</span></label>
+          <input type="text" id="first_name" name="job_application[first_name]" aria-required="true" maxlength="255">
+        </div>
+        <div class="field">
+          <label for="last_name">Last Name <span class="asterisk">*</span></label>
+          <input type="text" id="last_name" name="job_application[last_name]" aria-required="true" maxlength="255">
+        </div>
+        <div class="field">
+          <label for="email">Email <span class="asterisk">*</span></label>
+          <input type="text" id="email" name="job_application[email]" aria-required="true">
+        </div>
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input type="text" id="phone" name="job_application[phone]">
+        </div>
+        <div class="field" id="resume_fieldset">
+          <label>Resume/CV <span class="asterisk">*</span></label>
+          <div class="attach-or-paste">
+            <button type="button" class="attach" onclick="document.getElementById('resume_file').click()">Attach</button>
+            <input type="file" id="resume_file" name="job_application[resume]" style="display:none" accept=".pdf,.doc,.docx,.txt,.rtf">
+            <span class="filename" id="resume_filename"></span>
+          </div>
+        </div>
+        <div class="field" id="cover_letter_fieldset">
+          <label>Cover Letter</label>
+          <div class="attach-or-paste">
+            <button type="button" class="attach" onclick="document.getElementById('cover_letter_file').click()">Attach</button>
+            <input type="file" id="cover_letter_file" name="job_application[cover_letter]" style="display:none" accept=".pdf,.doc,.docx,.txt,.rtf">
+            <span class="filename" id="cover_letter_filename"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="custom_fields">
+        <div class="field">
+          <input type="hidden" name="job_application[answers_attributes][0][question_id]" value="4001">
+          <label for="job_application_answers_attributes_0_text_value">LinkedIn Profile</label>
+          <input type="text" id="job_application_answers_attributes_0_text_value" name="job_application[answers_attributes][0][text_value]">
+        </div>
+        <div class="field">
+          <input type="hidden" name="job_application[answers_attributes][1][question_id]" value="4002">
+          <label for="job_application_answers_attributes_1_boolean_value">Are you legally authorized to work in the country where this role is based? <span class="asterisk">*</span></label>
+          <select id="job_application_answers_attributes_1_boolean_value" name="job_application[answers_attributes][1][boolean_value]" aria-required="true">
+            <option value="">--</option>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+          </select>
+        </div>
+        <div class="field">
+          <input type="hidden" name="job_application[answers_attributes][2][question_id]" value="4003">
+          <label for="job_application_answers_attributes_2_text_value">Why are you interested in Fernway Labs?</label>
+          <textarea id="job_application_answers_attributes_2_text_value" name="job_application[answers_attributes][2][text_value]" rows="5"></textarea>
+        </div>
+      </div>
+
+      <div id="submit_buttons">
+        <input type="submit" id="submit_app" value="Submit Application">
+      </div>
+    </form>
+  </div>
+</div>
+<script>
+  ['resume', 'cover_letter'].forEach(function (k) {
+    var input = document.getElementById(k + '_file');
+    input.addEventListener('change', function () {
+      document.getElementById(k + '_filename').textContent = input.files.length ? input.files[0].name : '';
+    });
+  });
+</script>
+</body>
+</html>

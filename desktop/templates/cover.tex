@@ -1,0 +1,31 @@
+%-------------------------------------------------------------------------------
+% TEMPLATE: cover (LaTeX)                                      Nostavio desktop
+% Plain block letter: left-aligned single-spaced letterhead stack, ~1in margins,
+% no page number, body at 1.4 line spacing with 5pt between paragraphs, single-
+% spaced close. nv-render (`LatexRenderer::emit_letter_tex`) replaces the
+% `% NV:BODY` line; every user string is escaped before it gets here.
+%-------------------------------------------------------------------------------
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[top=0.9in, bottom=0.6in, left=1in, right=1in]{geometry}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\usepackage[english]{babel}
+\input{glyphtounicode}
+% Apostrophes and quotes extract as ASCII, so the text layer scans clean.
+\pdfglyphtounicode{quoteright}{0027}
+\pdfglyphtounicode{quoteleft}{0027}
+\pdfglyphtounicode{quotedblright}{0022}
+\pdfglyphtounicode{quotedblleft}{0022}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+% NV:BODY
+
+\end{document}

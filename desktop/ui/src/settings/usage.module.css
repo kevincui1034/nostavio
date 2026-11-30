@@ -1,0 +1,140 @@
+/* USAGE figures. */
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+
+.figure {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 1.1rem 0.5rem 1rem;
+}
+
+.figure + .figure::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 1px;
+  background: var(--line);
+}
+
+.gauge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 112px;
+  height: 112px;
+}
+
+.gauge svg {
+  position: absolute;
+  inset: 0;
+}
+
+.track {
+  stroke: var(--line);
+  stroke-width: 6;
+}
+
+.first,
+.second {
+  stroke-linecap: round;
+  stroke-dashoffset: var(--off);
+  animation: fill 1100ms var(--ease-out) both;
+}
+
+@keyframes fill {
+  from {
+    stroke-dashoffset: 400;
+  }
+}
+
+.first {
+  stroke: var(--cobalt);
+  stroke-width: 6;
+}
+
+/* Past one budget: the first lap turns ink and a thinner citron lap runs inside it. */
+.gauge[data-over] .first {
+  stroke: var(--ink);
+}
+
+.second {
+  stroke: var(--citron);
+  stroke-width: 4;
+  animation-delay: 500ms;
+}
+
+.centre {
+  display: grid;
+  justify-items: center;
+  gap: 1px;
+}
+
+.num {
+  font-family: var(--font-serif);
+  font-size: 1.7rem;
+  line-height: 1;
+  font-variant-numeric: lining-nums;
+}
+
+.of {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.plain {
+  display: grid;
+  place-items: center;
+  height: 112px;
+}
+
+.big {
+  font-family: var(--font-serif);
+  font-size: 3.1rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums;
+}
+
+.pct {
+  margin-left: 0.04em;
+  font-size: 0.55em;
+  vertical-align: 0.6em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.over {
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .first,
+  .second {
+    animation: none;
+  }
+}

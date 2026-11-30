@@ -1,0 +1,47 @@
+{
+  "card": {
+    "commits": null,
+    "files": 10,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 4,
+        "language": "TypeScript"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 60,
+    "manifests": [
+      "package.json"
+    ],
+    "readmeLine": "A tide-table dashboard for small harbours, with alerts when the water runs low.",
+    "readmeTitle": "Tidewatch",
+    "remote": "https://github.com/juno-marsh/tidewatch.git",
+    "stack": [
+      "Prisma",
+      "Next.js",
+      "PostgreSQL",
+      "React",
+      "Tailwind",
+      "TypeScript",
+      "Vitest",
+      "Docker",
+      "GitHub Actions"
+    ],
+    "yourShare": null
+  },
+  "name": "Tidewatch",
+  "skills": [
+    "Prisma",
+    "Next.js",
+    "PostgreSQL",
+    "React",
+    "Tailwind",
+    "TypeScript",
+    "Vitest",
+    "Docker",
+    "GitHub Actions"
+  ],
+  "summary": "A tide-table dashboard for small harbours, with alerts when the water runs low."
+}

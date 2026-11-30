@@ -1,0 +1,87 @@
+{
+  "source": {
+    "kind": "applications",
+    "file": "merged-date-status.csv"
+  },
+  "identity": [],
+  "entries": [],
+  "skills": [],
+  "applications": [
+    {
+      "company": "Ledgerline Payments",
+      "role": "Senior Backend Engineer",
+      "date": "2026-03-14",
+      "status": "Rejected",
+      "outcome": "rejected",
+      "link": "https://jobs.example/ledgerline/5",
+      "notes": ""
+    },
+    {
+      "company": "Fenwick Digital",
+      "role": "Site Reliability Engineer",
+      "date": "2026-02-02",
+      "status": "Interviewing",
+      "outcome": "interviewing",
+      "link": "https://jobs.example/fenwick/2",
+      "notes": ""
+    },
+    {
+      "company": "Mesquite Labs",
+      "role": "Full-Stack Developer",
+      "date": "2026-03-03",
+      "status": "no response",
+      "outcome": "noReply",
+      "link": "",
+      "notes": ""
+    },
+    {
+      "company": "Juniper Grocery Group",
+      "role": "Data Analyst",
+      "date": "2026-01-20",
+      "status": "withdrew",
+      "outcome": "withdrawn",
+      "link": "https://jobs.example/juniper/40",
+      "notes": ""
+    }
+  ],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "applications",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": {
+    "headers": [
+      "Company",
+      "Role",
+      "Applied / Status",
+      "Link"
+    ],
+    "map": {
+      "company": "Company",
+      "role": "Role",
+      "date": "Applied / Status",
+      "status": "Applied / Status",
+      "link": "Link",
+      "notes": null,
+      "location": null,
+      "compensation": null,
+      "dayFirst": null
+    },
+    "confidence": {
+      "company": 98,
+      "role": 98,
+      "date": 76,
+      "status": 81,
+      "link": 99,
+      "notes": 0,
+      "location": 0,
+      "compensation": 0
+    }
+  },
+  "draftsSkipped": 0
+}

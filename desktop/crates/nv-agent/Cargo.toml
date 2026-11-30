@@ -1,0 +1,68 @@
+[package]
+name = "nv-agent"
+description = "Claude Code runner, the host's MCP tools, task prompts, repository scan."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+nv-core.workspace = true
+tokio.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+rmcp.workspace = true
+uuid.workspace = true
+regex.workspace = true
+pdf-extract.workspace = true
+# Already in Cargo.lock through rmcp, reqwest and pdf-extract; listed here to serve the MCP
+# endpoint with hyper and to inflate DOCX entries.
+hyper = { version = "1.12", features = ["server", "http1"] }
+hyper-util = { version = "0.1.21", features = ["tokio"] }
+http = "1.5"
+http-body-util = "0.1.5"
+bytes = "1.12"
+tokio-util = { version = "0.7.20", features = ["codec"] }
+tower-service = "0.3.3"
+flate2 = "1.1"
+
+[target.'cfg(unix)'.dependencies]
+# The macOS port: `killpg` and `kill` for a child's whole process group (`proc_group.rs`).
+libc.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+# The RebuildTemplate prompt's data contract is checked against the real renderer.
+nv-render.workspace = true
+nv-core = { workspace = true, features = ["demo"] }
+rmcp = { workspace = true, features = ["client", "transport-streamable-http-client-reqwest"] }
+
+# Test double for the `claude` CLI: replays recorded stream-json (tests only).
+[[bin]]
+name = "fake-claude"
+path = "src/bin/fake-claude.rs"
+test = false
+doc = false
+
+# Round 5: test double for the `claude` CLI in a chat turn (tests only; nv-host builds the same
+# file as `fake-claude-chat-host` for its own tests).
+[[bin]]
+name = "fake-claude-chat"
+path = "src/bin/fake-claude-chat.rs"
+test = false
+doc = false
+
+# Round 5 addendum: test double for Codex CLI, OpenCode and Gemini CLI in a chat turn and in
+# detection (tests only; nv-host builds the same file as `fake-agent-chat-host`).
+[[bin]]
+name = "fake-agent-chat"
+path = "src/bin/fake-agent-chat.rs"
+test = false
+doc = false
+
+[lints]
+workspace = true

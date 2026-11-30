@@ -1,0 +1,44 @@
+{
+  "card": {
+    "commits": null,
+    "files": 4,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "Java"
+      },
+      {
+        "files": 1,
+        "language": "Groovy"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 23,
+    "manifests": [
+      "build.gradle"
+    ],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "Spring Boot",
+      "Hibernate",
+      "MySQL",
+      "Mockito",
+      "Gradle"
+    ],
+    "yourShare": null
+  },
+  "name": "Groovy Mill",
+  "skills": [
+    "Spring Boot",
+    "Hibernate",
+    "MySQL",
+    "Mockito",
+    "Gradle",
+    "Java"
+  ],
+  "summary": ""
+}

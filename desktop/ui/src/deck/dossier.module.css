@@ -1,0 +1,855 @@
+/* Dossier (forked from the website; onward-dashboard-design §7). Owned by area 2 (Dossier).
+ * The sheet pile moved to deck/pile (shared).
+ *
+ * 3D rule: nothing between .deck (perspective) and .slot may carry overflow, opacity,
+ * filter, mask, clip-path or isolation — those flatten the stack. Each .paper clips itself.
+ */
+
+.root {
+  /* Geometry of the deck (desktop). JS reads --rise / --depth for the shuffle. */
+  --pad: clamp(1.5rem, 3vw, 2.75rem);
+  --sheet-h: clamp(340px, calc(100dvh - var(--bar, 64px) - 15rem), 540px);
+  --tab-h: 34px;
+  --head: 116px;
+  --rise: 40px;
+  --depth: 120px;
+  --row: 62px;
+
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(420px, 1.25fr);
+  /* One row the height of the stage: the left column scrolls when its cards outgrow it. */
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  column-gap: clamp(2.5rem, 4vw, 3.5rem);
+  justify-self: center;
+  width: 100%;
+  max-width: 1120px;
+  height: 100%;
+  padding: 4.75rem var(--pad) 2.25rem;
+  color: var(--ink);
+}
+
+/* A soft wash of sky behind the identity column so the dimmed chart never fights the text. */
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0 -10%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    46% 68% at 26% 54%,
+    color-mix(in srgb, var(--sky) 92%, transparent) 0%,
+    color-mix(in srgb, var(--sky) 70%, transparent) 50%,
+    transparent 100%
+  );
+}
+
+/* With need cards open the track tightens, so its actions stay in view. */
+.root[data-needs] {
+  --row: 52px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Top: back button + FIG. 03                                        */
+/* ---------------------------------------------------------------- */
+
+.top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1rem var(--pad) 0;
+  pointer-events: none;
+}
+
+.top > * {
+  pointer-events: auto;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin-left: -0.15rem;
+  padding: 0 0.85rem 0 0.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.backArrow {
+  transform: rotate(180deg);
+  transition: transform 400ms var(--ease-out);
+}
+
+.back:hover .backArrow {
+  transform: rotate(180deg) translateX(4px);
+}
+
+.fig {
+  display: grid;
+  justify-items: start;
+  gap: 0.2rem;
+  padding-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+  pointer-events: none;
+}
+
+.figSub {
+  opacity: 0.8;
+}
+
+/* Short windows (down to the 700px minimum): the pile's back tabs need the top-right corner. */
+@media (max-height: 760px) {
+  .fig {
+    visibility: hidden;
+  }
+}
+
+.figRule {
+  width: 150px;
+  height: 1px;
+  margin-top: 0.4rem;
+  background: var(--ink);
+  opacity: 0.3;
+}
+
+/* ---------------------------------------------------------------- */
+/* Left — identity, blocker, track                                   */
+/* ---------------------------------------------------------------- */
+
+.left {
+  display: grid;
+  grid-template-areas:
+    "id"
+    "blocker"
+    "track"
+    "link"
+    "facts";
+  /* `safe`: when the cards outgrow the column it starts at the top and scrolls. */
+  align-content: safe center;
+  min-width: 0;
+  /* Not part of the pile's 3D: it may scroll. The side padding keeps card shadows and focus
+     rings inside the scroll box. */
+  max-height: 100%;
+  margin: 0 -16px;
+  padding: 6px 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+  animation: settle 700ms var(--ease-out) both;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+}
+
+.identity {
+  grid-area: id;
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.eyebrowDot {
+  color: var(--cobalt);
+}
+
+.role {
+  margin-top: 0.75rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--ink);
+  outline: none;
+}
+
+.roleEmpty {
+  color: var(--ink-soft);
+  animation: ambientBreathe 2.4s ease-in-out infinite;
+}
+
+@keyframes ambientBreathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin-top: 1.15rem;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+/* After an update closed its tab: the quiet tag and one plain line of what happens next. */
+.interrupted {
+  display: grid;
+  justify-items: start;
+  gap: 0.4rem;
+  margin-top: 0.85rem;
+}
+
+.interruptedLine {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.interrupted[data-interrupted="reopen"] .interruptedLine {
+  color: var(--ink);
+}
+
+/* ---------------- Needs (deck/needs) ---------------- */
+
+.needs {
+  grid-area: blocker;
+  min-width: 0;
+}
+
+/* ---------------- Track ---------------- */
+
+.track {
+  --track-pt: 1.1rem;
+  grid-area: track;
+  position: relative;
+  margin-top: 1.6rem;
+  padding-top: var(--track-pt);
+  border-top: 1px solid var(--line);
+}
+
+.rows {
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  height: var(--row);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.95rem;
+  width: calc(100% + 1.2rem);
+  height: 100%;
+  margin-left: -0.6rem;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  font: inherit;
+  transition: background-color 260ms var(--ease-out);
+}
+
+.row:hover {
+  background: rgba(251, 250, 245, 0.6);
+}
+
+.rowText {
+  display: grid;
+  min-width: 0;
+  transition: transform 300ms var(--ease-out);
+}
+
+.row:hover .rowText {
+  transform: translateX(3px);
+}
+
+.rowLabel {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.rowNote {
+  overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stage[data-state="todo"] .rowLabel {
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.stage[data-state="active"] .rowNote {
+  color: var(--cobalt-deep);
+}
+
+.rowTime {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* Nodes */
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 1px;
+  border-radius: 50%;
+}
+
+.node[data-state="done"] {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.node[data-state="active"] {
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1.5px var(--cobalt),
+    0 0 0 4px rgba(52, 91, 243, 0.12);
+}
+
+.nodeCore {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+.nodeCore::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cobalt);
+  animation: ambientCorePulse 1.8s var(--ease-out) infinite;
+}
+
+@keyframes ambientCorePulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+.node[data-state="needs"] {
+  background: var(--citron);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(21, 45, 59, 0.35);
+}
+
+.node[data-state="needs"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--citron);
+  animation: ambientCorePulse 2s var(--ease-out) infinite;
+}
+
+.node[data-state="todo"] {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.node[data-state="failed"] {
+  background: var(--paper);
+  color: var(--ink-muted);
+  box-shadow: inset 0 0 0 1.25px var(--ink-muted);
+}
+
+.nodeIcon {
+  display: block;
+}
+
+.node[data-state="done"] .nodeIcon {
+  stroke-dasharray: 30;
+  animation: drawCheck 520ms var(--ease-out) both;
+}
+
+/* Connectors: an SVG line from the bottom of one node to the top of the next. */
+
+.wire {
+  position: absolute;
+  z-index: 1;
+  left: 11px;
+  top: calc(50% + 14px);
+  width: 2px;
+  height: calc(var(--row) - 28px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.wire line {
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.wire[data-wire="done"] line {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.wire[data-wire="flow"] line {
+  stroke: var(--cobalt);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+  animation: ambientFlow 900ms linear infinite;
+}
+
+.wire[data-wire="hold"] line {
+  stroke: var(--ink-soft);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 5;
+}
+
+.wire[data-wire="todo"] line {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-dasharray: 0.01 5;
+}
+
+@keyframes ambientFlow {
+  to {
+    stroke-dashoffset: -9;
+  }
+}
+
+/* Under Submit while it is the active stage: a short stub that fades out, for the dart to ride. */
+.wire[data-stub] {
+  -webkit-mask-image: linear-gradient(#000 35%, transparent);
+  mask-image: linear-gradient(#000 35%, transparent);
+}
+
+/* The dart rides the wire out of the active node, `--f` of the way through the stage.
+   Its centre travels from 25px below the active node's centre (clear of its halo) to 22px above the next,
+   so it never touches either node (nodes are 22px, the dart is ~14px nose to tail). */
+
+.dart {
+  --dart-travel: max(0px, var(--row) - 47px);
+  position: absolute;
+  z-index: 2;
+  left: calc(12px - 8px);
+  top: calc(var(--track-pt) + var(--row) / 2 + 25px - 8px);
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+  transform: translate3d(0, calc(var(--at) * var(--row) + var(--f) * var(--dart-travel)), 0);
+  transition: transform 900ms var(--ease-out);
+  pointer-events: none;
+}
+
+/* A small gap in the wire around the dart. */
+.dart::before {
+  content: "";
+  position: absolute;
+  inset: -1px 2px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--sky) 55%, transparent);
+}
+
+/* The Dart's nose points up-right (heading ≈64°); turn it to fly straight down. */
+.dartIcon {
+  position: relative;
+  transform: rotate(116deg);
+  filter: drop-shadow(0 2px 1.5px rgba(21, 45, 59, 0.22));
+}
+
+.dart[data-hold] {
+  --dart-keel: var(--citron);
+}
+
+/* ---------------- Posting link ---------------- */
+
+.posting {
+  grid-area: link;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  margin-top: 1.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+  transition: text-decoration-color 240ms var(--ease-out);
+}
+
+.posting:hover {
+  text-decoration-color: var(--ink);
+}
+
+/* Window: TAKE OVER TAB · STOP (or RETRY) · OPEN POSTING ↗, then the facts line. */
+.actionsWrap {
+  grid-area: link;
+  min-width: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.4rem;
+  margin: 1.3rem 0 0;
+}
+
+.actions .posting[aria-disabled] {
+  cursor: default;
+  text-decoration-style: dotted;
+}
+
+/* STOP? Yes No — asked once, inline. */
+.ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 0 1.1rem;
+  animation: askIn 260ms var(--ease-out) both;
+}
+
+@keyframes askIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+  }
+}
+
+.askWord {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.actionError {
+  margin: 0.1rem 0 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.actionError::before {
+  content: "✕ ";
+}
+
+.actions .posting {
+  margin-top: 0;
+  border: 0;
+  background: none;
+  padding: 0;
+}
+
+.facts {
+  grid-area: facts;
+  margin: 0.2rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.postingArrow {
+  transition: transform 300ms var(--ease-out);
+}
+
+.posting:hover .postingArrow {
+  transform: translate(2px, -2px);
+}
+
+/* ---------------------------------------------------------------- */
+/* Right — the pile (deck/pile) sits in the second column.           */
+/* ---------------------------------------------------------------- */
+
+.pile {
+  min-width: 0;
+  /* Six sheets (round 3): a shorter step than four needed, tighter tabs, and head room so the
+     back tab clears the FIG. annotation at 1440 × 900 and 1100 × 700 (as the Bank's six). */
+  --tab-gap: 6px;
+  --tab-pad: 0.72rem;
+  --rise: 26px;
+  --depth: 76px;
+  --head: 142px;
+}
+
+@media (max-height: 820px) {
+  .pile {
+    --rise: 22px;
+    --depth: 62px;
+    --head: 126px;
+  }
+}
+
+/* Narrow desktop: the pile column is ~400px; the six tabs tighten their type to fit. */
+@media (max-width: 1279px) {
+  .pile {
+    --tab-gap: 4px;
+    --tab-pad: 0.5rem;
+  }
+
+  .pile [role="tab"] {
+    gap: 0.35rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Short desktop windows                                             */
+/* ---------------------------------------------------------------- */
+
+@media (min-width: 1100px) and (max-height: 820px) {
+  .root {
+    --row: 50px;
+    --head: 110px;
+    padding-top: 4rem;
+  }
+
+  .role {
+    font-size: clamp(2rem, 3vw, 2.75rem);
+  }
+
+  .track {
+    margin-top: 1.4rem;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 820px) {
+  .root[data-needs] {
+    --row: 46px;
+  }
+}
+
+@media (min-width: 1100px) and (max-height: 760px) {
+  .root {
+    --row: 46px;
+  }
+
+  .root[data-needs] {
+    --row: 42px;
+  }
+
+  .status {
+    margin-top: 0.85rem;
+  }
+
+  .track {
+    --track-pt: 0.8rem;
+    margin-top: 1.1rem;
+  }
+
+  .posting {
+    margin-top: 0.4rem;
+  }
+}
+
+/* Narrow desktop: the stage is only ~760–940px wide next to the manifest. */
+@media (min-width: 1100px) and (max-width: 1279px) {
+  .root {
+    --pad: 1.5rem;
+    grid-template-columns: minmax(240px, 0.8fr) minmax(380px, 1.25fr);
+    column-gap: 2.5rem;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Tablet 860–1099: one column; identity + track side by side        */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 1099px) {
+  .root {
+    --sheet-h: clamp(380px, 58vh, 520px);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    align-content: start;
+    row-gap: 1.5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-top: 4.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .root::before {
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--sky) 90%, transparent) 0%,
+      color-mix(in srgb, var(--sky) 72%, transparent) 50%,
+      transparent 85%
+    );
+  }
+
+  .left {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "id track"
+      "blocker track"
+      "link track";
+    column-gap: 2.25rem;
+    align-content: start;
+  }
+
+  .track {
+    margin-top: 0.25rem;
+    border-top: 0;
+  }
+
+  .posting {
+    align-self: start;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Mobile < 860 (inside the shell's full-screen overlay)             */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 859px) {
+  .root {
+    --pad: 16px;
+    --rise: 22px;
+    --depth: 70px;
+    --tab-h: 30px;
+    --head: 76px;
+    --row: 56px;
+    --sheet-h: max(400px, calc(70svh - var(--head)));
+    display: block;
+    height: auto;
+    max-width: none;
+    overflow: visible;
+    padding: 0 16px calc(2.5rem + env(safe-area-inset-bottom));
+  }
+
+  .root::before {
+    display: none;
+  }
+
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    align-items: center;
+    margin: 0 -16px;
+    padding: 4px 16px;
+    background: var(--sky);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .fig {
+    grid-auto-flow: column;
+    gap: 0.6rem;
+    padding: 0;
+  }
+
+  .figRule {
+    display: none;
+  }
+
+  .left {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "id"
+      "blocker"
+      "track"
+      "link";
+    padding-top: 1.5rem;
+  }
+
+  .role {
+    font-size: clamp(2.1rem, 9vw, 2.6rem);
+  }
+
+  .track {
+    margin-top: 1.5rem;
+  }
+
+}
+
+/* ---------------------------------------------------------------- */
+/* Reduced motion: state changes cut                                 */
+/* ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .left {
+    animation: none;
+  }
+}
+
+/* Looping ambient motion advances on the shared 30 Hz clock (theme/ambient.ts). `!important`:
+   the animation shorthands above reset the play state. */
+@media (prefers-reduced-motion: no-preference) {
+  .roleEmpty,
+  .nodeCore::after,
+  .node[data-state="needs"]::before,
+  .wire[data-wire="flow"] line {
+    animation-play-state: paused !important;
+  }
+}

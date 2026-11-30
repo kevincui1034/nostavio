@@ -1,0 +1,12 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+django = "*"
+psycopg = {extras = ["binary"], version = ">=3.2"}
+fictional-heron-maps = "*"
+
+[dev-packages]
+pytest-django = "*"

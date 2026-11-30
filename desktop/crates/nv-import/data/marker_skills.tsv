@@ -1,0 +1,121 @@
+# The built-in marker-to-skill table (round 5, area B). One rule per line:
+#   marker <TAB> skill
+# A marker is a project-relative path (`/` separated, compared ignoring ASCII case) that matches
+# at any depth of the project: `prisma/schema.prisma` matches `apps/web/prisma/schema.prisma`.
+# A trailing `/` names a folder (`.github/workflows/`); `*` matches any run of characters inside
+# one name (`*.tf`, `next.config.*`). Every skill is spelled as `nv_core::lexicon` spells it (a
+# test checks). These are the defaults of the RULES page's marker table.
+
+# Containers, CI and deployment
+Dockerfile	Docker
+Dockerfile.*	Docker
+*.dockerfile	Docker
+docker-compose.yml	Docker
+docker-compose.yaml	Docker
+docker-compose.*.yml	Docker
+docker-compose.*.yaml	Docker
+compose.yml	Docker
+compose.yaml	Docker
+.github/workflows/	GitHub Actions
+.gitlab-ci.yml	GitLab CI
+.circleci/	CircleCI
+Jenkinsfile	Jenkins
+vercel.json	Vercel
+netlify.toml	Netlify
+fly.toml	Fly.io
+Procfile	Heroku
+heroku.yml	Heroku
+wrangler.toml	Cloudflare
+wrangler.json	Cloudflare
+wrangler.jsonc	Cloudflare
+firebase.json	Firebase
+.firebaserc	Firebase
+supabase/	Supabase
+nginx.conf	Nginx
+
+# Infrastructure as code and clusters
+*.tf	Terraform
+.terraform.lock.hcl	Terraform
+k8s/	Kubernetes
+kubernetes/	Kubernetes
+kustomization.yaml	Kubernetes
+skaffold.yaml	Kubernetes
+Chart.yaml	Helm
+Chart.yaml	Kubernetes
+helm/	Helm
+Pulumi.yaml	Pulumi
+cdk.json	AWS
+samconfig.toml	AWS
+buildspec.yml	AWS
+serverless.yml	AWS
+cloudformation/	CloudFormation
+ansible.cfg	Ansible
+playbook.yml	Ansible
+prometheus.yml	Prometheus
+
+# Frameworks and tools by their config files
+prisma/schema.prisma	Prisma
+schema.prisma	Prisma
+tsconfig.json	TypeScript
+next.config.*	Next.js
+nuxt.config.*	Nuxt
+svelte.config.*	Svelte
+astro.config.*	Astro
+angular.json	Angular
+tailwind.config.*	Tailwind
+vite.config.*	Vite
+vitest.config.*	Vitest
+jest.config.*	Jest
+playwright.config.*	Playwright
+cypress.config.*	Cypress
+cypress.json	Cypress
+webpack.config.*	Webpack
+.eslintrc*	ESLint
+eslint.config.*	ESLint
+.babelrc	Babel
+babel.config.*	Babel
+rollup.config.*	Rollup
+turbo.json	Turborepo
+.storybook/	Storybook
+deno.json	Deno
+deno.jsonc	Deno
+bun.lockb	Bun
+bun.lock	Bun
+manage.py	Django
+pytest.ini	pytest
+conftest.py	pytest
+*.ipynb	Jupyter
+dbt_project.yml	dbt
+airflow.cfg	Airflow
+MLproject	MLflow
+
+# Build systems and platforms
+*.csproj	.NET
+*.fsproj	.NET
+*.sln	.NET
+global.json	.NET
+AndroidManifest.xml	Android
+gradlew	Gradle
+build.gradle	Gradle
+build.gradle.kts	Gradle
+settings.gradle	Gradle
+settings.gradle.kts	Gradle
+pom.xml	Maven
+mvnw	Maven
+CMakeLists.txt	CMake
+WORKSPACE	Bazel
+WORKSPACE.bazel	Bazel
+MODULE.bazel	Bazel
+BUILD.bazel	Bazel
+.bazelrc	Bazel
+
+# Interfaces
+*.proto	Protocol Buffers
+buf.yaml	Protocol Buffers
+openapi.yaml	OpenAPI
+openapi.yml	OpenAPI
+openapi.json	OpenAPI
+swagger.json	OpenAPI
+swagger.yaml	OpenAPI
+*.graphql	GraphQL
+*.gql	GraphQL

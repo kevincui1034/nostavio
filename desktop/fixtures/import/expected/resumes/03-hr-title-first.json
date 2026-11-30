@@ -1,0 +1,215 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "03-hr-title-first.txt"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Priya Raman",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "priya.raman@inbox.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "(555) 010-3388",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "Columbus, OH",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "linkedin",
+      "value": "linkedin.com/in/priya-raman-hr",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "selfIntro",
+      "value": "HR generalist who has run the full employee cycle for teams of 80 to 600 people, from hiring plans to exit interviews.",
+      "from": "résumé, Profile"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "job",
+      "name": "Northfield Manufacturing Co.",
+      "role": "HR Generalist",
+      "summary": "",
+      "dates": "March 2021 – Present",
+      "location": "Columbus, OH",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Run hiring for three plants, about 140 hires a year.",
+          "origin": {
+            "kind": "resume",
+            "file": "03-hr-title-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Rewrote the attendance policy with the union stewards; grievances halved.",
+          "origin": {
+            "kind": "resume",
+            "file": "03-hr-title-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Moved onboarding paperwork into Workday.",
+          "origin": {
+            "kind": "resume",
+            "file": "03-hr-title-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Workday"
+      ],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Bluegrass Regional Medical Center",
+      "role": "Human Resources Coordinator",
+      "summary": "",
+      "dates": "June 2017 – February 2021",
+      "location": "Lexington, KY",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Scheduled 900 interviews a year across 30 departments.",
+          "origin": {
+            "kind": "resume",
+            "file": "03-hr-title-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Kept I-9 and licence files audit-ready; passed two state audits.",
+          "origin": {
+            "kind": "resume",
+            "file": "03-hr-title-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Summit Staffing Partners",
+      "role": "Recruiting Assistant",
+      "summary": "",
+      "dates": "August 2015 – May 2017",
+      "location": "Lexington, KY",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Screened applicants for warehouse and clerical roles.",
+          "origin": {
+            "kind": "resume",
+            "file": "03-hr-title-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "University of Bluegrass Hills",
+      "role": "Bachelor of Arts",
+      "summary": "Psychology",
+      "dates": "2015",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "Recruiting & onboarding",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Employee relations",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "FMLA & ADA leave",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Workday",
+      "category": null,
+      "seenIn": [
+        "résumé",
+        "Northfield Manufacturing Co."
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Payroll coordination",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Policy writing",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "resume",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

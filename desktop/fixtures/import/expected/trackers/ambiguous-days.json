@@ -1,0 +1,83 @@
+{
+  "source": {
+    "kind": "applications",
+    "file": "ambiguous-days.csv"
+  },
+  "identity": [],
+  "entries": [],
+  "skills": [],
+  "applications": [
+    {
+      "company": "Harbor Point Foods",
+      "role": "Inventory Planner",
+      "date": null,
+      "status": "Applied",
+      "outcome": "waiting",
+      "link": "",
+      "notes": "Date as written: 03/04/2026"
+    },
+    {
+      "company": "Aire Valley Council",
+      "role": "Systems Administrator",
+      "date": null,
+      "status": "Rejected",
+      "outcome": "rejected",
+      "link": "",
+      "notes": "Date as written: 05/06/2026"
+    },
+    {
+      "company": "Evergreen Property Management",
+      "role": "Office Manager",
+      "date": "2026-07-07",
+      "status": "Applied",
+      "outcome": "waiting",
+      "link": "",
+      "notes": ""
+    }
+  ],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [
+    {
+      "what": "the days in the column \"Date Applied\" (2 rows)",
+      "why": "the day and the month cannot be told apart (03/04/2026); say which comes first and read again"
+    }
+  ],
+  "reader": {
+    "reader": "applications",
+    "score": 87,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": {
+    "headers": [
+      "Company",
+      "Role",
+      "Date Applied",
+      "Status"
+    ],
+    "map": {
+      "company": "Company",
+      "role": "Role",
+      "date": "Date Applied",
+      "status": "Status",
+      "link": null,
+      "notes": null,
+      "location": null,
+      "compensation": null,
+      "dayFirst": null
+    },
+    "confidence": {
+      "company": 98,
+      "role": 98,
+      "date": 99,
+      "status": 99,
+      "link": 0,
+      "notes": 0,
+      "location": 0,
+      "compensation": 0
+    }
+  },
+  "draftsSkipped": 0
+}

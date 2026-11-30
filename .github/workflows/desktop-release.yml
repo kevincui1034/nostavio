@@ -1,0 +1,130 @@
+# Desktop app release.
+#
+# A `v*` tag builds the Windows installer with the same command as on a developer PC
+# (desktop/tools/package-windows.ps1 -Release), signed for the in-app updater, and attaches the
+# installer, its .sig and latest.json to a DRAFT GitHub release for that tag, with the tag's
+# annotation as the release notes. Publishing the draft by hand is what makes the update go
+# live: installed copies read releases/latest/download/latest.json, which only a published
+# release answers. Manual runs (workflow_dispatch) build and upload the workflow artifact only.
+#
+# Secrets: TAURI_SIGNING_PRIVATE_KEY (the updater key's text; required, the build fails
+# without it) and TAURI_SIGNING_PRIVATE_KEY_PASSWORD (may be empty). No code signing yet.
+name: desktop-release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows installer
+    runs-on: windows-latest
+    permissions:
+      contents: write # the draft release (tag runs only)
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The tag's annotation (the release notes) needs the tag object itself.
+          fetch-depth: 0
+
+      - name: Fetch the tag's annotation
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: git fetch --force origin "refs/tags/${{ github.ref_name }}:refs/tags/${{ github.ref_name }}"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: desktop/ui/package-lock.json
+
+      # rustup is on the runner; desktop/rust-toolchain.toml selects stable with rustfmt and
+      # clippy, installed on first use.
+      - name: Rust toolchain
+        working-directory: desktop
+        run: |
+          rustup show active-toolchain
+          rustc -vV
+
+      - name: The tag is the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        working-directory: desktop
+        run: |
+          $meta = cargo metadata --format-version 1 --no-deps --locked | ConvertFrom-Json
+          $version = ($meta.packages | Where-Object { $_.name -eq "nv-shell" }).version
+          $tag = "${{ github.ref_name }}"
+          if ($tag -ne "v$version") { Write-Error "the tag $tag does not match the version in desktop/Cargo.toml (v$version)"; exit 1 }
+          Write-Host "tag $tag = version $version"
+
+      - name: Release notes from the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          $tag = "${{ github.ref_name }}"
+          if ((git cat-file -t $tag) -ne "tag") { Write-Error "$tag is not an annotated tag: its annotation is the release notes (git tag -a $tag -m ...)"; exit 1 }
+          $notes = git tag -l --format='%(contents)' $tag
+          Set-Content -Encoding utf8 -Path "$env:RUNNER_TEMP\notes.txt" -Value ($notes -join "`n")
+
+      - name: Build the installer (signed for the updater)
+        id: package
+        working-directory: desktop
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) { Write-Error "the TAURI_SIGNING_PRIVATE_KEY secret is missing: an unsigned build cannot update installed copies"; exit 1 }
+          $notes = Join-Path $env:RUNNER_TEMP "notes.txt"
+          if (Test-Path $notes) {
+            ./tools/package-windows.ps1 -Ci -Release -Notes $notes
+          } else {
+            ./tools/package-windows.ps1 -Ci -Release
+          }
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Upload the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: nostavio-windows-installer
+          path: |
+            ${{ steps.package.outputs.installer }}
+            ${{ steps.package.outputs.signature }}
+            ${{ steps.package.outputs.manifest }}
+          if-no-files-found: error
+
+      - name: Draft release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          INSTALLER: ${{ steps.package.outputs.installer }}
+          SIGNATURE: ${{ steps.package.outputs.signature }}
+          MANIFEST: ${{ steps.package.outputs.manifest }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $repo = "${{ github.repository }}"
+          foreach ($f in @($env:INSTALLER, $env:SIGNATURE, $env:MANIFEST)) { if (-not $f -or -not (Test-Path $f)) { Write-Error "missing release file: $f"; exit 1 } }
+          gh release view $tag --repo $repo *> $null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag --repo $repo --draft --title "Nostavio $tag" --notes-file "$env:RUNNER_TEMP\notes.txt"
+            if ($LASTEXITCODE -ne 0) { exit 1 }
+          }
+          gh release upload $tag $env:INSTALLER $env:SIGNATURE $env:MANIFEST --repo $repo --clobber
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+  macos:
+    name: macOS check (port not done)
+    runs-on: macos-latest
+    # The Mac port is NOT done (it is being audited separately): this job only shows whether
+    # the workspace compiles there, and never fails the workflow.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: cargo check --workspace
+        working-directory: desktop
+        run: cargo check --workspace

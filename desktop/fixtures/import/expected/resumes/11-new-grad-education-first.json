@@ -1,0 +1,278 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "11-new-grad-education-first.txt"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Lena Fischer",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "lena.fischer@uni-mail.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "555-010-4410",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "Madison, WI",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "github",
+      "value": "github.com/lenafischer",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "languages",
+      "value": "English",
+      "from": "résumé, SKILLS"
+    },
+    {
+      "field": "languages",
+      "value": "German",
+      "from": "résumé, SKILLS"
+    },
+    {
+      "field": "coursework",
+      "value": "Operating Systems",
+      "from": "résumé, education"
+    },
+    {
+      "field": "coursework",
+      "value": "Embedded Systems",
+      "from": "résumé, education"
+    },
+    {
+      "field": "coursework",
+      "value": "Computer Networks",
+      "from": "résumé, education"
+    },
+    {
+      "field": "coursework",
+      "value": "Machine Learning",
+      "from": "résumé, education"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "education",
+      "name": "Lakeview University",
+      "role": "B.S.",
+      "summary": "Computer Engineering",
+      "dates": "Expected May 2026",
+      "location": "Madison, WI",
+      "link": "",
+      "bullets": [
+        {
+          "text": "GPA: 3.7/4.0",
+          "origin": {
+            "kind": "resume",
+            "file": "11-new-grad-education-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Northwind Instruments",
+      "role": "Firmware Engineering Intern",
+      "summary": "",
+      "dates": "Jun 2025 – Aug 2025",
+      "location": "Milwaukee, WI",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Wrote a C driver for the new humidity sensor and its test harness.",
+          "origin": {
+            "kind": "resume",
+            "file": "11-new-grad-education-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Found and fixed a race in the bootloader that bricked 1 in 400 units.",
+          "origin": {
+            "kind": "resume",
+            "file": "11-new-grad-education-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "project",
+      "name": "Pocket Seismograph",
+      "role": "",
+      "summary": "",
+      "dates": "Sep 2024 – Dec 2024",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Built a low-cost seismograph from an accelerometer and a Raspberry Pi.",
+          "origin": {
+            "kind": "resume",
+            "file": "11-new-grad-education-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Logged two months of readings and plotted them with pandas.",
+          "origin": {
+            "kind": "resume",
+            "file": "11-new-grad-education-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "C",
+        "Python",
+        "pandas"
+      ],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "project",
+      "name": "Campus Bike Counter",
+      "role": "",
+      "summary": "",
+      "dates": "",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Counted bikes at three racks with a camera and OpenCV; shared the data with the city.",
+          "origin": {
+            "kind": "resume",
+            "file": "11-new-grad-education-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "OpenCV"
+      ],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "C",
+      "category": "Languages",
+      "seenIn": [
+        "résumé",
+        "Pocket Seismograph"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "C++",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Python",
+      "category": "Languages",
+      "seenIn": [
+        "résumé",
+        "Pocket Seismograph"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Rust",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Git",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Linux",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "KiCad",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Docker",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "pandas",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "Pocket Seismograph"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "OpenCV",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "Campus Bike Counter"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "resume",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

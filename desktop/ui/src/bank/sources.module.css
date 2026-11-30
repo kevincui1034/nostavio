@@ -1,0 +1,348 @@
+/* Bank › Sources (area 3). */
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.5rem;
+}
+
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 3rem;
+  padding: 0.5rem 0;
+}
+
+.row[data-ghost] {
+  border-bottom: 1px dashed var(--line-strong);
+  animation: ghostIn 300ms var(--ease-out);
+}
+
+@keyframes ghostIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.glyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 8px;
+  background: rgba(21, 45, 59, 0.05);
+  color: var(--ink-soft);
+}
+
+.source {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.row > .source {
+  flex: 1 1 auto;
+}
+
+.repo {
+  border-bottom: 1px solid var(--line);
+}
+
+.repo:last-of-type {
+  border-bottom: 0;
+}
+
+.repoText {
+  display: grid;
+  flex: 1 1 auto;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.rowFail {
+  padding: 0 0 0.65rem 2.7rem;
+}
+
+.row[data-older] {
+  min-height: 2.4rem;
+  padding-top: 0.2rem;
+}
+
+.row[data-older] .source {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+/* Round 4 correction: the project's dates beside its name, its one-line description and the
+   path or link beneath. */
+.repoDates {
+  margin-left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.repoAbout {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.repoPath {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.repoMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+}
+
+/* A repository's error: the host's own sentence, in sentence case, quiet. */
+.sentence {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.sentence::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--citron);
+  box-shadow: 0 0 0 1px rgba(21, 45, 59, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ---------------------------------------------------------------- */
+/* Connect                                                           */
+/* ---------------------------------------------------------------- */
+
+.connect {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 2.75rem;
+  padding: 0 0.3rem 0 0.85rem;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: box-shadow 240ms ease;
+}
+
+.field:focus-within {
+  box-shadow:
+    inset 0 0 0 1px rgba(52, 91, 243, 0.7),
+    0 0 0 3px rgba(52, 91, 243, 0.1);
+}
+
+.field > button:last-child {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.9rem;
+  caret-color: var(--cobalt);
+}
+
+.input::placeholder {
+  color: var(--ink-muted);
+}
+
+.under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.remote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row[data-ghost] {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Round 5: the strip at the top of WORK                             */
+/* ---------------------------------------------------------------- */
+
+.strip {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 0.4rem;
+}
+
+.stripAside {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 0.35rem;
+  padding: 0.15rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(21, 45, 59, 0.035);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.importRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) max-content;
+}
+
+.list .row {
+  min-height: 2.6rem;
+  padding: 0.35rem 0;
+}
+
+.list .row[data-older] {
+  min-height: 2.2rem;
+}
+
+.list > .row + .row,
+.list > .row + .repo,
+.list > .repo + .row,
+.list > .all + .repo {
+  border-top: 1px solid var(--line);
+}
+
+.list .glyph {
+  width: 1.75rem;
+  height: 1.75rem;
+  background: rgba(21, 45, 59, 0.06);
+}
+
+.all {
+  justify-self: start;
+  min-height: 1.9rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.35em;
+}
+
+.all:hover {
+  color: var(--ink);
+}
+
+.connectToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 1.7rem;
+  padding: 0 0.7rem 0 0.55rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition:
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.connectToggle:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.all:focus-visible,
+.connectToggle:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.strip .connect {
+  margin-top: 0.75rem;
+}
+
+.list .repo {
+  border-bottom: 0;
+}
+
+.under > .remote:first-child {
+  gap: 0.9rem;
+}

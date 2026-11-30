@@ -1,0 +1,190 @@
+/* The agent's part of one turn: a quiet summary line (and, folded, one line of what it did),
+   the reply as plain text, a small actions row. Flat. */
+
+.turn {
+  display: flow-root;
+  padding: 4px 0 2px;
+}
+
+.turn:focus {
+  outline: none;
+}
+
+.turn:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+/* ---------------- Summary ---------------- */
+
+.summary {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  padding: 6px 0 4px;
+}
+
+.summaryButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 28px;
+  margin-left: -0.45rem;
+  padding: 0 0.45rem;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  font-family: var(--font-sans);
+  font-size: calc(var(--chat-fs, 1.02rem) * 0.84);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  text-align: left;
+}
+
+.summaryButton:not(:disabled):hover {
+  color: var(--ink);
+  background: rgba(52, 91, 243, 0.06);
+}
+
+.summaryButton:disabled {
+  cursor: default;
+}
+
+.summaryButton:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 1px;
+}
+
+.turn[data-state="waiting"] .summaryButton {
+  color: var(--ink);
+}
+
+.chev {
+  flex: none;
+  transition: transform 240ms var(--ease-out);
+}
+
+[aria-expanded="true"] > .chev {
+  transform: rotate(90deg);
+}
+
+/* Folded: what the steps did, in one line. */
+.sentence {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  max-width: 100%;
+  margin: 0;
+  font-size: calc(var(--chat-fs, 1.02rem) * 0.84);
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.sentence > span {
+  min-width: 0;
+}
+
+.wrench,
+.tick {
+  flex: none;
+  color: var(--ink-soft);
+}
+
+/* Running: the latest step's line under `Working`. */
+.live {
+  width: 100%;
+  max-width: 640px;
+  padding-top: 2px;
+}
+
+.live > div {
+  padding: 0;
+}
+
+/* Unfolded: the steps, set off by a hairline at their left. */
+.steps {
+  margin: 2px 0 6px;
+  padding-left: 0.85rem;
+  border-left: 1px solid var(--line-strong);
+  animation: open 260ms var(--ease-out) both;
+}
+
+@keyframes open {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+/* ---------------- Actions row ---------------- */
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-height: 32px;
+  padding: 2px 0 10px;
+  margin-left: -0.35rem;
+}
+
+.act {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--ink-soft);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.act:hover {
+  background: rgba(52, 91, 243, 0.08);
+  color: var(--ink);
+}
+
+.act:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 1px;
+}
+
+.time,
+.details,
+.copied {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.time {
+  margin-left: 0.4rem;
+}
+
+/* The turn's time taken and tokens: on hover or focus of the row. */
+.details {
+  margin-left: 0.55rem;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.details::before {
+  content: "· ";
+}
+
+.actions:hover .details,
+.actions:focus-within .details {
+  opacity: 1;
+}
+
+.copied {
+  margin-left: 0.55rem;
+  color: var(--ink);
+}

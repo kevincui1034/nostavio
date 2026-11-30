@@ -1,0 +1,66 @@
+/* Window controls (round 4, D16): three 46px hit areas the full height of the bar, at its far
+   right edge. Quiet: soft ink hairlines, a faint ink wash on hover; close alone fills, in a
+   muted brick red that sits with the ink and citron (no token has it: it lives only here). */
+
+.controls {
+  --close-fill: #b4473c;
+  --close-fill-down: #9b3a30;
+
+  display: flex;
+  flex: none;
+  align-self: stretch;
+}
+
+.control {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.glyph {
+  stroke: currentColor;
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  shape-rendering: geometricPrecision;
+}
+
+.control:hover {
+  background: rgba(21, 45, 59, 0.07);
+  color: var(--ink);
+}
+
+.control:active {
+  background: rgba(21, 45, 59, 0.12);
+}
+
+.control[data-control="close"]:hover {
+  background: var(--close-fill);
+  color: var(--ivory);
+}
+
+.control[data-control="close"]:active {
+  background: var(--close-fill-down);
+  color: var(--ivory);
+}
+
+.control:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control {
+    transition: none;
+  }
+}

@@ -1,0 +1,253 @@
+/* One Jobs row's content (the option element is window-list's). No ambient animation here. */
+
+/* The role takes the whole line above the age and the fit bars; the company, place and tags
+   sit beside them. */
+.inner {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "icon role role"
+    "icon text end";
+  align-items: center;
+  align-content: center;
+  column-gap: 12px;
+  row-gap: 2px;
+  height: 100%;
+  transition: transform 300ms var(--ease-out);
+}
+
+.inner[data-skeleton] {
+  grid-template-areas: "icon text end";
+}
+
+.icon,
+.skIcon {
+  grid-area: icon;
+}
+
+.role {
+  grid-area: role;
+  min-width: 0;
+}
+
+.inner[data-dim] .role,
+.inner[data-dim] .text,
+.inner[data-dim] .end {
+  opacity: 0.62;
+}
+
+.text {
+  grid-area: text;
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.role,
+.where,
+.tags {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.role {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  color: var(--ink);
+}
+
+.where {
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.tags {
+  margin-top: 1px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  white-space: pre;
+  color: var(--ink-soft);
+}
+
+.end {
+  grid-area: end;
+  display: grid;
+  justify-items: end;
+  align-content: center;
+  gap: 5px;
+  min-width: 44px;
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 14px;
+}
+
+.age {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* Fit bars: the launch pad's cobalt bars. */
+.fit {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.fit i {
+  width: 4px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--cobalt);
+  opacity: 0.22;
+}
+
+.fit i[data-on] {
+  opacity: 1;
+}
+
+/* State glyphs */
+
+.glyph {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.newDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cobalt);
+  box-shadow: 0 0 0 2px var(--cobalt-wash);
+}
+
+.bookmark {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.check {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.dashed {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.3;
+  stroke-dasharray: 2.1 2.2;
+}
+
+.dart {
+  margin: -2px -1px;
+}
+
+.word {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+/* Ruled out: the reason on hover, a small glass label to the glyph's left. */
+.ruled {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.why {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 50%;
+  z-index: 4;
+  max-width: 210px;
+  padding: 5px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink);
+  opacity: 0;
+  transform: translate(4px, -50%);
+  transition:
+    opacity 180ms ease,
+    transform 260ms var(--ease-out);
+  pointer-events: none;
+}
+
+.ruled:hover .why,
+:global([role="option"]:hover) .ruled .why,
+:global([data-focus]:focus-visible [data-active]) .ruled .why {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* Skeleton (no shimmer: rows carry no ambient motion) */
+
+.skIcon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--line);
+}
+
+.skLine {
+  display: block;
+  width: 78%;
+  height: 9px;
+  margin: 3px 0;
+  border-radius: 5px;
+  background: var(--line);
+}
+
+.skLine[data-short] {
+  width: 52%;
+}
+
+.skBars {
+  display: block;
+  width: 22px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+/* Round 5: `APPLIED BEFORE`, quiet, at the end of the tag line (ink, a small hollow ring). */
+.before {
+  color: var(--ink);
+}
+
+.beforeRing {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  vertical-align: 0.05em;
+}

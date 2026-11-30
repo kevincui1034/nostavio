@@ -1,0 +1,421 @@
+/* The host switcher popover (area 4): glass, under the host chip, right-aligned. */
+
+.pop {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  z-index: 40;
+  display: grid;
+  gap: 0.7rem;
+  width: 360px;
+  padding: 0.9rem 0.75rem 0.75rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
+  transform-origin: 100% 0;
+  animation: drop 240ms var(--ease-out) both;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+}
+
+/* A small notch pointing at the chip. */
+.pop::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 34px;
+  width: 11px;
+  height: 11px;
+  border-top: 1px solid var(--glass-border);
+  border-left: 1px solid var(--glass-border);
+  border-top-left-radius: 3px;
+  background: var(--paper);
+  transform: rotate(45deg);
+}
+
+.eyebrow,
+.addr,
+.label,
+.inUse,
+.waitWord {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.eyebrow {
+  padding: 0 0.6rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Revoked notice                                                    */
+/* ---------------------------------------------------------------- */
+
+.revoked {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.7rem 0.8rem;
+  border-radius: 12px;
+  background: var(--citron);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.revoked svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.revokedName {
+  display: block;
+  font-size: 0.56rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- */
+/* Hosts                                                             */
+/* ---------------------------------------------------------------- */
+
+.list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  text-align: left;
+  color: var(--ink);
+  transition: background-color 220ms var(--ease-out);
+}
+
+.row:hover:not(:disabled),
+.row:focus-visible {
+  background: rgba(251, 250, 245, 0.95);
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+.row[aria-current="true"] {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.row:disabled {
+  cursor: default;
+}
+
+.row:disabled .name {
+  color: var(--ink-soft);
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  gap: 1px;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.addr {
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+.inUse {
+  font-size: 0.54rem;
+  color: var(--cobalt-deep);
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+}
+
+.dotOn {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(52, 91, 243, 0.16);
+}
+
+.dotRevoked {
+  border-style: dashed;
+}
+
+.forget,
+.back {
+  flex: none;
+  height: 32px;
+  padding: 0 0.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  transition:
+    color 200ms ease,
+    background-color 200ms ease;
+}
+
+.forget:hover,
+.back:hover {
+  color: var(--ink);
+  background: rgba(21, 45, 59, 0.06);
+}
+
+.confirm {
+  display: inline-flex;
+  flex: none;
+  gap: 0.3rem;
+}
+
+.mini {
+  height: 30px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.miniInk {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.mini:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.connect {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 46px;
+  padding: 0 0.7rem;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 10px 10px;
+  background: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--ink);
+  transition: color 200ms ease;
+}
+
+.connect svg {
+  color: var(--cobalt);
+}
+
+.connect:hover {
+  color: var(--cobalt-deep);
+}
+
+.error {
+  margin: 0;
+  padding: 0 0.6rem;
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- */
+/* Connect form                                                      */
+/* ---------------------------------------------------------------- */
+
+.form {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0 0.35rem 0.2rem;
+}
+
+.form .eyebrow {
+  padding: 0;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.input {
+  width: 100%;
+  height: 42px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.input::placeholder {
+  color: var(--ink-muted);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(52, 91, 243, 0.14);
+}
+
+.codeInput {
+  font-size: 1.05rem;
+  letter-spacing: 0.22em;
+}
+
+.inputBad {
+  border-color: var(--ink);
+}
+
+.fail {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  background: var(--citron);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink);
+  animation: shake 360ms var(--ease-out);
+}
+
+@keyframes shake {
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Waiting                                                           */
+/* ---------------------------------------------------------------- */
+
+.waiting {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.35rem 0.35rem 0.25rem 0.5rem;
+}
+
+/* A dot circling a small ring: the request is out, that PC has to accept. */
+.orbit {
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 50%;
+  animation: spin 2.4s linear infinite;
+}
+
+.orbitDot {
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.waitText {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.waitWord {
+  color: var(--ink);
+}
+
+.waitLine {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pop,
+  .fail {
+    animation: none;
+  }
+
+  .orbit {
+    animation: none;
+  }
+}

@@ -1,0 +1,68 @@
+%-------------------------------------------------------------------------------
+% TEMPLATE: cover (LaTeX)                                      Nostavio desktop
+% Plain block letter: left-aligned single-spaced letterhead stack, ~1in margins,
+% no page number, body at 1.4 line spacing with 5pt between paragraphs, single-
+% spaced close. nv-render (`LatexRenderer::emit_letter_tex`) replaces the
+% `% NV:BODY` line; every user string is escaped before it gets here.
+%-------------------------------------------------------------------------------
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[top=0.9in, bottom=0.6in, left=1in, right=1in]{geometry}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage[hidelinks]{hyperref}
+\usepackage{setspace}
+\usepackage[english]{babel}
+\input{glyphtounicode}
+% Apostrophes and quotes extract as ASCII, so the text layer scans clean.
+\pdfglyphtounicode{quoteright}{0027}
+\pdfglyphtounicode{quoteleft}{0027}
+\pdfglyphtounicode{quotedblright}{0022}
+\pdfglyphtounicode{quotedblleft}{0022}
+\pdfgentounicode=1
+
+\pagestyle{empty}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+
+\begin{document}
+
+\begin{singlespace}
+Juno Marsh \\
+555-0187 \\
+\href{mailto:juno@marsh.example}{juno@marsh.example} \\
+\href{https://linkedin.example/in/juno-marsh}{linkedin.example/in/juno-marsh} \\
+\href{https://code.example/juno-marsh}{code.example/juno-marsh} \\
+\href{https://marsh.example}{marsh.example}
+\end{singlespace}
+
+\vspace{9pt}
+
+\begin{singlespace}
+November 20, 2026 \\[9pt]
+Fernway
+\end{singlespace}
+
+\vspace{9pt}
+
+Dear Hiring Team,
+
+\vspace{6pt}
+
+\begin{spacing}{1.4}
+\setlength{\parskip}{5pt}
+I'm a platform engineer applying for the Senior Platform Engineer role on Fernway's infrastructure team. Fernway's routing product is the kind of system I like working on: lots of small services that have to stay fast and boring under load.
+
+Most of my work has centred on owning systems end to end. At Brightwater Freight I moved our services onto a shared deploy platform and spent a lot of time on the parts nobody sees, like alerts that page the right person and runbooks that make a 3am page short. I've learned that the hard part is rarely the code; it's making the system easy to reason about when something goes wrong.
+
+I write mostly Rust and Go, and I'm comfortable in Kubernetes, Terraform and PostgreSQL. More than anything, I want to work on a team that treats reliability as a product feature. Thank you for considering my application, and I'd welcome the chance to talk further.
+
+\end{spacing}
+
+\vspace{6pt}
+
+\begin{singlespace}
+Best regards, \\
+Juno Marsh
+\end{singlespace}
+
+\end{document}

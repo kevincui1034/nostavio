@@ -1,0 +1,199 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "nurse.pdf"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Dana Whitfield",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "dana.whitfield@mail.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "555-010-2291",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "Portland, OR",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "selfIntro",
+      "value": "Registered nurse with eight years in cardiac step-down and telemetry units. Calm in a rapid response, careful with charting, and the unit's go-to preceptor for new graduates.",
+      "from": "résumé, PROFESSIONAL SUMMARY"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "job",
+      "name": "Brightwater Health Systems",
+      "role": "Registered Nurse, Cardiac Step-Down Unit",
+      "summary": "",
+      "dates": "Jun 2019 – Present",
+      "location": "Portland, OR",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Care for four to five post-procedure cardiac patients per 12-hour shift.",
+          "origin": {
+            "kind": "resume",
+            "file": "nurse.pdf"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Precept new graduate nurses; eleven completed orientation since 2021.",
+          "origin": {
+            "kind": "resume",
+            "file": "nurse.pdf"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Chair the unit's falls committee; falls fell 30% in 2023.",
+          "origin": {
+            "kind": "resume",
+            "file": "nurse.pdf"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Mercy Ridge Hospital",
+      "role": "Staff Nurse, Telemetry",
+      "summary": "",
+      "dates": "May 2016 – May 2019",
+      "location": "Salem, OR",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Monitored telemetry for up to 24 patients and escalated rhythm changes.",
+          "origin": {
+            "kind": "resume",
+            "file": "nurse.pdf"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Trained the night shift on the new Epic charting workflow.",
+          "origin": {
+            "kind": "resume",
+            "file": "nurse.pdf"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "Willamette Valley College of Nursing",
+      "role": "Bachelor of Science",
+      "summary": "Nursing",
+      "dates": "2016",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "Telemetry monitoring",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Cardiac assessment",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "IV therapy",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Wound care",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Patient education",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Epic EHR",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [
+    {
+      "what": "a line under LICENSES & CERTIFICATIONS: Registered Nurse, Oregon State Board of Nursing",
+      "why": "the bank has no place for certifications yet"
+    },
+    {
+      "what": "a line under LICENSES & CERTIFICATIONS: Basic Life Support (BLS), American Heart Association",
+      "why": "the bank has no place for certifications yet"
+    },
+    {
+      "what": "a line under LICENSES & CERTIFICATIONS: Advanced Cardiovascular Life Support (ACLS)",
+      "why": "the bank has no place for certifications yet"
+    }
+  ],
+  "reader": {
+    "reader": "resume",
+    "score": 96,
+    "unplaced": [
+      "RN, BSN"
+    ],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

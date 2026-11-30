@@ -1,0 +1,21 @@
+Latin Modern Roman (OpenType), version 2.004
+Copyright 2003, 2009 B. Jackowski and J. M. Nowacki (on behalf of TeX users groups).
+
+These files are released under the GUST Font License, an instance of the LaTeX
+Project Public License (LPPL 1.3c or later). Both texts are beside this file,
+unmodified:
+  GUST-FONT-LICENSE.txt  (version 1.0, from http://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt)
+  LPPL-1.3c.txt          (from https://www.latex-project.org/lppl/lppl-1-3c.txt)
+The license requests (but does not require) that modified versions be renamed.
+These files are unmodified copies from the TeX Live `lm` package
+(texmf-dist/fonts/opentype/public/lm/):
+
+  lmroman9-regular.otf   lmroman9-bold.otf   lmroman9-italic.otf
+  lmroman10-regular.otf  lmroman10-bold.otf  lmroman10-italic.otf
+  lmroman10-bolditalic.otf
+  lmroman12-regular.otf  lmroman12-bold.otf
+  lmromancaps10-regular.otf
+
+They are compiled into nv-render (`include_bytes!`) so every PDF is set with the
+same fonts on every machine. Latin Modern is the OpenType form of Computer
+Modern, the fonts pdflatex uses for Jake's template.

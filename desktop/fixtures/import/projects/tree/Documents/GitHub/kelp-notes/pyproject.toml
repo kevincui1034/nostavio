@@ -1,0 +1,18 @@
+[project]
+name = "kelp-notes"
+version = "0.3.0"
+description = "Field notes API"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi[standard]>=0.115",
+  "SQLAlchemy>=2.0 ; python_version >= '3.11'",
+  "psycopg2_binary==2.9.10",
+  "pydantic>=2",
+  "some-unknown-helper>=1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov"]
+
+[tool.ruff]
+line-length = 100

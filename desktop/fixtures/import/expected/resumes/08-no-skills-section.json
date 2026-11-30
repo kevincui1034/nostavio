@@ -1,0 +1,149 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "08-no-skills-section.txt"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Theo Brandt",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "theo.brandt@mailbox.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "555-010-8840",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "Raleigh, NC",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "selfIntro",
+      "value": "Operations analyst with a background in warehouse planning and a habit of automating the spreadsheet everyone dreads.",
+      "from": "résumé, Summary"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "job",
+      "name": "Pinecrest Distribution",
+      "role": "Operations Analyst",
+      "summary": "",
+      "dates": "Feb 2021 – Present",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Automated the weekly labour forecast; planners got back six hours a week.",
+          "origin": {
+            "kind": "resume",
+            "file": "08-no-skills-section.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Mapped pick paths for two new aisles and cut walking time by 15%.",
+          "origin": {
+            "kind": "resume",
+            "file": "08-no-skills-section.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Harbor Point Foods",
+      "role": "Inventory Planner",
+      "summary": "",
+      "dates": "Jun 2018 – Jan 2021",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Kept stock-outs under 2% across 3,000 SKUs.",
+          "origin": {
+            "kind": "resume",
+            "file": "08-no-skills-section.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Ran the quarterly cycle counts with a crew of eight.",
+          "origin": {
+            "kind": "resume",
+            "file": "08-no-skills-section.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Harbor Point Foods",
+      "role": "Warehouse Associate",
+      "summary": "",
+      "dates": "May 2016 – May 2018",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Picked, packed and loaded outbound orders on the night shift.",
+          "origin": {
+            "kind": "resume",
+            "file": "08-no-skills-section.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "Piedmont Valley University",
+      "role": "B.S.",
+      "summary": "Business Administration",
+      "dates": "2016",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "resume",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

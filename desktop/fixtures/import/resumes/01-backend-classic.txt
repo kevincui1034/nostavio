@@ -1,0 +1,39 @@
+JUNO MARSH
+Backend Engineer
+juno@marsh.example | (555) 010-4477 | Portland, OR | github.com/junomarsh | linkedin.com/in/juno-marsh
+
+SUMMARY
+Backend engineer with six years of building payment and logistics systems in Go and Rust.
+
+EXPERIENCE
+Ledgerline Payments                                   Portland, OR
+Senior Backend Engineer                               Jun 2022 – Present
+• Moved the settlement batch from cron scripts to a Kafka pipeline, cutting
+  end-of-day close from 3 hours to 25 minutes.
+• Led a team of four through the PostgreSQL 15 upgrade with no downtime.
+• Wrote the idempotency layer used by every payout API.
+
+Brindle Logistics                                     Seattle, WA
+Backend Engineer                                      Aug 2019 – May 2022
+• Built the route-pricing service in Go, serving 2,000 requests a second.
+• Added tracing with OpenTelemetry across nine services.
+
+Kettle & Pine Software                                Remote
+Software Engineer                                     Jan 2018 – Jul 2019
+• Shipped the first REST API for the scheduling product.
+
+PROJECTS
+Tidewatch — tide alerts for small harbours | Rust, Axum, PostgreSQL
+• Sends a push alert when the water passes a mark the user sets.
+• Runs on one small VM for 300 users.
+
+EDUCATION
+Cascade State University                              2014 – 2018
+B.S. in Computer Science
+Relevant Coursework: Distributed Systems, Databases, Compilers
+
+SKILLS
+Languages: Go, Rust, Python, SQL
+Frameworks: Axum, gRPC, React
+Databases: PostgreSQL, Redis, Kafka
+Tools: Docker, Kubernetes, Terraform, GitHub Actions

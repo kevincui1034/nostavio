@@ -1,0 +1,155 @@
+/* The drop area: a large dashed field on the paper, the cobalt wash while a drag is over it. */
+
+.area {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 2.1rem 1.5rem 1.6rem;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: 16px;
+  background: rgba(255, 254, 250, 0.6);
+  text-align: center;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.area[data-over] {
+  border-color: var(--cobalt);
+  background: var(--cobalt-wash);
+}
+
+.compact {
+  gap: 0.4rem;
+  padding: 1.1rem 1.2rem 1rem;
+}
+
+.compact .glyph {
+  display: none;
+}
+
+.compact .actions {
+  margin-top: 0.3rem;
+}
+
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+}
+
+.area[data-over] .glyph {
+  border-color: rgba(52, 91, 243, 0.4);
+  color: var(--cobalt-deep);
+}
+
+.line {
+  max-width: 30rem;
+  margin: 0.2rem 0 0;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-style: italic;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.compact .line {
+  font-size: 1.15rem;
+}
+
+.kinds {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-top: 0.55rem;
+}
+
+.choose {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ivory);
+  transition: background-color 200ms ease;
+}
+
+.choose:hover {
+  background: #0d2230;
+}
+
+.folder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chooseQuiet {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 200ms ease;
+}
+
+.chooseQuiet:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.chooseQuiet:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.choose:focus-visible,
+.chooseQuiet:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.note {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.note::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.5rem;
+  border-radius: 999px;
+  background: var(--citron);
+  box-shadow: 0 0 0 1px rgba(21, 45, 59, 0.25);
+}
+
+.upload {
+  display: none;
+}

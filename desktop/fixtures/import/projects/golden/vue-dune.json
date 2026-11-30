@@ -1,0 +1,41 @@
+{
+  "card": {
+    "commits": null,
+    "files": 6,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "Vue"
+      },
+      {
+        "files": 1,
+        "language": "TypeScript"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 11,
+    "manifests": [
+      "package.json"
+    ],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "Supabase",
+      "Nuxt",
+      "Vue",
+      "Vitest"
+    ],
+    "yourShare": null
+  },
+  "name": "Dune Walks",
+  "skills": [
+    "Supabase",
+    "Nuxt",
+    "Vue",
+    "Vitest"
+  ],
+  "summary": "Guided dune walks: routes, tides and a booking page."
+}

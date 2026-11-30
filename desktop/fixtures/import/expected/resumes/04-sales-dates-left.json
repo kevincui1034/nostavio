@@ -1,0 +1,207 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "04-sales-dates-left.txt"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "MARCUS OYELARAN",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "marcus.o@post.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "555.010.6612",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "Denver, CO",
+      "from": "résumé, contact block"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "job",
+      "name": "Larkspur Supply Co.",
+      "role": "Senior Account Executive",
+      "summary": "",
+      "dates": "2020 – Present",
+      "location": "Denver, CO",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Closed $1.4M in new annual contracts in 2023, 128% of quota.",
+          "origin": {
+            "kind": "resume",
+            "file": "04-sales-dates-left.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Opened the Front Range hospital segment: nine new accounts.",
+          "origin": {
+            "kind": "resume",
+            "file": "04-sales-dates-left.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Coach two junior reps on discovery calls.",
+          "origin": {
+            "kind": "resume",
+            "file": "04-sales-dates-left.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Fern & Field Outfitters",
+      "role": "Account Executive",
+      "summary": "",
+      "dates": "2017 – 2020",
+      "location": "Boulder, CO",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Grew wholesale revenue in the Mountain region from $380K to $910K.",
+          "origin": {
+            "kind": "resume",
+            "file": "04-sales-dates-left.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Ran the spring trade-show booth three years running.",
+          "origin": {
+            "kind": "resume",
+            "file": "04-sales-dates-left.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Tallgrass Software",
+      "role": "Sales Development Representative",
+      "summary": "",
+      "dates": "2015 – 2017",
+      "location": "Remote",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Booked 40 qualified meetings a quarter for four account executives.",
+          "origin": {
+            "kind": "resume",
+            "file": "04-sales-dates-left.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "Front Range University",
+      "role": "B.A.",
+      "summary": "Communication",
+      "dates": "2011 – 2015",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "Consultative selling",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Territory planning",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Salesforce",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "HubSpot",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Contract negotiation",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Forecasting",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [
+    {
+      "what": "a line under AWARDS: President's Club, Larkspur Supply Co., 2022 and 2023",
+      "why": "not a section the bank keeps"
+    }
+  ],
+  "reader": {
+    "reader": "resume",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

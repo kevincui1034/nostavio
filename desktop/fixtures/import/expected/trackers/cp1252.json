@@ -1,0 +1,70 @@
+{
+  "source": {
+    "kind": "applications",
+    "file": "cp1252.csv"
+  },
+  "identity": [],
+  "entries": [],
+  "skills": [],
+  "applications": [
+    {
+      "company": "Café Lumière",
+      "role": "Barista Lead",
+      "date": "2026-03-02",
+      "status": "Applied",
+      "outcome": "waiting",
+      "link": "",
+      "notes": "Café near the harbour – weekends"
+    },
+    {
+      "company": "Señor Frío Ltd",
+      "role": "Store Manager",
+      "date": "2026-03-09",
+      "status": "Rejected",
+      "outcome": "rejected",
+      "link": "",
+      "notes": "“Not this time”"
+    }
+  ],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "applications",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": {
+    "headers": [
+      "Company",
+      "Role",
+      "Date",
+      "Status",
+      "Notes"
+    ],
+    "map": {
+      "company": "Company",
+      "role": "Role",
+      "date": "Date",
+      "status": "Status",
+      "link": null,
+      "notes": "Notes",
+      "location": null,
+      "compensation": null,
+      "dayFirst": null
+    },
+    "confidence": {
+      "company": 98,
+      "role": 98,
+      "date": 98,
+      "status": 99,
+      "link": 0,
+      "notes": 98,
+      "location": 0,
+      "compensation": 0
+    }
+  },
+  "draftsSkipped": 0
+}

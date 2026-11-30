@@ -1,0 +1,163 @@
+/* Top bar (the website deck's .bar and .wordmark, plus the window's nav and host chip). */
+
+.bar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: var(--bar);
+  padding: 0 var(--side);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Holds `--spin` for the needle (the chart writes it here only). Its own small layer: the needle
+   turns 30 times a second while the chart drifts, and would otherwise repaint the full-window
+   layer it shares with whatever overlaps the chart. */
+.compass {
+  display: inline-flex;
+  will-change: transform;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+  border-radius: 6px;
+}
+
+.wordmark svg {
+  transition: transform 600ms var(--ease-out);
+}
+
+.wordmark:hover svg {
+  transform: rotate(45deg);
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.nav {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: var(--bar);
+}
+
+.navItem {
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 0.7rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  color: var(--ink-soft);
+  transition: color 220ms ease;
+}
+
+.navItem:hover,
+.navItem[aria-current="page"] {
+  color: var(--ink);
+}
+
+.navItem:focus-visible {
+  outline-offset: -6px;
+}
+
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: var(--w, 0px);
+  height: 2px;
+  background: var(--cobalt);
+  transform: translateX(var(--x, 0px));
+  opacity: 0;
+  transition:
+    transform 420ms var(--ease-out),
+    width 420ms var(--ease-out),
+    opacity 240ms ease;
+}
+
+.underline[data-on] {
+  opacity: 1;
+}
+
+/* Inside the frameless window the window controls end the bar, flush with its right edge. */
+.bar[data-frame="drawn"] {
+  padding-right: 0;
+}
+
+.bar[data-frame="drawn"] .end {
+  align-self: stretch;
+}
+
+/* macOS: the system's traffic lights sit over the bar's left end; the wordmark starts after them. */
+.bar[data-frame="native"] {
+  padding-left: var(--traffic-lights-inset);
+}
+
+.hostWrap {
+  position: relative;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 34px;
+  padding: 0 0.85rem 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(251, 250, 245, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: var(--ink);
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.chip:hover,
+.chipOpen {
+  background: var(--paper);
+  border-color: var(--line-strong);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+}
+
+.dot[data-live] {
+  background: var(--cobalt);
+}
+
+/* That PC revoked this device: the citron dot, with the word (never colour alone). */
+.dot[data-revoked] {
+  background: var(--citron);
+  box-shadow: 0 0 0 1px rgba(21, 45, 59, 0.28);
+}
+
+.mode {
+  color: var(--ink-soft);
+}

@@ -1,0 +1,89 @@
+{
+  "source": {
+    "kind": "applications",
+    "file": "formula-cell.csv"
+  },
+  "identity": [],
+  "entries": [],
+  "skills": [],
+  "applications": [
+    {
+      "company": "Copperline Insurance",
+      "role": "Data Analyst",
+      "date": "2026-04-01",
+      "status": "Applied",
+      "outcome": "waiting",
+      "link": "",
+      "notes": "+1 555 010 0000 is the recruiter; Link as written: =HYPERLINK(\"https://jobs.example/copperline/9\",\"Posting\")"
+    },
+    {
+      "company": "Rook & Raven Studio",
+      "role": "Designer",
+      "date": "2026-04-03",
+      "status": "",
+      "outcome": null,
+      "link": "",
+      "notes": "@mention the hiring manager; Link as written: =1+1"
+    },
+    {
+      "company": "Pinecrest Distribution",
+      "role": "Operations Analyst",
+      "date": "2026-04-05",
+      "status": "Interviewing",
+      "outcome": "interviewing",
+      "link": "https://jobs.example/pinecrest/3",
+      "notes": "-2 rounds left"
+    }
+  ],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [
+    {
+      "what": "row 2, column \"Link\": a formula",
+      "why": "kept as text; formulas are never run"
+    },
+    {
+      "what": "row 3, column \"Link\": a formula",
+      "why": "kept as text; formulas are never run"
+    }
+  ],
+  "reader": {
+    "reader": "applications",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": {
+    "headers": [
+      "Company",
+      "Title",
+      "Date",
+      "Status",
+      "Link",
+      "Notes"
+    ],
+    "map": {
+      "company": "Company",
+      "role": "Title",
+      "date": "Date",
+      "status": "Status",
+      "link": "Link",
+      "notes": "Notes",
+      "location": null,
+      "compensation": null,
+      "dayFirst": null
+    },
+    "confidence": {
+      "company": 98,
+      "role": 96,
+      "date": 98,
+      "status": 99,
+      "link": 98,
+      "notes": 98,
+      "location": 0,
+      "compensation": 0
+    }
+  },
+  "draftsSkipped": 0
+}

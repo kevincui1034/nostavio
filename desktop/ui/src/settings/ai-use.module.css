@@ -1,0 +1,169 @@
+/* Settings › AI USE (round 5, area E); the section look matches settings.module.css. */
+
+.section {
+  display: grid;
+  padding-top: 1.9rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 1.6rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.markSlot {
+  display: inline-flex;
+}
+
+.reason {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.quiet,
+.foot {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.quiet {
+  padding: 0.75rem 0;
+}
+
+.foot {
+  margin-top: 0.7rem;
+}
+
+.failed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  padding: 0.75rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+/* The day's total: `0 AI CALLS TODAY · RULES DID THE REST`. */
+.total {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 52px;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+/* Under each row: what Follow means, today's use, and what happens on Never. */
+.meta {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: -0.25rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.today {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.title {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.problem {
+  justify-self: start;
+  margin: 0;
+  padding: 0.25rem 0.5rem;
+  background: color-mix(in srgb, var(--citron) 32%, transparent);
+  color: var(--ink);
+  font-size: 0.75rem;
+}
+
+.instead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.instead[data-on] {
+  color: var(--ink);
+}
+
+.insteadWord {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.instead[data-on] .insteadWord {
+  color: var(--ink);
+}
+
+.small {
+  height: 32px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.small:hover {
+  border-color: var(--ink);
+}
+
+.small:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}

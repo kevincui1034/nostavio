@@ -1,0 +1,37 @@
+[package]
+name = "nv-feed"
+description = "Greenhouse, Lever and Ashby public board clients; link parsing."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# `FakeFeed::demo()` serving the demo postings.
+demo = ["nv-core/demo"]
+# Tests only (nv-feed's own dev-dependency turns it on): the icon fetcher may use plain HTTP to
+# a loopback server. Never enabled by the host.
+icon-test-loopback = []
+
+[dependencies]
+nv-core = { workspace = true, features = ["clock"] }
+reqwest.workspace = true
+tokio.workspace = true
+futures.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+url.workspace = true
+html2text.workspace = true
+regex.workspace = true
+time.workspace = true
+# Company icons (`icon.rs`): PNG, ICO (its BMP entries need `bmp`) and JPEG decoders, PNG encoder.
+image = { version = "0.25.10", default-features = false, features = ["png", "ico", "jpeg"] }
+
+[dev-dependencies]
+nv-feed = { path = ".", features = ["demo", "icon-test-loopback"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,10 @@
+this line is not json at all
+{"type":"system","subtype":"init","session_id":"5d1f0c1e-0000-4000-8000-000000000101","tools":[],"mcp_servers":[],"model":"claude-haiku-5-5"}
+{"type":"brand_new_event_type","payload":{"x":1}}
+{"type":"system","subtype":"api_retry","attempt":1,"max_retries":10,"retry_delay_ms":500,"error_status":529,"error":"overloaded"}
+{"truncated": 
+{"no_type_field":true}
+{"type":"stream_event","event":{"type":"content_block_delta","delta":{"type":"text_delta","text":"o"}}}
+{"type":"assistant","message":{"content":[{"type":"text","text":"ok"}]}}
+
+{"type":"result","subtype":"success","is_error":false,"num_turns":1,"result":"ok","total_cost_usd":0.0006,"usage":{"input_tokens":2,"cache_creation_input_tokens":10,"cache_read_input_tokens":20,"output_tokens":4}}

@@ -1,0 +1,42 @@
+/* The terminal screen's palette (area 5, Terminals). Added beside tokens.css, not inside it:
+   tokens.css is the website's globals.css verbatim. The screen is ink with ivory text; the 16
+   ANSI colours are muted to sit with the theme (the previous window's palette, legible and calm
+   on ink). terminals/palette.ts reads these into xterm.js, which also lifts anything below a
+   4.5:1 contrast. */
+
+:root {
+  /* Ground, text, cursor, selection */
+  --term-ground: #152d3b; /* = --ink */
+  --term-rail: #10242f; /* the tab rail, a shade under the screen so the active tab joins it */
+  --term-tab: rgba(247, 245, 238, 0.06);
+  --term-tab-hover: rgba(247, 245, 238, 0.1);
+  --term-text: #e8e5da; /* ivory, a touch softer for long logs */
+  --term-text-soft: rgba(247, 245, 238, 0.66);
+  --term-cursor: #f7f5ee;
+  --term-cursor-text: #152d3b;
+  --term-selection: rgba(52, 91, 243, 0.45);
+  --term-selection-idle: rgba(52, 91, 243, 0.28);
+  --term-scrollbar: rgba(247, 245, 238, 0.16);
+  --term-scrollbar-hover: rgba(247, 245, 238, 0.28);
+  --term-live: #86a2f7; /* the live dot: cobalt lightened for ink */
+  --term-focus: #a7bcff;
+  --term-veil: rgba(16, 36, 47, 0.78);
+
+  /* ANSI 0..15: normal, then bright */
+  --term-ansi-0: #2b4554; /* black, lifted so it shows on ink */
+  --term-ansi-1: #e08a7c; /* red */
+  --term-ansi-2: #9cc58f; /* green */
+  --term-ansi-3: #e2c87e; /* yellow (wheat, not citron) */
+  --term-ansi-4: #86a2f7; /* blue (cobalt, lightened) */
+  --term-ansi-5: #c79ad6; /* magenta */
+  --term-ansi-6: #7cc4c9; /* cyan */
+  --term-ansi-7: #d5d6cf; /* white */
+  --term-ansi-8: #6f8796; /* bright black */
+  --term-ansi-9: #f0a397;
+  --term-ansi-10: #b7dbaa;
+  --term-ansi-11: #eedb9d;
+  --term-ansi-12: #a7bcff;
+  --term-ansi-13: #dab6e6;
+  --term-ansi-14: #9fd9dd;
+  --term-ansi-15: #f7f5ee; /* bright white = --ivory */
+}

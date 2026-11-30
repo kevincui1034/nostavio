@@ -1,0 +1,354 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "cv.docx"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "JUNO MARSH",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "juno@marsh.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "(555) 010-4477",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "Portland, OR",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "linkedin",
+      "value": "linkedin.com/in/juno-marsh",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "github",
+      "value": "github.com/junomarsh",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "selfIntro",
+      "value": "Backend engineer with six years of building payment and logistics systems in Go and Rust.",
+      "from": "résumé, SUMMARY"
+    },
+    {
+      "field": "coursework",
+      "value": "Distributed Systems",
+      "from": "résumé, education"
+    },
+    {
+      "field": "coursework",
+      "value": "Databases",
+      "from": "résumé, education"
+    },
+    {
+      "field": "coursework",
+      "value": "Compilers",
+      "from": "résumé, education"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "job",
+      "name": "Ledgerline Payments",
+      "role": "Senior Backend Engineer",
+      "summary": "",
+      "dates": "Jun 2022 – Present",
+      "location": "Portland, OR",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Moved the settlement batch from cron scripts to a Kafka pipeline, cutting end-of-day close from 3 hours to 25 minutes.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Led a team of four through the PostgreSQL 15 upgrade with no downtime.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Wrote the idempotency layer used by every payout API.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "PostgreSQL",
+        "Kafka"
+      ],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Brindle Logistics",
+      "role": "Backend Engineer",
+      "summary": "",
+      "dates": "Aug 2019 – May 2022",
+      "location": "Seattle, WA",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Built the route-pricing service in Go, serving 2,000 requests a second.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Added tracing with OpenTelemetry across nine services.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "OpenTelemetry",
+        "Go"
+      ],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Kettle & Pine Software",
+      "role": "Software Engineer",
+      "summary": "",
+      "dates": "Jan 2018 – Jul 2019",
+      "location": "Remote",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Shipped the first REST API for the scheduling product.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "project",
+      "name": "Tidewatch",
+      "role": "",
+      "summary": "tide alerts for small harbours",
+      "dates": "",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Sends a push alert when the water passes a mark the user sets.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Runs on one small VM for 300 users.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Rust",
+        "Axum",
+        "PostgreSQL"
+      ],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "Cascade State University",
+      "role": "B.S.",
+      "summary": "Computer Science",
+      "dates": "2014 – 2018",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "Go",
+      "category": "Languages",
+      "seenIn": [
+        "résumé",
+        "Brindle Logistics"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Rust",
+      "category": "Languages",
+      "seenIn": [
+        "résumé",
+        "Tidewatch"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Python",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "SQL",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Axum",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "résumé",
+        "Tidewatch"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "gRPC",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "React",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "Database",
+      "seenIn": [
+        "résumé",
+        "Ledgerline Payments",
+        "Tidewatch"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Redis",
+      "category": "Database",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Kafka",
+      "category": "Database",
+      "seenIn": [
+        "résumé",
+        "Ledgerline Payments"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Docker",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Kubernetes",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Terraform",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "GitHub Actions",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "OpenTelemetry",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "Brindle Logistics"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "resume",
+    "score": 97,
+    "unplaced": [
+      "Backend Engineer"
+    ],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

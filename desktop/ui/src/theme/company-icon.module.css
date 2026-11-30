@@ -1,0 +1,76 @@
+/* CompanyIcon: a cached icon on a paper tile, or the letter tile. Size from `--size`, corner
+   radius from `--r` (8 at 32px, 12 at 56px). */
+
+.icon {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: var(--size, 32px);
+  height: var(--size, 32px);
+  border-radius: var(--r, 8px);
+}
+
+/* The image's paper tile with a hairline edge drawn over it (so the edge holds on any icon). */
+.frame {
+  position: relative;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--line);
+  pointer-events: none;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.tile {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: calc(var(--size, 32px) * 0.44);
+  line-height: 1;
+  letter-spacing: 0;
+  user-select: none;
+  /* A hairline inside so light tones hold their edge on paper. */
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.tile[data-tone="0"] {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.tile[data-tone="1"] {
+  background: var(--cobalt);
+  color: var(--paper);
+}
+
+.tile[data-tone="2"] {
+  background: var(--citron);
+  color: var(--ink);
+}
+
+.tile[data-tone="3"] {
+  background: var(--sky-deep);
+  color: var(--ink);
+}
+
+.tile[data-tone="4"] {
+  background: var(--cobalt-deep);
+  color: var(--paper);
+}
+
+.tile[data-tone="5"] {
+  background: var(--paper);
+  color: var(--ink-soft);
+}

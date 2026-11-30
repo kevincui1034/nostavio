@@ -1,0 +1,36 @@
+{
+  "card": {
+    "commits": null,
+    "files": 4,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "Python"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 15,
+    "manifests": [
+      "Pipfile"
+    ],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "Django",
+      "PostgreSQL",
+      "pytest"
+    ],
+    "yourShare": null
+  },
+  "name": "Pipfile Heron",
+  "skills": [
+    "Django",
+    "PostgreSQL",
+    "pytest",
+    "Python"
+  ],
+  "summary": ""
+}

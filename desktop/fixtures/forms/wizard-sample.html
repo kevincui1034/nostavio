@@ -1,0 +1,169 @@
+<!doctype html>
+<!--
+  One step of a fictional multi-step application (nv-browser's own read_step and gate tests).
+  Everything here is invented: Tallowind Outfitters is not a real company. It holds the shapes
+  read_step must report: a progress line, a step heading, two repeaters (one with a hidden
+  template row), a password field, date fields (native and by placeholder), a nested picker, a
+  CAPTCHA widget, a status banner and a header, a disabled control, a link outside the form, an
+  applications table, and a same-origin iframe. Helpers on `window` send the requests the gate
+  tests need (`nvSend`), and every Enter key press is counted (`window.nvEnters`).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tallowind Outfitters - Apply</title>
+<style>
+  body { font-family: Georgia, serif; margin: 16px auto; max-width: 760px; color: #222; }
+  header { display: flex; justify-content: space-between; border-bottom: 1px solid #ccc; padding: 6px 0; }
+  label { display: block; margin: 8px 0 2px; }
+  input[type=text], input[type=date], input[type=password], textarea, select { width: 100%; padding: 5px; box-sizing: border-box; }
+  .row { border: 1px solid #ddd; padding: 8px; margin: 8px 0; }
+  .picker { position: relative; }
+  .picker [role=combobox] { border: 1px solid #777; padding: 6px; cursor: pointer; background: #fff; }
+  .picker [role=listbox] { border: 1px solid #777; background: #fff; }
+  .picker [role=option] { padding: 5px 8px; cursor: pointer; }
+  .picker [role=group] [role=option] { padding-left: 24px; }
+  .g-recaptcha { width: 300px; height: 74px; border: 1px solid #aaa; margin: 10px 0; }
+  iframe { width: 100%; height: 150px; border: 1px dashed #aaa; }
+  .spin { width: 20px; height: 20px; border: 3px solid #999; border-top-color: transparent; border-radius: 50%; }
+</style>
+</head>
+<body>
+<header role="banner">
+  <span>Tallowind Outfitters Careers</span>
+  <span>Signed in as juno@marsh.example <a href="/forms/wizard-sample.html?signout=1">Sign out</a></span>
+</header>
+<div role="status">Your draft is saved for 30 days.</div>
+<ol class="steps" aria-label="Application steps">
+  <li>My Information</li><li aria-current="step">My Experience</li><li>Application Questions</li>
+</ol>
+<p data-progress>Step 2 of 7</p>
+<h2 data-step-title>My Experience</h2>
+
+<form id="step" onsubmit="return false">
+  <div role="alert" id="errors" hidden></div>
+
+  <section id="work">
+    <h3>Work Experience</h3>
+    <div class="row">
+      <h4>Work Experience 1</h4>
+      <label for="t1">Job Title *</label><input type="text" id="t1" name="title_1" value="Software Engineer, Platform">
+      <label for="c1">Company *</label><input type="text" id="c1" name="company_1" value="Brightwater Freight">
+      <label for="d1">From</label><input type="date" id="d1" name="from_1">
+      <button type="button" class="del">Delete</button>
+    </div>
+    <div class="row">
+      <h4>Work Experience 2</h4>
+      <label for="t2">Job Title *</label><input type="text" id="t2" name="title_2">
+      <label for="c2">Company *</label><input type="text" id="c2" name="company_2" value="Quillmark">
+      <label for="d2">From</label><input type="date" id="d2" name="from_2">
+      <button type="button" class="del">Delete</button>
+    </div>
+    <div class="row template" style="display:none">
+      <h4>Work Experience</h4>
+      <label>Job Title <input type="text" name="title_tpl"></label>
+      <button type="button" class="del">Delete</button>
+    </div>
+    <button type="button" id="add-work">Add Another</button>
+  </section>
+
+  <section id="edu">
+    <h3>Education</h3>
+    <div class="row">
+      <h4>Education 1</h4>
+      <label for="s1">School or University</label><input type="text" id="s1" name="school_1" value="Puget Sound Polytechnic">
+      <label for="g1">Degree</label>
+      <select id="g1" name="degree_1"><option value="">Select one</option><option>Bachelor's Degree</option><option>Master's Degree</option></select>
+      <button type="button" class="del">Delete</button>
+    </div>
+    <button type="button" id="add-edu">Add</button>
+  </section>
+
+  <section id="more">
+    <h3>A little more</h3>
+    <span id="lbl-src">How did you hear about us? *</span>
+    <div class="picker">
+      <div role="combobox" id="src" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-controls="src-list" aria-labelledby="lbl-src">Select one</div>
+      <div role="listbox" id="src-list" hidden>
+        <div role="option" data-value="Online" aria-controls="src-online">Online</div>
+        <div role="group" id="src-online" hidden>
+          <div role="option" data-value="Online > Company Website">Company Website</div>
+          <div role="option" data-value="Online > Job Board">Job Board</div>
+        </div>
+        <div role="option" data-value="Referral">Referral</div>
+      </div>
+      <input type="hidden" name="source" value="">
+    </div>
+    <label for="start">Available start date</label>
+    <input type="text" id="start" name="start_date" placeholder="MM/DD/YYYY">
+    <label for="pw">Create a password</label>
+    <input type="password" id="pw" name="password">
+    <label><input type="checkbox" name="terms" id="terms"> I agree to the terms</label>
+    <div class="g-recaptcha" data-sitekey="sandbox-not-a-key"></div>
+    <div id="busy"></div>
+  </section>
+
+  <iframe id="extra" src="/forms/wizard-sample-frame.html" title="More questions"></iframe>
+
+  <p>
+    <button type="button" id="back">Back</button>
+    <button type="button" id="save">Save and Continue</button>
+    <button type="button" id="submit" disabled>Submit</button>
+  </p>
+</form>
+
+<p><a href="/forms/wizard-sample.html?home=1">Candidate Home</a></p>
+<table>
+  <thead><tr><th>Requisition</th><th>Job</th><th>Status</th></tr></thead>
+  <tbody><tr><td>R-10422</td><td>Trail Systems Engineer</td><td>Submitted</td></tr></tbody>
+</table>
+
+<script>
+  'use strict';
+  window.nvEnters = 0;
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter') window.nvEnters++; }, true);
+
+  // The nested picker: open, expand a category, pick a leaf.
+  (function () {
+    var cb = document.getElementById('src'), lb = document.getElementById('src-list');
+    var hidden = document.querySelector('input[name=source]');
+    cb.addEventListener('click', function () { lb.hidden = !lb.hidden; cb.setAttribute('aria-expanded', String(!lb.hidden)); });
+    lb.addEventListener('click', function (e) {
+      var o = e.target.closest('[role=option]');
+      if (!o) return;
+      var g = o.getAttribute('aria-controls');
+      if (g) { document.getElementById(g).hidden = false; return; }
+      lb.querySelectorAll('[role=option]').forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+      o.setAttribute('aria-selected', 'true');
+      hidden.value = o.getAttribute('data-value');
+      cb.textContent = o.textContent;
+      lb.hidden = true;
+      document.getElementById('src-online').hidden = true;
+    });
+  })();
+
+  document.getElementById('save').addEventListener('click', function () {
+    var box = document.getElementById('errors');
+    if (!document.getElementById('t2').value) { box.textContent = 'Enter a job title for Work Experience 2.'; box.hidden = false; return; }
+    box.hidden = true;
+  });
+
+  // For the gate tests: send a request and say whether it got through.
+  window.nvSend = function (method, url, body, type) {
+    var init = { method: method, body: body };
+    if (type) init.headers = { 'Content-Type': type };
+    return fetch(url, init).then(function (r) { return 'sent ' + r.status; }, function () { return 'failed'; });
+  };
+  window.nvUpload = function (url, extra) {
+    var fd = new FormData();
+    fd.append('file', new File(['%PDF-1.4 fictional'], 'juno-marsh-resume.pdf', { type: 'application/pdf' }));
+    if (extra) fd.append(extra[0], extra[1]);
+    return fetch(url, { method: 'POST', body: fd }).then(function (r) { return 'sent ' + r.status; }, function () { return 'failed'; });
+  };
+  window.nvBusy = function (on) {
+    document.getElementById('busy').innerHTML = on ? '<div class="spin" aria-busy="true"></div>' : '';
+    return 'ok';
+  };
+</script>
+</body>
+</html>

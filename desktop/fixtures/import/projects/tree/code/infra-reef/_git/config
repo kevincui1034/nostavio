@@ -1,0 +1,4 @@
+[core]
+	bare = false
+[remote "origin"]
+	url = ssh://deploy:CANARY-SECRET-sshpass@git.example.org/reef/infra.git

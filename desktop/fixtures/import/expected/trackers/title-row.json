@@ -1,0 +1,79 @@
+{
+  "source": {
+    "kind": "applications",
+    "file": "title-row.csv"
+  },
+  "identity": [],
+  "entries": [],
+  "skills": [],
+  "applications": [
+    {
+      "company": "Snake River College",
+      "role": "Lecturer",
+      "date": "2026-01-12",
+      "status": "Final round",
+      "outcome": "interviewing",
+      "link": "",
+      "notes": "Teaching demo on Friday"
+    },
+    {
+      "company": "Maple Grove Elementary School",
+      "role": "Lead Teacher",
+      "date": "2026-02-12",
+      "status": "Declined",
+      "outcome": null,
+      "link": "",
+      "notes": "I said no; Status: Declined"
+    },
+    {
+      "company": "Cottonwood Middle School",
+      "role": "Science Teacher",
+      "date": null,
+      "status": "Applied",
+      "outcome": "waiting",
+      "link": "",
+      "notes": "Date as written: Feb 2026"
+    }
+  ],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "applications",
+    "score": 94,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": {
+    "headers": [
+      "Company",
+      "Position",
+      "Applied",
+      "Stage",
+      "Notes"
+    ],
+    "map": {
+      "company": "Company",
+      "role": "Position",
+      "date": "Applied",
+      "status": "Stage",
+      "link": null,
+      "notes": "Notes",
+      "location": null,
+      "compensation": null,
+      "dayFirst": null
+    },
+    "confidence": {
+      "company": 98,
+      "role": 97,
+      "date": 97,
+      "status": 99,
+      "link": 0,
+      "notes": 98,
+      "location": 0,
+      "compensation": 0
+    }
+  },
+  "draftsSkipped": 0
+}

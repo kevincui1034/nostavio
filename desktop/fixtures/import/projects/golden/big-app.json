@@ -1,0 +1,41 @@
+{
+  "card": {
+    "commits": null,
+    "files": 7,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "Python"
+      },
+      {
+        "files": 1,
+        "language": "JavaScript"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 10,
+    "manifests": [
+      "requirements.txt",
+      "tools/helper/package.json"
+    ],
+    "readmeLine": "Harbour traffic charts for the port office.",
+    "readmeTitle": "Big App",
+    "remote": null,
+    "stack": [
+      "Streamlit",
+      "DuckDB",
+      "Puppeteer"
+    ],
+    "yourShare": null
+  },
+  "name": "Big App",
+  "skills": [
+    "Streamlit",
+    "DuckDB",
+    "Puppeteer",
+    "Python"
+  ],
+  "summary": "Harbour traffic charts for the port office."
+}

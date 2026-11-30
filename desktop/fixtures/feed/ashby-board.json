@@ -1,0 +1,202 @@
+{
+  "apiVersion": "1",
+  "jobs": [
+    {
+      "id": "6d1e2f30-aaaa-4bcd-8e9f-000000000001",
+      "title": " Staff Software Engineer, Search",
+      "department": "Engineering",
+      "team": "Search",
+      "employmentType": "FullTime",
+      "location": "San Francisco",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [
+        {
+          "location": "New York City",
+          "address": { "postalAddress": { "addressRegion": "New York", "addressCountry": "United States", "addressLocality": "New York" } }
+        },
+        {
+          "location": "Seattle",
+          "address": { "postalAddress": { "addressRegion": "Washington", "addressCountry": "United States", "addressLocality": "Seattle" } }
+        }
+      ],
+      "publishedAt": "2026-11-06T15:25:28.875+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Hybrid",
+      "address": { "postalAddress": { "addressRegion": "California", "addressCountry": "United States", "addressLocality": "San Francisco" } },
+      "jobUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-aaaa-4bcd-8e9f-000000000001",
+      "applyUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-aaaa-4bcd-8e9f-000000000001/application",
+      "descriptionHtml": "<h2>About Orrowind</h2><p style=\"min-height:1.5em\">Orrowind indexes field notes for river surveyors.</p><p style=\"min-height:1.5em\"><strong>You will</strong></p><ul style=\"min-height:1.5em\"><li><p style=\"min-height:1.5em\">Scale the ranking service (Rust, Elasticsearch)</p></li><li><p style=\"min-height:1.5em\">Mentor two engineers</p></li></ul>",
+      "descriptionPlain": "ABOUT ORROWIND\n\nOrrowind indexes field notes for river surveyors.\n\nYou will\n\n - Scale the ranking service (Rust, Elasticsearch)\n\n - Mentor two engineers\n",
+      "compensation": {
+        "compensationTierSummary": "$240K – $310K • Offers Equity",
+        "scrapeableCompensationSalarySummary": "$240K - $310K",
+        "compensationTiers": [
+          {
+            "id": "11111111-0000-4000-8000-000000000001",
+            "tierSummary": "$240K – $310K • Offers Equity",
+            "title": "US Hubs",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "11111111-0000-4000-8000-000000000002",
+                "summary": "$240K – $310K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 240000,
+                "maxValue": 310000
+              },
+              {
+                "id": "11111111-0000-4000-8000-000000000003",
+                "summary": "Offers Equity",
+                "compensationType": "EquityCashValue",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": null,
+                "maxValue": null
+              }
+            ]
+          },
+          {
+            "id": "11111111-0000-4000-8000-000000000004",
+            "tierSummary": "$205K – $265K • Offers Equity",
+            "title": "US Remote",
+            "additionalInformation": null,
+            "components": [
+              {
+                "id": "11111111-0000-4000-8000-000000000005",
+                "summary": "$205K – $265K",
+                "compensationType": "Salary",
+                "interval": "1 YEAR",
+                "currencyCode": "USD",
+                "minValue": 205000,
+                "maxValue": 265000
+              }
+            ]
+          }
+        ],
+        "summaryComponents": [
+          { "compensationType": "EquityCashValue", "interval": "1 YEAR", "minValue": null, "maxValue": null },
+          { "compensationType": "Salary", "interval": "1 YEAR", "currencyCode": "USD", "minValue": 240000, "maxValue": 310000 }
+        ]
+      }
+    },
+    {
+      "id": "6d1e2f30-bbbb-4bcd-8e9f-000000000002",
+      "title": "Technical Support Engineer",
+      "department": "Support",
+      "team": "Support",
+      "employmentType": "FullTime",
+      "location": "Remote",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [],
+      "publishedAt": "2026-11-01T09:00:00.000+00:00",
+      "isListed": true,
+      "isRemote": true,
+      "workplaceType": "Remote",
+      "address": { "postalAddress": { "addressCountry": "US | EU" } },
+      "jobUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-bbbb-4bcd-8e9f-000000000002",
+      "applyUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-bbbb-4bcd-8e9f-000000000002/application",
+      "descriptionHtml": "<p>Help surveyors get unstuck. Pay is $34 &#8211; $41 per hour.</p>",
+      "descriptionPlain": "Help surveyors get unstuck. Pay is $34 – $41 per hour.",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "6d1e2f30-cccc-4bcd-8e9f-000000000003",
+      "title": "Account Executive, Indonesia",
+      "department": "Sales",
+      "team": "APAC",
+      "employmentType": "FullTime",
+      "location": "Indonesia",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [],
+      "publishedAt": "2026-10-20T09:00:00.000+00:00",
+      "isListed": true,
+      "isRemote": null,
+      "workplaceType": null,
+      "address": { "postalAddress": {} },
+      "jobUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-cccc-4bcd-8e9f-000000000003",
+      "applyUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-cccc-4bcd-8e9f-000000000003/application",
+      "descriptionHtml": "",
+      "descriptionPlain": "Open new accounts across the region.",
+      "compensation": {
+        "compensationTierSummary": "Offers Commission",
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": [
+          { "compensationType": "Commission", "interval": "1 YEAR", "currencyCode": null, "minValue": null, "maxValue": null }
+        ]
+      }
+    },
+    {
+      "id": "6d1e2f30-dddd-4bcd-8e9f-000000000004",
+      "title": "Office Manager",
+      "department": "Operations",
+      "team": "Workplace",
+      "employmentType": "PartTime",
+      "location": "Toronto",
+      "shouldDisplayCompensationOnJobPostings": true,
+      "secondaryLocations": [],
+      "publishedAt": "2026-10-15T09:00:00.000+00:00",
+      "isListed": true,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "address": null,
+      "jobUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-dddd-4bcd-8e9f-000000000004",
+      "applyUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-dddd-4bcd-8e9f-000000000004/application",
+      "descriptionHtml": "<p>Run the Toronto studio.</p>",
+      "descriptionPlain": "Run the Toronto studio.",
+      "compensation": {
+        "compensationTierSummary": "CA$62K – CA$70K",
+        "scrapeableCompensationSalarySummary": "CA$62K - CA$70K",
+        "compensationTiers": [],
+        "summaryComponents": [
+          { "compensationType": "Salary", "interval": "1 YEAR", "currencyCode": "CAD", "minValue": 62000, "maxValue": 70000 }
+        ]
+      }
+    },
+    {
+      "id": "6d1e2f30-eeee-4bcd-8e9f-000000000005",
+      "title": "Confidential Search: Head of Finance",
+      "department": "Finance",
+      "team": "Finance",
+      "employmentType": "FullTime",
+      "location": "San Francisco",
+      "shouldDisplayCompensationOnJobPostings": false,
+      "secondaryLocations": [],
+      "publishedAt": "2026-10-10T09:00:00.000+00:00",
+      "isListed": false,
+      "isRemote": false,
+      "workplaceType": "OnSite",
+      "address": null,
+      "jobUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-eeee-4bcd-8e9f-000000000005",
+      "applyUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-eeee-4bcd-8e9f-000000000005/application",
+      "descriptionHtml": "<p>Reachable only by direct link.</p>",
+      "descriptionPlain": "Reachable only by direct link.",
+      "compensation": {
+        "compensationTierSummary": null,
+        "scrapeableCompensationSalarySummary": null,
+        "compensationTiers": [],
+        "summaryComponents": []
+      }
+    },
+    {
+      "id": "6d1e2f30-ffff-4bcd-8e9f-000000000006",
+      "title": "",
+      "location": "Remote",
+      "isListed": true,
+      "jobUrl": "https://jobs.ashbyhq.com/Orrowind/6d1e2f30-ffff-4bcd-8e9f-000000000006"
+    },
+    {
+      "id": 99,
+      "title": { "bad": "shape" },
+      "secondaryLocations": "none"
+    }
+  ]
+}

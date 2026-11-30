@@ -1,0 +1,198 @@
+%-------------------------------------------------------------------------------
+% TEMPLATE: jake (LaTeX)                                       Nostavio desktop
+% The preamble below is Jake Gutierrez's resume template, verbatim, which is based
+% off https://github.com/sb2nov/resume (sb2nov). Both are released under the MIT
+% License; the credit block below is kept as the authors wrote it.
+% nv-render (`LatexRenderer::emit_tex`) replaces the `% NV:BODY` line with the
+% document. Every user string is escaped before it gets here; the run is
+% `pdflatex -interaction=nonstopmode -halt-on-error -no-shell-escape`.
+%-------------------------------------------------------------------------------
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez
+% Based off of: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+
+%----------FONT OPTIONS----------
+% sans-serif
+% \usepackage[sfdefault]{FiraSans}
+% \usepackage[sfdefault]{roboto}
+% \usepackage[sfdefault]{noto-sans}
+% \usepackage[default]{sourcesanspro}
+
+% serif
+% \usepackage{CormorantGaramond}
+% \usepackage{charter}
+
+
+\pagestyle{fancy}
+\fancyhf{} % clear all header and footer fields
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Adjust margins
+\addtolength{\oddsidemargin}{-0.65in}
+\addtolength{\evensidemargin}{-0.65in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-7pt}]
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\footnotesize{#1}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-8pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-5pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%----------NOSTAVIO ADDITIONS (not part of Jake's template)----------
+% OT1 Computer Modern prints ' and " as curly quotes, which extract as U+2019 and
+% U+201D and fail the ATS scan (format.md rule 3). Map them back to ASCII in the
+% text layer only; the page still shows the usual glyphs.
+\pdfglyphtounicode{quoteright}{0027}
+\pdfglyphtounicode{quoteleft}{0027}
+\pdfglyphtounicode{quotedblright}{0022}
+\pdfglyphtounicode{quotedblleft}{0022}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Juno Marsh} \\ \vspace{2pt}
+    \small 555-0187 $|$ \href{mailto:juno@marsh.example}{\underline{juno@marsh.example}} \\ \vspace{2pt}
+    \href{https://marsh.example}{\underline{marsh.example}} $|$ \href{https://linkedin.example/in/juno-marsh}{\underline{linkedin.example/in/juno-marsh}} $|$ \href{https://code.example/juno-marsh}{\underline{code.example/juno-marsh}}
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Puget Sound Polytechnic}{2017 -- 2021}
+      {B.S. in Computer Science}{Tacoma, WA}
+      \resumeItemListStart
+        \resumeItem{Relevant Coursework: Distributed Systems, Operating Systems, Databases}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+
+\resumeSubheading
+  {Software Engineer, Platform}{Mar 2023 -- Present}
+  {Brightwater Freight $|$ \href{https://brightwater.example}{\underline{brightwater.example}}}{Seattle, WA}
+  \resumeItemListStart
+    \resumeItem{Built a \textbf{Kafka} ingestion path in \textbf{Go} for 9M shipment events a day, with replay from \textbf{PostgreSQL} checkpoints so a bad deploy loses no data.}
+    \resumeItem{Rewrote the route-pricing service in \textbf{Rust} with \textbf{gRPC}, dropping p99 latency from 310ms to 45ms on the same hardware.}
+    \resumeItem{Cut \textbf{GitHub Actions} CI time from 22 to 7 minutes with build caching and test sharding across 14 repositories.}
+  \resumeItemListEnd
+
+\resumeSubheading
+  {Backend Engineer}{Jul 2021 -- Feb 2023}
+  {Quillmark $|$ \href{https://quillmark.example}{\underline{quillmark.example}}}{Remote}
+  \resumeItemListStart
+    \resumeItem{Designed the public \textbf{REST APIs} for document sharing in \textbf{Python} and \textbf{Django}, serving 1,200 customer integrations.}
+    \resumeItem{Added a \textbf{Redis} cache and \textbf{Celery} job queue that took exports for large workspaces from 90 seconds to 6.}
+    \resumeItem{Planned and ran a zero-downtime \textbf{PostgreSQL} 11 to 14 upgrade for a 2 TB database.}
+    \resumeItem{Built the admin console in \textbf{TypeScript} and \textbf{React}, used daily by the 30-person support team.}
+  \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+
+\resumeProjectHeading
+  {\textbf{Ledgerline} $|$ \emph{\href{https://code.example/juno-marsh/ledgerline}{\underline{code.example/juno-marsh/ledgerline}}}}{2024}
+  \resumeItemListStart
+    \resumeItem{Built a double-entry ledger service in \textbf{Go} on \textbf{PostgreSQL} with serializable transactions and a 3,000-case property test suite.}
+    \resumeItem{Exposed it over \textbf{gRPC} and REST with generated clients for \textbf{TypeScript} and \textbf{Python}.}
+  \resumeItemListEnd
+
+\resumeProjectHeading
+  {\textbf{Harbor Map} $|$ \emph{\href{https://harbormap.example}{\underline{harbormap.example}}}}{2023}
+  \resumeItemListStart
+    \resumeItem{Shipped a \textbf{React Native} ferry-times app backed by a \textbf{Node.js} \textbf{GraphQL} API, used by 3,400 commuters a month.}
+  \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Go, Python, TypeScript, Rust, SQL} \\
+     \textbf{Frameworks/Libraries}{: Django, React, Node.js, GraphQL} \\
+     \textbf{Database}{: PostgreSQL, Redis, Kafka} \\
+     \textbf{Tools/Platforms}{: gRPC, REST APIs, Docker, AWS, GitHub Actions}
+    }}
+ \end{itemize}
+
+
+\end{document}

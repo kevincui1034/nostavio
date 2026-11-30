@@ -1,0 +1,25 @@
+Lena Fischer
+lena.fischer@uni-mail.example | 555-010-4410 | github.com/lenafischer | Madison, WI
+
+EDUCATION
+Lakeview University, Madison, WI
+B.S. in Computer Engineering — Expected May 2026
+GPA: 3.7/4.0
+Relevant Coursework: Operating Systems, Embedded Systems, Computer Networks, Machine Learning
+
+INTERNSHIPS
+Firmware Engineering Intern, Northwind Instruments — Milwaukee, WI          Jun 2025 – Aug 2025
+• Wrote a C driver for the new humidity sensor and its test harness.
+• Found and fixed a race in the bootloader that bricked 1 in 400 units.
+
+PROJECTS
+Pocket Seismograph | C, Python | Sep 2024 – Dec 2024
+• Built a low-cost seismograph from an accelerometer and a Raspberry Pi.
+• Logged two months of readings and plotted them with pandas.
+Campus Bike Counter
+• Counted bikes at three racks with a camera and OpenCV; shared the data with the city.
+
+SKILLS
+Languages: C, C++, Python, Rust
+Tools: Git, Linux, KiCad, Docker
+Spoken languages: English, German

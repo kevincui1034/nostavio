@@ -1,0 +1,28 @@
+[package]
+name = "nv-store"
+description = "SQLite store: embedded migrations and typed repositories."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# `Store::seed_demo` (fills a database from `nv_core::demo::workspace()`).
+demo = ["nv-core/demo"]
+
+[dependencies]
+nv-core.workspace = true
+rusqlite.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+nv-store = { path = ".", features = ["demo"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,157 @@
+/* Settings › MATCHING RULES and ASSEMBLY (round 4). */
+
+.weight {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.share {
+  min-width: 3.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.reset {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.small {
+  height: 32px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 220ms ease;
+}
+
+.small:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.small:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* `Reset weights and rules` asking once: `YOUR WORD LISTS STAY` · Reset · Keep. */
+.ask {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.askWord {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.keep {
+  min-height: 32px;
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+}
+
+.keep:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.keep:focus-visible,
+.small:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.margin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.word {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.problem {
+  margin: 0.6rem 0 0.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.problem::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+  background: var(--citron);
+  box-shadow: 0 0 0 1px rgba(21, 45, 59, 0.25);
+}
+
+/* A keyword list: its mono name and count over the chips, which wrap at the left. */
+.keywords {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.keywordsHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.refused {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.keywordChips > span {
+  justify-content: flex-start;
+}

@@ -1,0 +1,57 @@
+/* The shell: sky canvas, top bar row, the views stacked in one cell. */
+
+.root {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: var(--bar) minmax(0, 1fr);
+  height: 100dvh;
+  min-height: 0;
+  overflow: clip;
+  color: var(--ink);
+  background: var(--sky-canvas);
+}
+
+/* No overflow, filter or opacity here: the views hold real 3D (the chart, the piles). */
+.body {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.view {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  min-width: 0;
+  min-height: 0;
+  animation: viewIn 260ms var(--ease-out) backwards;
+}
+
+/* The view itself takes focus only when focus would otherwise be lost (shell.tsx ViewHost). */
+.view:focus {
+  outline: none;
+}
+
+.view[data-leaving] {
+  z-index: 1;
+  pointer-events: none;
+  animation: viewOut 180ms ease-in forwards;
+}
+
+@keyframes viewIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+@keyframes viewOut {
+  to {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+/* The animations above sit on the view's root (a fade on the root is safe for its 3D leaves);
+   once settled the root carries no transform or opacity. */

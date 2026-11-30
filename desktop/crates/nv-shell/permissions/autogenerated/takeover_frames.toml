@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-takeover-frames"
+description = "Enables the takeover_frames command without any pre-configured scope."
+commands.allow = ["takeover_frames"]
+
+[[permission]]
+identifier = "deny-takeover-frames"
+description = "Denies the takeover_frames command without any pre-configured scope."
+commands.deny = ["takeover_frames"]

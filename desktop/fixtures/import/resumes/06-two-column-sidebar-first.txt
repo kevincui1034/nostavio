@@ -1,0 +1,32 @@
+NOAH LINDQVIST
+CONTACT
+noah@lindqvist.example
++1 555 010 9021
+Minneapolis, MN
+github.com/noahlq
+SKILLS
+Python, SQL, dbt, Airflow, Snowflake
+Tableau, Looker
+Statistics, A/B testing
+EDUCATION
+University of the North Lakes
+M.S. Statistics
+2016 – 2018
+Prairie College
+B.A. Mathematics
+2012 – 2016
+LANGUAGES
+English (native)
+Swedish (conversational)
+PROFILE
+Data analyst who turns messy event data into decisions product teams act on.
+EXPERIENCE
+Senior Data Analyst
+Juniper Grocery Group
+Apr 2021 – Present
+• Built the dbt models behind the weekly basket report used by 40 store managers.
+• Cut the Snowflake bill by 22% by rewriting the five most expensive queries.
+Data Analyst
+Copperline Insurance
+Jul 2018 – Mar 2021
+• Ran 30 pricing A/B tests and wrote up each result for the actuarial team.

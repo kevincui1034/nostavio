@@ -1,0 +1,35 @@
+{
+  "card": {
+    "commits": null,
+    "files": 4,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "F#"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 13,
+    "manifests": [
+      "Tally.fsproj"
+    ],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "PostgreSQL",
+      "NUnit",
+      ".NET"
+    ],
+    "yourShare": null
+  },
+  "name": "Dotnet Fsharp Tally",
+  "skills": [
+    "PostgreSQL",
+    "NUnit",
+    ".NET"
+  ],
+  "summary": ""
+}

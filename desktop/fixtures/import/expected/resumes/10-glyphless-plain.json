@@ -1,0 +1,169 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "10-glyphless-plain.txt"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Ruth Adeyemi",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "ruth.adeyemi@post.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "555-010-6203",
+      "from": "résumé, contact block"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "job",
+      "name": "Hollis & Grant Dental",
+      "role": "Office Manager",
+      "summary": "",
+      "dates": "2019 - present",
+      "location": "Tacoma, WA",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Ran the front desk and billing for a four-chair practice.",
+          "origin": {
+            "kind": "resume",
+            "file": "10-glyphless-plain.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Moved patient records from paper to Dentrix in six weeks.",
+          "origin": {
+            "kind": "resume",
+            "file": "10-glyphless-plain.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Cut unpaid insurance claims older than 90 days from 140 to 12.",
+          "origin": {
+            "kind": "resume",
+            "file": "10-glyphless-plain.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Dentrix"
+      ],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Evergreen Property Management",
+      "role": "Administrative Assistant",
+      "summary": "",
+      "dates": "2015 - 2019",
+      "location": "Olympia, WA",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Scheduled maintenance for 220 rental units.",
+          "origin": {
+            "kind": "resume",
+            "file": "10-glyphless-plain.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Prepared the monthly owner statements for the agency.",
+          "origin": {
+            "kind": "resume",
+            "file": "10-glyphless-plain.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "Puget Sound Community College",
+      "role": "Associate of Applied Science",
+      "summary": "Business Technology",
+      "dates": "2015",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "Dentrix",
+      "category": null,
+      "seenIn": [
+        "résumé",
+        "Hollis & Grant Dental"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "QuickBooks",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Microsoft Excel",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Scheduling",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Insurance billing",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "resume",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

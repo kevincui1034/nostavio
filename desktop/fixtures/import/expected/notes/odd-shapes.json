@@ -1,0 +1,146 @@
+{
+  "source": {
+    "kind": "notesFolder",
+    "path": "<folder>",
+    "layout": "resumeTailor"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Ines Calloway",
+      "from": "identity.md"
+    },
+    {
+      "field": "email",
+      "value": "ines@calloway.example",
+      "from": "identity.md"
+    },
+    {
+      "field": "phone",
+      "value": "555-010-3030",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.citizenship",
+      "value": "US",
+      "from": "identity.md"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "project",
+      "name": "Kiln Log",
+      "role": "",
+      "summary": "A site diary for the quarry's lime kiln, kept on a tablet. No front matter in this note.",
+      "dates": "",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [
+        "spreadsheets"
+      ],
+      "facts": null,
+      "confidence": 85
+    }
+  ],
+  "skills": [
+    {
+      "name": "spreadsheets",
+      "category": null,
+      "seenIn": [
+        "Kiln Log"
+      ],
+      "proposed": true
+    }
+  ],
+  "applications": [
+    {
+      "company": "Granite Ridge Quarries",
+      "role": "Safety Officer",
+      "date": "2026-05-04",
+      "status": "Interview booked",
+      "outcome": "interviewing",
+      "link": "",
+      "notes": ""
+    },
+    {
+      "company": "Fieldstone Builders",
+      "role": "Site Manager",
+      "date": "2026-05-11",
+      "status": "Turned down",
+      "outcome": "rejected",
+      "link": "",
+      "notes": ""
+    }
+  ],
+  "answers": [
+    {
+      "question": "Are you willing to relocate?",
+      "answer": "No",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Earliest start date",
+      "answer": "1 March 2027",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Work authorization",
+      "answer": "US citizen",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Desired salary",
+      "answer": "Around 70k, more for night shifts",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    }
+  ],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [
+    {
+      "what": "identity.md: the section \"Skill self-assessment dropdowns\"",
+      "why": "the rating rules could not be read exactly; set them in Forms"
+    },
+    {
+      "what": "identity.md: the experience section",
+      "why": "no table in it"
+    },
+    {
+      "what": "bank.md: the JSON block",
+      "why": "it is not valid JSON (line 4)"
+    },
+    {
+      "what": "projects/kiln-log.md: Repo",
+      "why": "not a link (a URL or a domain), so not imported"
+    },
+    {
+      "what": "projects/kiln-log.md: 1 working note",
+      "why": "longer than a résumé bullet (one or two sentences, at most 320 characters) or details under another note; kept in your notes"
+    },
+    {
+      "what": "notes/",
+      "why": "a folder this layout does not read"
+    },
+    {
+      "what": "1 phrase in a skills list",
+      "why": "not skill names"
+    }
+  ],
+  "reader": {
+    "reader": "notes",
+    "score": 90,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

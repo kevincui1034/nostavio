@@ -1,0 +1,1 @@
+{ "name": "big-app-helper", "dependencies": { "puppeteer": "23.10.4" } }

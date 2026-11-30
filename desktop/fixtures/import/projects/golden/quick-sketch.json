@@ -1,0 +1,36 @@
+{
+  "card": {
+    "commits": null,
+    "files": 5,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "Dart"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 19,
+    "manifests": [
+      "pubspec.yaml"
+    ],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "Flutter",
+      "Firebase",
+      "SQLite"
+    ],
+    "yourShare": null
+  },
+  "name": "Quick Sketch",
+  "skills": [
+    "Flutter",
+    "Firebase",
+    "SQLite",
+    "Dart"
+  ],
+  "summary": "A sketch pad that syncs drawings between phones."
+}

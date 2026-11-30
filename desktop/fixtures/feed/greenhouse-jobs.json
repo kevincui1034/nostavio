@@ -1,0 +1,132 @@
+{
+  "jobs": [
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/brindlework/jobs/4100000001",
+      "data_compliance": [
+        {
+          "type": "gdpr",
+          "requires_consent": false,
+          "requires_processing_consent": false,
+          "requires_retention_consent": false,
+          "retention_period": null,
+          "demographic_data_consent_applies": true
+        }
+      ],
+      "education": "education_optional",
+      "internal_job_id": 7300000001,
+      "location": { "name": "Lisbon, Portugal or Remote - EU " },
+      "metadata": [
+        { "id": 5100000001, "name": "Featured on Website", "value": [], "value_type": "multi_select" },
+        { "id": 5100000002, "name": "Careers Site Department", "value": null, "value_type": "single_select" }
+      ],
+      "id": 4100000001,
+      "updated_at": "2026-11-18T10:30:00-05:00",
+      "requisition_id": "R-2041",
+      "title": "Senior Platform Engineer ",
+      "company_name": "Brindlework",
+      "first_published": "2026-11-12T09:00:00-05:00",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;div class=&quot;content-intro&quot;&gt;&lt;p&gt;Brindlework builds scheduling tools for small workshops &amp;amp; makerspaces.&amp;nbsp;We are a team of forty.&lt;/p&gt;&lt;/div&gt;&lt;h2&gt;&lt;strong&gt;About the role&lt;/strong&gt;&lt;/h2&gt;\n&lt;p&gt;You will own the deploy pipeline &amp;mdash; from build cache to rollout &amp;mdash; and the Postgres fleet behind it.&lt;/p&gt;\n&lt;ul&gt;\n&lt;li&gt;5+ years running Kubernetes in production&lt;/li&gt;\n&lt;li&gt;Strong Rust or Go&lt;/li&gt;\n&lt;li&gt;Comfort with Terraform &amp;amp; on-call&lt;/li&gt;\n&lt;/ul&gt;\n&lt;p&gt;This is a hybrid role with two office days in Lisbon.&lt;/p&gt;&lt;div class=&quot;content-pay-transparency&quot;&gt;&lt;div class=&quot;pay-input&quot;&gt;&lt;div class=&quot;title&quot;&gt;Base salary&lt;/div&gt;&lt;div class=&quot;pay-range&quot;&gt;&lt;span&gt;&amp;euro;72,000&lt;/span&gt;&lt;span class=&quot;divider&quot;&gt;&amp;mdash;&lt;/span&gt;&lt;span&gt;&amp;euro;90,000 EUR&lt;/span&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;",
+      "departments": [
+        { "id": 4400000001, "name": "Infrastructure", "child_ids": [], "parent_id": 4400000009 }
+      ],
+      "offices": [
+        { "id": 4500000001, "name": "Lisbon", "location": "Lisbon, Lisbon, Portugal", "child_ids": [], "parent_id": null },
+        { "id": 4500000002, "name": "Remote - EU", "location": null, "child_ids": [], "parent_id": null }
+      ],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": false,
+      "ai_opt_out_request_url": "https://ai-opt-out.example/job_post/4100000001",
+      "pay_input_ranges": [
+        {
+          "min_cents": 7200000,
+          "max_cents": 9000000,
+          "currency_type": "EUR",
+          "title": "Base salary",
+          "blurb": "<p>Pay depends on level.</p>"
+        },
+        {
+          "min_cents": 6400000,
+          "max_cents": 8000000,
+          "currency_type": "EUR",
+          "title": "Base salary, Remote - EU",
+          "blurb": "<p>Outside Lisbon.</p>"
+        }
+      ]
+    },
+    {
+      "absolute_url": "https://careers.brindlework.example/open-roles/4100000002?gh_jid=4100000002",
+      "data_compliance": [],
+      "internal_job_id": 7300000002,
+      "location": { "name": "" },
+      "metadata": null,
+      "id": 4100000002,
+      "updated_at": "2026-11-19T08:00:00Z",
+      "requisition_id": null,
+      "title": "Data Analyst, Finance &amp; Ops",
+      "company_name": "Brindlework",
+      "first_published": "2026-10-01T08:00:00Z",
+      "language": "en",
+      "application_deadline": "2026-12-31",
+      "content": "&lt;p&gt;Help the finance team answer questions with SQL &amp;amp; dbt.&lt;/p&gt;\n&lt;p&gt;&lt;strong&gt;Compensation:&lt;/strong&gt; The base range for this role is $98,000 - $121,000 USD, plus equity and a 401k match.&lt;/p&gt;\n&lt;p&gt;We are fully remote across the United States.&lt;/p&gt;",
+      "departments": [],
+      "offices": [],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": null,
+      "ai_opt_out_request_url": null,
+      "pay_input_ranges": []
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/brindlework/jobs/4100000003",
+      "data_compliance": [],
+      "internal_job_id": 7300000003,
+      "location": { "name": "Austin, TX; Denver, CO; New York, NY" },
+      "metadata": [
+        { "id": 5100000003, "name": "Employment Type", "value": "Full-time", "value_type": "single_select" }
+      ],
+      "id": 4100000003,
+      "updated_at": "2026-11-15T12:00:00Z",
+      "requisition_id": "R-2050",
+      "title": "Support Engineer (On-site)",
+      "company_name": "Brindlework",
+      "first_published": "2026-11-15T12:00:00Z",
+      "language": "en",
+      "application_deadline": null,
+      "content": "&lt;p&gt;Answer customer tickets &amp;#8211; and fix what you find.&amp;nbsp;Pay: $28 &amp;ndash; $34 per hour.&lt;/p&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;Shift&lt;/td&gt;&lt;td&gt;Weekdays&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;script&gt;track()&lt;/script&gt;",
+      "departments": [],
+      "offices": [],
+      "ai_disclaimer": null,
+      "include_ai_disclaimer": false,
+      "ai_opt_out_request_url": null
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/brindlework/jobs/4100000004",
+      "internal_job_id": 7300000004,
+      "id": 4100000004,
+      "updated_at": "2026-11-10T12:00:00Z",
+      "title": "Product Designer",
+      "company_name": "Brindlework",
+      "language": "en",
+      "content": "&lt;p&gt;Design the booking flow.&lt;/p&gt;"
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/brindlework/jobs/4100000005",
+      "internal_job_id": 7300000005,
+      "location": { "name": "Remote" },
+      "id": 4100000005,
+      "updated_at": "2026-11-10T12:00:00Z",
+      "title": null,
+      "company_name": "Brindlework",
+      "content": "&lt;p&gt;A posting with no title is skipped.&lt;/p&gt;"
+    },
+    {
+      "absolute_url": "https://job-boards.greenhouse.io/brindlework/jobs/not-a-number",
+      "location": "Berlin",
+      "id": { "unexpected": true },
+      "title": "Broken shape",
+      "content": 42
+    }
+  ],
+  "meta": { "total": 6 }
+}

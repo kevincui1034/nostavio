@@ -1,0 +1,1 @@
+defmodule BeaconTest do end

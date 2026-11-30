@@ -1,0 +1,76 @@
+/* The field: two flat canvases (the dots, the hovered dot) and the glass label. */
+
+.field {
+  position: relative;
+  height: clamp(200px, 30vh, 320px);
+  min-width: 0;
+  user-select: none;
+}
+
+.field[data-hover] {
+  cursor: pointer;
+}
+
+.canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* The hover label: positioned by transform at the dot, lifted above it. */
+.label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.labelInner {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  display: grid;
+  gap: 1px;
+  width: max-content;
+  max-width: 280px;
+  padding: 7px 12px 8px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
+  white-space: nowrap;
+  animation: labelIn 200ms var(--ease-out) both;
+}
+
+.label[data-flip] .labelInner {
+  left: auto;
+  right: 12px;
+}
+
+@keyframes labelIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.labelRole {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.labelCompany {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}

@@ -1,0 +1,287 @@
+{
+  "source": {
+    "kind": "linkedin",
+    "file": "Basic_LinkedInDataExport.zip"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Juno Marsh",
+      "from": "LinkedIn, Profile.csv"
+    },
+    {
+      "field": "email",
+      "value": "juno@marsh.example",
+      "from": "LinkedIn, Email Addresses.csv"
+    },
+    {
+      "field": "email",
+      "value": "juno.old@mail.example",
+      "from": "LinkedIn, Email Addresses.csv"
+    },
+    {
+      "field": "phone",
+      "value": "(555) 010-4477",
+      "from": "LinkedIn, PhoneNumbers.csv"
+    },
+    {
+      "field": "location",
+      "value": "Portland, Oregon, United States",
+      "from": "LinkedIn, Profile.csv"
+    },
+    {
+      "field": "github",
+      "value": "github.com/junomarsh",
+      "from": "LinkedIn, Profile.csv"
+    },
+    {
+      "field": "website",
+      "value": "https://junomarsh.example",
+      "from": "LinkedIn, Profile.csv"
+    },
+    {
+      "field": "selfIntro",
+      "value": "Backend engineer who likes boring, reliable systems and short on-call rotations.",
+      "from": "LinkedIn, Profile.csv"
+    },
+    {
+      "field": "languages",
+      "value": "English (Native or bilingual proficiency)",
+      "from": "LinkedIn, Languages.csv"
+    },
+    {
+      "field": "languages",
+      "value": "Spanish (Limited working proficiency)",
+      "from": "LinkedIn, Languages.csv"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "education",
+      "name": "Cascade State University",
+      "role": "Bachelor of Science - BS, Computer Science",
+      "summary": "",
+      "dates": "2014 – 2018",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Robotics club",
+          "origin": {
+            "kind": "resume",
+            "file": "Basic_LinkedInDataExport.zip"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "ACM chapter treasurer",
+          "origin": {
+            "kind": "resume",
+            "file": "Basic_LinkedInDataExport.zip"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 95
+    },
+    {
+      "kind": "job",
+      "name": "Ledgerline Payments",
+      "role": "Senior Backend Engineer",
+      "summary": "",
+      "dates": "Jun 2022 – Present",
+      "location": "Portland, Oregon, United States",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Moved the settlement batch from cron scripts to a Kafka pipeline, cutting end-of-day close from 3 hours to 25 minutes.",
+          "origin": {
+            "kind": "resume",
+            "file": "Basic_LinkedInDataExport.zip"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Led the PostgreSQL 15 upgrade with no downtime.",
+          "origin": {
+            "kind": "resume",
+            "file": "Basic_LinkedInDataExport.zip"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 95
+    },
+    {
+      "kind": "job",
+      "name": "Brindle Logistics",
+      "role": "Backend Engineer",
+      "summary": "",
+      "dates": "Aug 2019 – May 2022",
+      "location": "Seattle, Washington, United States",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Built the route-pricing service in Go.",
+          "origin": {
+            "kind": "resume",
+            "file": "Basic_LinkedInDataExport.zip"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Added tracing with OpenTelemetry across nine services.",
+          "origin": {
+            "kind": "resume",
+            "file": "Basic_LinkedInDataExport.zip"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 95
+    },
+    {
+      "kind": "job",
+      "name": "Kettle & Pine Software",
+      "role": "Software Engineer",
+      "summary": "",
+      "dates": "Jan 2018 – Jul 2019",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Shipped the first REST API for the scheduling product.",
+          "origin": {
+            "kind": "resume",
+            "file": "Basic_LinkedInDataExport.zip"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 95
+    },
+    {
+      "kind": "project",
+      "name": "Tidewatch",
+      "role": "",
+      "summary": "",
+      "dates": "Mar 2023 – Present",
+      "location": "",
+      "link": "https://github.com/junomarsh/tidewatch",
+      "bullets": [
+        {
+          "text": "Tide alerts for small harbours.",
+          "origin": {
+            "kind": "resume",
+            "file": "Basic_LinkedInDataExport.zip"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Runs on one small VM for 300 users.",
+          "origin": {
+            "kind": "resume",
+            "file": "Basic_LinkedInDataExport.zip"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 95
+    }
+  ],
+  "skills": [
+    {
+      "name": "Go",
+      "category": "Languages",
+      "seenIn": [
+        "LinkedIn"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Rust",
+      "category": "Languages",
+      "seenIn": [
+        "LinkedIn"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "Database",
+      "seenIn": [
+        "LinkedIn"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Apache Kafka",
+      "category": null,
+      "seenIn": [
+        "LinkedIn"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Distributed Systems",
+      "category": null,
+      "seenIn": [
+        "LinkedIn"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [
+    {
+      "what": "Connections.csv",
+      "why": "not a file this reader uses"
+    },
+    {
+      "what": "messages.csv",
+      "why": "not a file this reader uses"
+    },
+    {
+      "what": "Certifications.csv: Certified Kubernetes Application Developer (The Linux Foundation)",
+      "why": "the bank has no place for certifications yet"
+    },
+    {
+      "what": "Profile.csv: Headline",
+      "why": "the bank has no place for a headline"
+    },
+    {
+      "what": "Profile.csv: Birth Date",
+      "why": "a birth date is never imported"
+    }
+  ],
+  "reader": {
+    "reader": "linkedin",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

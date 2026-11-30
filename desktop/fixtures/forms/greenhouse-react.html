@@ -1,0 +1,201 @@
+<!doctype html>
+<!--
+  Fictional replica of the SHAPE of the newer Greenhouse job board form
+  (job-boards.greenhouse.io/<board>/jobs/<id>): fields named as in the job board API
+  (`first_name`, `email`, `resume`, `question_<id>`, multi-selects as `question_<id>[]`), rendered
+  by script from state, submitted with fetch() as multipart.
+  It does not load React. It reproduces the behaviour that matters for filling: React-style
+  controlled inputs. Each input carries an instance-level `value` tracker like React's
+  inputValueTracking, so `el.value = x` followed by an `input` event is treated as "no change",
+  and a periodic re-render writes state back into the DOM. Only the native prototype setter plus
+  an `input` event sticks. Company, job and text are invented.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Halden Systems - Backend Engineer</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 24px auto; max-width: 680px; color: #1d1d1f; }
+  .job__title { font-size: 28px; margin: 0; }
+  .field-wrapper { margin: 16px 0; display: flex; flex-direction: column; gap: 4px; }
+  .label { font-weight: 600; }
+  .required { color: #c00; margin-left: 2px; }
+  input[type=text], input[type=email], input[type=tel], select, textarea { padding: 8px; border: 1px solid #999; border-radius: 6px; }
+  .file-upload { display: flex; gap: 8px; align-items: center; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  fieldset { border: 0; padding: 0; margin: 16px 0; }
+  .checkbox__wrapper { display: flex; gap: 6px; align-items: center; margin: 4px 0; }
+  .btn--pill { padding: 10px 18px; border-radius: 999px; background: #333; color: #fff; border: 0; }
+  .status { margin-top: 12px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+(function () {
+  var state = {
+    first_name: '', last_name: '', email: '', phone: '',
+    question_5001: '', question_5002: '', question_5003: [], question_5004: '',
+    resumeName: '', status: ''
+  };
+  var root = document.getElementById('root');
+  var nodes = {};
+
+  // React-like value tracker on the instance.
+  function track(el, prop) {
+    var proto = Object.getPrototypeOf(el);
+    var d = Object.getOwnPropertyDescriptor(proto, prop);
+    var current = String(d.get.call(el));
+    Object.defineProperty(el, prop, {
+      configurable: true,
+      get: function () { return d.get.call(this); },
+      set: function (v) { current = String(v); d.set.call(this, v); }
+    });
+    el._valueTracker = { get: function () { return current; }, set: function (v) { current = String(v); } };
+  }
+  function changed(el, prop) {
+    var t = el._valueTracker;
+    var now = String(Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el), prop).get.call(el));
+    if (t.get() === now) return false;
+    t.set(now);
+    return true;
+  }
+
+  function h(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      if (k === 'text') el.textContent = attrs[k];
+      else el.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (k) { if (k) el.appendChild(k); });
+    return el;
+  }
+  function label(forId, text, required) {
+    var l = h('label', { 'for': forId, 'class': 'label', text: text });
+    if (required) l.appendChild(h('span', { 'class': 'required', 'aria-hidden': 'true', text: '*' }));
+    return l;
+  }
+  function textInput(name, text, type, required) {
+    var input = h('input', { id: name, name: name, type: type || 'text', autocomplete: 'off' });
+    if (required) input.setAttribute('aria-required', 'true');
+    track(input, 'value');
+    input.addEventListener('input', function () {
+      if (!changed(input, 'value')) return;
+      state[name] = input.value;
+      render();
+    });
+    nodes[name] = input;
+    return h('div', { 'class': 'field-wrapper' }, [label(name, text, required), input]);
+  }
+
+  function build() {
+    var form = h('form', { id: 'application-form', 'class': 'application--form', novalidate: '' });
+    form.appendChild(h('h1', { 'class': 'job__title', text: 'Backend Engineer' }));
+    form.appendChild(h('div', { 'class': 'job__location', text: 'Berlin or remote (EU)' }));
+    form.appendChild(h('h2', { text: 'Apply for this job' }));
+    form.appendChild(textInput('first_name', 'First Name', 'text', true));
+    form.appendChild(textInput('last_name', 'Last Name', 'text', true));
+    form.appendChild(textInput('email', 'Email', 'email', true));
+    form.appendChild(textInput('phone', 'Phone', 'tel', false));
+
+    // Resume: a visually hidden file input behind an "Attach" button.
+    var file = h('input', { id: 'resume', name: 'resume', type: 'file', 'class': 'visually-hidden', accept: '.pdf,.doc,.docx,.txt,.rtf', 'aria-labelledby': 'upload-label-resume', 'aria-required': 'true' });
+    file.addEventListener('change', function () {
+      state.resumeName = file.files.length ? file.files[0].name : '';
+      render();
+    });
+    nodes.resume = file;
+    var attach = h('button', { type: 'button', 'class': 'btn', text: 'Attach' });
+    attach.addEventListener('click', function () { file.click(); });
+    nodes.resumeName = h('span', { 'class': 'file-upload__filename' });
+    form.appendChild(h('div', { 'class': 'field-wrapper' }, [
+      h('div', { 'class': 'label', id: 'upload-label-resume', text: 'Resume/CV' }, [h('span', { 'class': 'required', text: '*' })]),
+      h('div', { 'class': 'file-upload' }, [attach, file, nodes.resumeName])
+    ]));
+
+    form.appendChild(textInput('question_5001', 'LinkedIn Profile', 'text', false));
+
+    var sel = h('select', { id: 'question_5002', name: 'question_5002', 'aria-required': 'true' }, [
+      h('option', { value: '', text: 'Select...' }),
+      h('option', { value: '1', text: 'Yes' }),
+      h('option', { value: '0', text: 'No' })
+    ]);
+    track(sel, 'value');
+    sel.addEventListener('change', function () {
+      if (!changed(sel, 'value')) return;
+      state.question_5002 = sel.value;
+      render();
+    });
+    nodes.question_5002 = sel;
+    form.appendChild(h('div', { 'class': 'field-wrapper' }, [
+      label('question_5002', 'Will you now or in the future require visa sponsorship?', true), sel
+    ]));
+
+    var fs = h('fieldset', { id: 'question_5003' }, [h('legend', { 'class': 'label', text: 'Which of these have you used in production?' })]);
+    nodes.question_5003 = [];
+    [['Rust', '70001'], ['Go', '70002'], ['TypeScript', '70003']].forEach(function (o, i) {
+      var id = 'question_5003_' + i;
+      var cb = h('input', { type: 'checkbox', id: id, name: 'question_5003[]', value: o[1] });
+      cb.addEventListener('change', function () {
+        var set = state.question_5003.filter(function (v) { return v !== o[1]; });
+        if (cb.checked) set.push(o[1]);
+        state.question_5003 = set;
+        render();
+      });
+      nodes.question_5003.push(cb);
+      fs.appendChild(h('div', { 'class': 'checkbox__wrapper' }, [cb, h('label', { 'for': id, text: o[0] })]));
+    });
+    form.appendChild(fs);
+
+    var ta = h('textarea', { id: 'question_5004', name: 'question_5004', rows: '5' });
+    track(ta, 'value');
+    ta.addEventListener('input', function () {
+      if (!changed(ta, 'value')) return;
+      state.question_5004 = ta.value;
+      render();
+    });
+    nodes.question_5004 = ta;
+    form.appendChild(h('div', { 'class': 'field-wrapper' }, [
+      label('question_5004', 'What would you like to build in your first year?', false), ta
+    ]));
+
+    var submit = h('button', { type: 'submit', 'class': 'btn--pill', text: 'Submit application' });
+    form.appendChild(submit);
+    nodes.status = h('div', { 'class': 'status', role: 'status' });
+    form.appendChild(nodes.status);
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var body = new FormData();
+      ['first_name', 'last_name', 'email', 'phone', 'question_5001', 'question_5002', 'question_5004'].forEach(function (k) {
+        body.append(k, state[k]);
+      });
+      state.question_5003.forEach(function (v) { body.append('question_5003[]', v); });
+      if (file.files.length) body.append('resume', file.files[0]);
+      fetch('/gh-react/halden/jobs/5000123', { method: 'POST', body: body })
+        .then(function (r) { state.status = r.ok ? 'Application submitted' : 'Error ' + r.status; render(); })
+        .catch(function () { state.status = 'Could not submit. Try again.'; render(); });
+    });
+    root.appendChild(form);
+  }
+
+  // Write state back into the DOM, as a React render would.
+  function render() {
+    ['first_name', 'last_name', 'email', 'phone', 'question_5001', 'question_5002', 'question_5004'].forEach(function (k) {
+      if (nodes[k].value !== state[k]) nodes[k].value = state[k];
+    });
+    nodes.question_5003.forEach(function (cb) {
+      var on = state.question_5003.indexOf(cb.value) >= 0;
+      if (cb.checked !== on) cb.checked = on;
+    });
+    nodes.resumeName.textContent = state.resumeName;
+    nodes.status.textContent = state.status;
+  }
+
+  build();
+  render();
+  setInterval(render, 100);
+})();
+</script>
+</body>
+</html>

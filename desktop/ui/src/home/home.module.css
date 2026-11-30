@@ -1,0 +1,192 @@
+/* Home: one paper sheet (the stage's `rail-sheet` paper), as tall as its content and never
+   taller than the stage, with its own scroll. One reading column (Settings' width) below
+   1280px; from 1280px a narrower right column. `--home-reserve` (set by home.tsx while the
+   update card shows) keeps the sheet's bottom above the card. */
+
+.stage {
+  padding-bottom: 1.75rem;
+}
+
+/* From 1400px the `FIG. 00` annotation sits right of the sheet, as on Settings. */
+@media (min-width: 1400px) {
+  .stage {
+    padding-top: 1.25rem;
+  }
+}
+
+/* The stage's sheet (its content box): content height, capped; one reading column below
+   1280px. Beside the update card it moves left and ends before it (home.tsx). */
+.stage[data-layout] > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  justify-self: var(--home-align, center);
+  width: min(760px, 100%, var(--home-max-w, 100%));
+  max-height: calc(100% - var(--home-reserve, 0px));
+  /* Widening to two columns when the data comes, or after a launch (cut under reduced motion). */
+  transition: width 220ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-layout] > div:last-child {
+    transition: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .stage[data-layout] > div:last-child {
+    width: min(984px, 100%, var(--home-max-w, 100%));
+  }
+
+  /* Loading, or nothing for the left column (a quiet day): one column, the reading width. */
+  .stage[data-layout] > div:last-child:has([data-cols="1"]) {
+    width: min(760px, 100%, var(--home-max-w, 100%));
+  }
+}
+
+.scroll {
+  container-type: inline-size;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 45, 59, 0.2) transparent;
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "top"
+    "main"
+    "side";
+  padding: 2.1rem 2.5rem 2.25rem;
+}
+
+/* Two columns when the sheet is wide enough (1280px windows and up, card or not). */
+@container (min-width: 900px) {
+  .page:not([data-cols="1"]) {
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-areas:
+      "top top"
+      "main side";
+    column-gap: 3rem;
+  }
+}
+
+.top {
+  grid-area: top;
+  display: grid;
+  gap: 0.55rem;
+  padding-bottom: 0.4rem;
+}
+
+.main {
+  grid-area: main;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+
+.main[hidden] {
+  display: none;
+}
+
+.side {
+  grid-area: side;
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+
+.date,
+.conn {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+}
+
+.conn {
+  color: var(--ink);
+}
+
+/* The state: the page's serif line, Settings' page title. */
+.state {
+  min-height: 2.73rem;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.skeletonTitle {
+  display: block;
+  width: min(22rem, 70%);
+  height: 1.6rem;
+  margin: 0.55rem 0 0.58rem;
+  border-radius: 8px;
+  background: var(--line);
+}
+
+/* While the data comes: a heading's and three rows' quiet lines (still: no looping motion). */
+.skeleton {
+  display: grid;
+  padding-top: 1.9rem;
+}
+
+.skHead {
+  display: block;
+  width: 6.5rem;
+  height: 8px;
+  margin: 0.4rem 0 0.9rem;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.skRow {
+  display: grid;
+  gap: 8px;
+  align-content: center;
+  min-height: 62px;
+  border-top: 1px solid var(--line);
+}
+
+.skRow i {
+  display: block;
+  width: 58%;
+  height: 9px;
+  border-radius: 5px;
+  background: var(--line);
+}
+
+.skRow i[data-short] {
+  width: 36%;
+}
+
+/* `QUEUE PAUSED` and the plain sentence beside it. */
+.paused {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.75rem;
+  margin: 0;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.pausedWord {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}

@@ -1,0 +1,17 @@
+[package]
+name = "ledgerline"
+version = "0.4.0"
+edition = "2021"
+description = "A double-entry ledger served over HTTP"
+
+[dependencies]
+axum = "0.7"
+tokio = { version = "1", features = ["full"] }
+db = { package = "rusqlite", version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+fictional_ledger_fixtures = "0.1"
+
+[target.'cfg(windows)'.dependencies]
+tokio-postgres = "0.7"

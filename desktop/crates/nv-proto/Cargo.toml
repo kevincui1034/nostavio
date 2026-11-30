@@ -1,0 +1,38 @@
+[package]
+name = "nv-proto"
+description = "Wire protocol: frames, methods, events, auth, codec, and the async client."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+# `ts_rs::TS` on every wire type, and the `gen-ts` binary that writes the window's TypeScript
+# (desktop/ui/src/host/gen) and the demo fixture (desktop/ui/src/host/fixtures/demo.json).
+ts = ["dep:ts-rs", "nv-core/ts", "nv-core/demo"]
+
+[[bin]]
+name = "gen-ts"
+path = "src/bin/gen_ts.rs"
+required-features = ["ts"]
+
+[dependencies]
+nv-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+futures.workspace = true
+ed25519-dalek.workspace = true
+base64.workspace = true
+rand.workspace = true
+tracing.workspace = true
+ts-rs = { workspace = true, optional = true }
+
+[dev-dependencies]
+nv-core = { workspace = true, features = ["demo"] }
+
+[lints]
+workspace = true

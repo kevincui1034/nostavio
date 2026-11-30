@@ -1,0 +1,33 @@
+/* GO (round 5) — designed inside the pass's 420 × ~382 top zone: face head (22) · four facts
+   of 44 (176) · a mono line (34) · Find my roles (54). */
+
+.face {
+  padding-top: 24px;
+  padding-bottom: 20px;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  min-height: 34px;
+  margin-top: 6px;
+}
+
+.note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+}
+
+.foot > button {
+  min-width: 200px;
+}

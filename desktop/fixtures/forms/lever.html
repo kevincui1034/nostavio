@@ -1,0 +1,149 @@
+<!doctype html>
+<!--
+  Fictional replica of the SHAPE of a Lever hosted apply form
+  (jobs.lever.co/<site>/<posting id>/apply): flat field names (`name`, `email`, `phone`, `org`,
+  `urls[LinkedIn]`, custom cards as `cards[<id>][fieldN]`, `eeo[...]`, `comments`), labels
+  wrapping their inputs, a multipart POST back to the `/apply` URL. Company, job and text are
+  invented; nothing is copied from a real page.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Quillmark - Site Reliability Engineer</title>
+<style>
+  body { font-family: Helvetica, Arial, sans-serif; margin: 24px auto; max-width: 760px; color: #333; }
+  ul { list-style: none; padding: 0; }
+  .application-question { margin: 14px 0; }
+  .application-label { font-size: 14px; margin-bottom: 4px; }
+  .required { color: #e33; margin-left: 4px; }
+  .application-field input[type=text], .application-field input[type=email], .application-field select, textarea { width: 100%; padding: 8px; box-sizing: border-box; }
+  .resume-upload { display: inline-block; border: 1px solid #888; padding: 8px 14px; cursor: pointer; }
+  .resume-upload input[type=file] { position: absolute; left: 0; top: 0; opacity: 0; width: 1px; height: 1px; }
+  .multiple-choice li { margin: 4px 0; }
+  .template-btn-submit { background: #579eee; color: #fff; border: 0; padding: 12px 24px; }
+</style>
+</head>
+<body>
+<div class="posting-header">
+  <h2>Site Reliability Engineer</h2>
+  <div class="posting-categories">Toronto · Engineering · Full-time</div>
+</div>
+<div class="section page-centered application-form">
+  <form id="application-form" method="POST" enctype="multipart/form-data" action="/lever/quillmark/7c1e2f90-0d3a-4e55-9a1b-3f2b8e5d1c44/apply">
+    <h4>Submit your application</h4>
+    <ul>
+      <li class="application-question resume">
+        <label>
+          <div class="application-label">Resume/CV<span class="required">&#x2731;</span></div>
+          <div class="application-field">
+            <a class="resume-upload" style="position:relative">
+              <span class="default-label">ATTACH RESUME/CV</span>
+              <input type="file" name="resume" id="resume-upload-input" required>
+            </a>
+            <span class="filename" id="resume-filename"></span>
+          </div>
+        </label>
+      </li>
+      <li class="application-question">
+        <label>
+          <div class="application-label">Full name<span class="required">&#x2731;</span></div>
+          <div class="application-field"><input type="text" name="name" required></div>
+        </label>
+      </li>
+      <li class="application-question">
+        <label>
+          <div class="application-label">Email<span class="required">&#x2731;</span></div>
+          <div class="application-field"><input type="email" name="email" required></div>
+        </label>
+      </li>
+      <li class="application-question">
+        <label>
+          <div class="application-label">Phone</div>
+          <div class="application-field"><input type="text" name="phone"></div>
+        </label>
+      </li>
+      <li class="application-question">
+        <label>
+          <div class="application-label">Current company</div>
+          <div class="application-field"><input type="text" name="org"></div>
+        </label>
+      </li>
+    </ul>
+
+    <h4>Links</h4>
+    <ul>
+      <li class="application-question">
+        <label>
+          <div class="application-label">LinkedIn URL</div>
+          <div class="application-field"><input type="text" name="urls[LinkedIn]"></div>
+        </label>
+      </li>
+      <li class="application-question">
+        <label>
+          <div class="application-label">GitHub URL</div>
+          <div class="application-field"><input type="text" name="urls[GitHub]"></div>
+        </label>
+      </li>
+    </ul>
+
+    <div class="application-additional">
+      <h4>A few questions</h4>
+      <input type="hidden" name="cards[8d2c4b1a-77e0-4c59-b0a2-5f6e9a3d2b10][baseTemplate]" value="{}">
+      <ul>
+        <li class="application-question custom-question">
+          <label>
+            <div class="application-label">When could you start?<span class="required">&#x2731;</span></div>
+            <div class="application-field"><input type="text" name="cards[8d2c4b1a-77e0-4c59-b0a2-5f6e9a3d2b10][field0]" required></div>
+          </label>
+        </li>
+        <li class="application-question custom-question">
+          <div class="application-label">Are you open to working on call one week in six?<span class="required">&#x2731;</span></div>
+          <div class="application-field">
+            <ul class="multiple-choice" data-qa="multiple-choice">
+              <li><label><input type="radio" name="cards[8d2c4b1a-77e0-4c59-b0a2-5f6e9a3d2b10][field1]" value="Yes" required> Yes</label></li>
+              <li><label><input type="radio" name="cards[8d2c4b1a-77e0-4c59-b0a2-5f6e9a3d2b10][field1]" value="No"> No</label></li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="application-question">
+      <label>
+        <div class="application-label">Additional information</div>
+        <textarea name="comments" placeholder="Add a cover letter or anything else you want to share."></textarea>
+      </label>
+    </div>
+
+    <div class="eeo-section">
+      <h4>Voluntary self-identification (optional)</h4>
+      <label>
+        <div class="application-label">Gender</div>
+        <select name="eeo[gender]">
+          <option value="">Select ...</option>
+          <option value="Female">Female</option>
+          <option value="Male">Male</option>
+          <option value="Non-binary">Non-binary</option>
+          <option value="Decline to self-identify">Decline to self-identify</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="application-question consent">
+      <label>
+        <input type="checkbox" name="consent[store]" value="true">
+        Keep my details on file for future roles at Quillmark.
+      </label>
+    </div>
+
+    <button type="submit" id="btn-submit" class="template-btn-submit">Submit application</button>
+  </form>
+</div>
+<script>
+  var f = document.getElementById('resume-upload-input');
+  f.addEventListener('change', function () {
+    document.getElementById('resume-filename').textContent = f.files.length ? f.files[0].name : '';
+  });
+</script>
+</body>
+</html>

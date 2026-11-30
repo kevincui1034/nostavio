@@ -1,0 +1,12 @@
+{
+  "plugins": {
+    "updater": {
+      "endpoints": ["http://127.0.0.1:47613/latest.json"],
+      "pubkey": "SET-BY-tools/test-updates.ps1",
+      "dangerousInsecureTransportProtocol": true
+    }
+  },
+  "bundle": {
+    "externalBin": ["binaries-test/nostavio-host"]
+  }
+}

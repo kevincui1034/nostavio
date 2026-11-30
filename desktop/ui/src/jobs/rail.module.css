@@ -1,0 +1,467 @@
+/* The Jobs rail's head: the manifest's tally, the dock's ink pill, mono chips and sort. */
+
+/* ---------------- Tally (deck/manifest.module.css) ---------------- */
+
+.tally {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  flex: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 96px;
+  padding: 0.9rem 0.25rem 0.8rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  transition: background-color 300ms var(--ease-out);
+}
+
+.cell + .cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: var(--line);
+}
+
+.cell[aria-pressed="true"] {
+  background: var(--paper);
+}
+
+.cell[aria-pressed="true"]::before,
+.cell[aria-pressed="true"] + .cell::before {
+  top: 0;
+  bottom: 0;
+}
+
+.cell:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .cell[aria-pressed="false"]:hover {
+    background: rgba(251, 250, 245, 0.45);
+  }
+}
+
+.num {
+  display: grid;
+  place-items: center;
+  height: 2.6rem;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.num[data-long="mid"] {
+  font-size: 2.05rem;
+}
+
+.num[data-long=""] {
+  font-size: 1.8rem;
+}
+
+.roll {
+  position: relative;
+  display: inline-grid;
+  clip-path: inset(0 -0.3em);
+  padding-top: 0.06em;
+}
+
+.roll > span {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.rollIn {
+  animation: rollIn 420ms var(--ease-out) both;
+}
+
+.rollOut {
+  animation: rollOut 420ms var(--ease-out) both;
+}
+
+.roll[data-dir="down"] .rollIn {
+  animation-name: rollInDown;
+}
+
+.roll[data-dir="down"] .rollOut {
+  animation-name: rollOutDown;
+}
+
+@keyframes rollIn {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+
+@keyframes rollOut {
+  to {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+}
+
+@keyframes rollInDown {
+  from {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+}
+
+@keyframes rollOutDown {
+  to {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  padding-left: 0.16em;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.cell[aria-pressed="true"] .label {
+  color: var(--ink);
+}
+
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(100% / 4);
+  height: 2px;
+  pointer-events: none;
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform 420ms var(--ease-out);
+}
+
+.underline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cobalt);
+}
+
+/* ---------------- Search: the dock's ink pill ---------------- */
+
+.searchRow {
+  flex: none;
+  padding: 14px 16px 0;
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 4px 6px 4px 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  box-shadow: 0 18px 36px -20px rgba(21, 45, 59, 0.7);
+}
+
+.pill:has(.input:focus-visible) {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.lens {
+  flex: none;
+  color: rgba(247, 245, 238, 0.7);
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  caret-color: var(--citron);
+  appearance: none;
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.input::placeholder {
+  color: rgba(247, 245, 238, 0.62);
+  opacity: 1;
+}
+
+.slash {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: 2px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line-on-ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(247, 245, 238, 0.7);
+}
+
+.clearText {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: var(--ivory);
+  transition: transform 300ms var(--ease-out);
+}
+
+.clearText:hover,
+.clearText:focus-visible {
+  transform: rotate(90deg);
+}
+
+/* ---------------- Active filters ---------------- */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  flex: none;
+  max-height: 64px;
+  margin: 0;
+  padding: 10px 16px 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 1.6rem;
+  padding: 0 0.5rem 0 0.65rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--ink);
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.chip svg {
+  color: var(--ink-soft);
+}
+
+.chip:hover {
+  box-shadow: inset 0 0 0 1px var(--cobalt);
+}
+
+.chip:hover svg {
+  color: var(--cobalt-deep);
+}
+
+/* ---------------- Sort ---------------- */
+
+.sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: none;
+  padding: 8px 20px 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sortWord {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 32px;
+  padding: 0 0.15rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--cobalt);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.55em;
+}
+
+.chev {
+  transition: transform 260ms var(--ease-out);
+}
+
+.sortButton[aria-expanded="true"] .chev {
+  transform: rotate(180deg);
+}
+
+.menu {
+  position: absolute;
+  left: 56px;
+  top: calc(100% - 4px);
+  z-index: 10;
+  display: grid;
+  min-width: 170px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
+  animation: menuIn 200ms var(--ease-out) both;
+}
+
+.menu:focus {
+  outline: none;
+}
+
+.menu:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 34px;
+  padding: 0 0.7rem;
+  border-radius: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.option[data-hot] {
+  background: var(--cobalt-wash);
+}
+
+.option[aria-selected="true"] {
+  color: var(--cobalt-deep);
+}
+
+/* ---------------- Catalog progress ---------------- */
+
+.catalog {
+  display: grid;
+  gap: 6px;
+  flex: none;
+  padding: 10px 20px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cobalt-deep);
+}
+
+.bar {
+  display: block;
+  height: 1px;
+  background: var(--line);
+}
+
+.barFill {
+  display: block;
+  height: 1px;
+  background: var(--cobalt);
+  transform-origin: 0 50%;
+  transition: transform 900ms var(--ease-out);
+}
+
+/* No count known (`RANKING`): a short stretch of the hairline travels along it, on the ambient
+   clock. Under reduced motion the whole hairline sits filled at half strength instead. */
+.bar[data-unknown] {
+  overflow: hidden;
+}
+
+.bar[data-unknown] .barFill {
+  width: 28%;
+  transition: none;
+  animation: ambientRankRun 1.4s ease-in-out infinite alternate;
+}
+
+/* From the left end to the right end (the stretch is 28% of the bar), and back. Held still
+   (the window unfocused), it still shows. */
+@keyframes ambientRankRun {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(257%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bar[data-unknown] .barFill {
+    animation-play-state: paused !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar[data-unknown] .barFill {
+    width: 100%;
+    animation: none;
+    opacity: 0.5;
+  }
+}

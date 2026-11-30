@@ -1,0 +1,156 @@
+/* TOOLS — designed inside the pass's
+   420 × ~382 top zone: face head (22) · two tool blocks of ~96 (name and state, one mono line,
+   a small action) · a mono note or message (30) · Continue and Check again (54). */
+
+.face {
+  padding-top: 24px;
+  padding-bottom: 20px;
+}
+
+.tool {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.tool + .tool {
+  margin-top: 10px;
+}
+
+.toolHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.state[data-ok] {
+  color: var(--cobalt-deep);
+}
+
+.line {
+  margin: 7px 0 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+/* A small ink pill: the tool's own fix (the face's one big pill is Continue). */
+.act {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    transform 300ms var(--ease-out),
+    background-color 220ms ease;
+}
+
+.act:hover:not(:disabled) {
+  background: #0d2230;
+  transform: translateY(-1px);
+}
+
+.act:disabled {
+  cursor: default;
+  opacity: 0.32;
+}
+
+.act:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.busy {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  color: var(--cobalt-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  margin-top: 8px;
+}
+
+.note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: auto;
+}
+
+.foot > button:first-child {
+  min-width: 160px;
+}
+
+.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .act {
+    transition: none;
+  }
+}

@@ -1,0 +1,7 @@
+Company Name,Title,Description,Location,Started On,Finished On
+Ledgerline Payments,Senior Backend Engineer,"• Moved the settlement batch from cron scripts to a Kafka pipeline, cutting
+end-of-day close from 3 hours to 25 minutes.
+• Led the PostgreSQL 15 upgrade with no downtime.","Portland, Oregon, United States",Jun 2022,
+Brindle Logistics,Backend Engineer,"Built the route-pricing service in Go.
+Added tracing with OpenTelemetry across nine services.","Seattle, Washington, United States",Aug 2019,May 2022
+Kettle & Pine Software,Software Engineer,Shipped the first REST API for the scheduling product.,,Jan 2018,Jul 2019

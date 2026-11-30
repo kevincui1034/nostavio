@@ -1,0 +1,422 @@
+/* Settings › AGENTS (round 5 addendum, area G): the sheet's section look, one hairline row per
+   agent (name, version in mono, sign-in tag), model chips in the Settings pill language. */
+
+.section {
+  display: grid;
+  padding-top: 1.9rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 1.6rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.markSlot {
+  display: inline-flex;
+}
+
+.headEnd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-left: auto;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.again {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 32px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.again:hover:not(:disabled) {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.again:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.again:focus-visible,
+.chip:focus-visible,
+.install:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.reason {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.note {
+  margin: 0.75rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agent {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.8rem 0 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.agent:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: -2px;
+}
+
+.agentHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+}
+
+.agentName {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+.version {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+}
+
+.signed {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: auto;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.signed[data-state="no"] {
+  background: var(--citron);
+  box-shadow: inset 0 0 0 1px rgba(21, 45, 59, 0.22);
+}
+
+.signed[data-state="unknown"] {
+  color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.agentNote {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.capabilities {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.capability {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.55rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+}
+
+.capabilityReason {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: normal;
+}
+
+.check {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0.15rem 0 0.35rem;
+  padding: 0.4rem 0 0.4rem 0.7rem;
+  border-inline-start: 1px solid var(--line);
+}
+
+.checkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.65rem;
+}
+
+.checkLabel {
+  margin: 0;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.09em;
+}
+
+.checkCopy {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.checkButton {
+  min-height: 30px;
+  padding: 0.2rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--cobalt-deep);
+  font-size: 0.78rem;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.checkButton:disabled {
+  color: var(--ink-muted);
+}
+
+.checkButton:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.progress {
+  appearance: none;
+  width: 100%;
+  height: 2px;
+  border: 0;
+  background: var(--line);
+}
+
+.progress::-webkit-progress-bar {
+  background: var(--line);
+}
+
+.progress::-webkit-progress-value {
+  background: var(--cobalt);
+}
+
+.progress::-moz-progress-bar {
+  background: var(--cobalt);
+}
+
+.stepName {
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  letter-spacing: normal;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr));
+  gap: 0.3rem 0.65rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--ink-soft);
+  font-size: 0.72rem;
+}
+
+.steps li {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.steps li span {
+  color: var(--cobalt-deep);
+}
+
+.steps li[data-passed="false"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.checkResult {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.checkResult .checkLabel {
+  color: var(--ink);
+}
+
+.resultDate {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--ink-muted);
+}
+
+.failures {
+  margin: 0;
+  padding-inline-start: 1rem;
+  color: var(--ink);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.foot a {
+  color: var(--cobalt-deep);
+  text-underline-offset: 0.16em;
+  text-transform: uppercase;
+}
+
+.models {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.8rem;
+}
+
+.modelsLabel {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 30px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(251, 250, 245, 0.6);
+  color: var(--ink);
+  font-size: 0.82rem;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.name {
+  font-size: 0.92rem;
+}
+
+.none {
+  display: grid;
+}
+
+.installs {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.installs li {
+  border-bottom: 1px solid var(--line);
+}
+
+.install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 0.2rem;
+  border: 0;
+  background: none;
+  font-size: 0.9rem;
+  color: var(--ink);
+  text-align: left;
+}
+
+.install:hover {
+  color: var(--cobalt-deep);
+}
+
+.foot {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+}

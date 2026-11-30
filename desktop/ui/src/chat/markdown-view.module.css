@@ -1,0 +1,275 @@
+/* The agent's replies: the Markdown subset straight on the page. Body in the sans at the chat's
+   text size (inherited), code in Geist Mono scaled with it. */
+
+.p,
+.heading {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.p + .p,
+.p + .heading,
+.heading + .p,
+.ul + .p,
+.ol + .p,
+.block + .p,
+.quote + .p {
+  margin-top: 0.85em;
+}
+
+.heading {
+  margin-top: 1.35em;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+
+.heading[data-level="1"],
+.heading[data-level="2"] {
+  font-size: 1.14em;
+  line-height: 1.4;
+}
+
+.heading + .p,
+.heading + .ul,
+.heading + .ol {
+  margin-top: 0.45em;
+}
+
+.heading:first-child {
+  margin-top: 0;
+}
+
+.code {
+  padding: 0.08em 0.36em;
+  border-radius: 6px;
+  /* Borders, not inset shadows: a long chat paints hundreds of these as it scrolls. */
+  border: 1px solid rgba(21, 45, 59, 0.1);
+  background: rgba(21, 45, 59, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+
+.link {
+  color: var(--cobalt-deep);
+  text-decoration: underline;
+  text-decoration-color: rgba(52, 91, 243, 0.4);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+}
+
+.link:hover {
+  text-decoration-color: var(--cobalt);
+}
+
+/* A link whose words name another site (H9h): where it really goes, before it opens. */
+.goes {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  max-width: 100%;
+  margin: 0.2em 0.3em;
+  vertical-align: middle;
+  padding: 0.5rem 0.65rem 0.5rem 0.8rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--citron);
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: 0.86em;
+  line-height: 1.45;
+}
+
+.goesWords {
+  flex: 1 1 auto;
+  min-width: 0;
+  color: var(--ink);
+}
+
+.goesUrl {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  overflow-wrap: anywhere;
+}
+
+.goesOpen,
+.goesCancel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  font-size: 0.92em;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.goesOpen {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.goesCancel {
+  border: 1px solid var(--line-strong);
+  background: none;
+  color: var(--ink);
+}
+
+.goesOpen:focus-visible,
+.goesCancel:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.ul,
+.ol {
+  margin: 0.6em 0 0;
+  padding-left: 1.4em;
+}
+
+.ul {
+  list-style: none;
+}
+
+.ol {
+  list-style: decimal;
+}
+
+.ol > .li::marker {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  color: var(--ink-soft);
+}
+
+.ul > .li {
+  position: relative;
+}
+
+/* The bullet: a small ink dash, as the website's lists. */
+.ul > .li::before {
+  content: "";
+  position: absolute;
+  left: -0.95em;
+  top: 0.78em;
+  width: 0.42em;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--ink-soft);
+}
+
+.li + .li {
+  margin-top: 0.34em;
+}
+
+.li > .ul,
+.li > .ol {
+  margin-top: 0.28em;
+}
+
+.p + .ul,
+.p + .ol {
+  margin-top: 0.45em;
+}
+
+.quote {
+  margin: 0.7em 0 0;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: 2px solid var(--line-strong);
+  color: var(--ink-soft);
+}
+
+.quote:first-child {
+  margin-top: 0;
+}
+
+/* Fenced code: a quiet framed mono card with its own horizontal scroll (the one frame in a reply). */
+.block {
+  margin: 1em 0 0;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  /* No overflow clip here: a rounded clip around a scroller is a costly layer to raster. */
+}
+
+.block:first-child {
+  margin-top: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 34px;
+  padding: 0 0.35rem 0 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.lang {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 28px;
+  padding: 0 0.55rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: background-color 200ms ease;
+}
+
+.copy:hover {
+  background: var(--cobalt-wash);
+  color: var(--cobalt-deep);
+}
+
+.pre {
+  margin: 0;
+  padding: 0.75rem 0.95rem 0.85rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: calc(var(--chat-fs, 1.02rem) * 0.8);
+  line-height: 1.6;
+  white-space: pre;
+  tab-size: 4;
+  color: var(--ink);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.pre:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: -2px;
+}
+
+/* Still arriving: the fence is not closed yet. */
+.block[data-open] .bar {
+  border-bottom-style: dashed;
+}
+
+/* A settled chunk and the growing tail: blocks inside start flush; a gap between them. Off
+   screen, a chunk's layout and paint are skipped (its last size is kept). */
+.chunk {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 240px;
+}
+
+.chunk > :first-child,
+.tail > :first-child {
+  margin-top: 0;
+}
+
+.chunk + .chunk,
+.chunk + .tail {
+  margin-top: 0.85em;
+}

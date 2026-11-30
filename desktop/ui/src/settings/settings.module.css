@@ -1,0 +1,402 @@
+/* Settings: one paper sheet, the rail at left and the chosen page at right, each with its own
+   scroll; on a page, sections under mono headings and rows of `name … control`. */
+
+/* From 1400px the stage's `FIG. 05` annotation sits to the right of the sheet, clear of it: the
+   sheet takes the stage's height. Narrower, the annotation is above the sheet's right corner and
+   the sheet starts below it. */
+.stage {
+  padding-top: 5.5rem;
+  padding-bottom: 1.75rem;
+}
+
+@media (min-width: 1400px) {
+  .stage {
+    padding-top: 1.25rem;
+  }
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+  height: 100%;
+}
+
+/* The page: its own scroll; the column keeps the old sheet's reading width. */
+.page {
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 45, 59, 0.2) transparent;
+  animation: pageIn 180ms var(--ease-out) both;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.column {
+  max-width: calc(648px + 5rem);
+  padding: 2.1rem 2.5rem 2.25rem;
+}
+
+.top {
+  display: grid;
+  gap: 0.5rem;
+  padding-bottom: 0.4rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2.6rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.sentence {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* A link or a search opened Advanced from Basic: said once, for that visit. */
+.notice {
+  margin: 0.35rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+/* `4 MORE IN ADVANCED · 1 CHANGED  Show` at the page's foot. */
+.more {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin: 2.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.show {
+  padding: 0.2rem 0;
+  border: 0;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--cobalt-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* A row brought into view by a search or a link: the boards' fresh-row wash, for a moment. */
+.page [data-flash] {
+  border-radius: 8px;
+  background: var(--cobalt-wash);
+  box-shadow: 0 0 0 0.45rem var(--cobalt-wash);
+}
+
+.page [data-row] {
+  scroll-margin: 2rem;
+  transition:
+    background-color 600ms var(--ease-out),
+    box-shadow 600ms var(--ease-out);
+}
+
+@media (max-width: 819px) {
+  .frame {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .column {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+}
+
+.loading {
+  margin: 1rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- */
+/* Sections                                                          */
+/* ---------------------------------------------------------------- */
+
+.section {
+  display: grid;
+  padding-top: 1.9rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 1.6rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.markSlot {
+  display: inline-flex;
+}
+
+.reason {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.row {
+  border-bottom: 1px solid var(--line);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 56px;
+  padding: 0.55rem 0;
+}
+
+.name {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+/* Round 4: a long rule name wraps beside its control. */
+.nameWrap {
+  white-space: normal;
+  line-height: 1.35;
+}
+
+/* Round 4: the quiet line at a section's foot (`RE-RANKS YOUR JOBS`). */
+.foot {
+  margin: 0.7rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+/* Round 4: a list of chips that wraps under its name (ten roles, ten places, the levels). */
+.wide {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.wideHead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+}
+
+.wideChips > span {
+  justify-content: flex-start;
+}
+
+.levelNote {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.control {
+  display: inline-flex;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.note {
+  padding: 0 0 0.85rem;
+}
+
+.pair {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.fail,
+.hostNote {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.fail {
+  color: var(--ink);
+}
+
+.exp {
+  margin-left: 0.15rem;
+  padding: 0.12rem 0.38rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  opacity: 0.85;
+}
+
+.small {
+  height: 32px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 220ms ease;
+}
+
+.small:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.small:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.token {
+  width: 12rem;
+  height: 34px;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink);
+}
+
+.token:focus {
+  outline: none;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(52, 91, 243, 0.14);
+}
+
+.token:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* ---------------------------------------------------------------- */
+/* All posting keywords: the line and the tiny diagram                */
+/* ---------------------------------------------------------------- */
+
+.keywords {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  font-size: 0.84rem;
+  color: var(--ink);
+  animation: pop 360ms var(--ease-out) both;
+}
+
+.diagram {
+  flex: none;
+}
+
+.diagramLabel {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  letter-spacing: 1.6px;
+  fill: var(--ink-soft);
+}
+
+.diagramRule {
+  stroke: var(--line-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.diagramChip {
+  fill: rgba(21, 45, 59, 0.12);
+}
+
+.diagramAdded {
+  stroke: var(--cobalt);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2.5;
+  fill: var(--cobalt-wash);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saved,
+  .notSaved,
+  .keywords,
+  .page {
+    animation: none;
+  }
+}
+
+/* Round 7: Website's one plain line under Status upload. */
+.websiteLine {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}

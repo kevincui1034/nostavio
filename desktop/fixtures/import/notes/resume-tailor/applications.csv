@@ -1,0 +1,5 @@
+id,date,company,role,status,status_updated,location,work_mode,compensation,target_note,draft,cover_letter,notable
+app-008,2026-11-12,Lumen Foundry,Early Career AI Engineer,drafted,2026-11-12,"Halifax, NS",hybrid,,targets/lumen-foundry.md,drafts/WrenHalloway_LumenFoundry_2026-11-12.tex,,
+app-006,2026-03-18,Quayside Bank,Senior Backend Engineer,interviewing,2026-03-25,"Halifax, NS",hybrid,"105,000 CAD",targets/quayside-backend.md,drafts/WrenHalloway_Quayside_2026-03-02.tex,drafts/WrenHalloway_Quayside_2026-03-02_cl.tex,second round
+app-005,2026-03-14,Brindle Labs,Platform Engineer,rejected,2026-04-02,Remote,remote,,https://jobs.example/brindle/123,drafts/WrenHalloway_Brindle_2026-03-14.tex,drafts/WrenHalloway_Brindle_2026-03-14_cl.tex,
+app-004,2026-02-02,Tern Health,Staff Engineer,ghosted,2026-03-02,"Moncton, NB",onsite,,targets/tern-staff.md,drafts/WrenHalloway_Tern_2026-02-02.tex,,

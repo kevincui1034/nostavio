@@ -1,0 +1,163 @@
+/* An open chat: one reading column centred on the stage. A quiet caption at the top, the log,
+   then the dock pinned to the bottom (bands, the work strip, the composer, the status line).
+   Flat. */
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+/* The column every part shares (the log sets its own, the same). */
+.caption,
+.dock,
+.loading,
+.empty {
+  width: min(calc(var(--chat-col, 920px) + 2 * var(--chat-pad, 2rem)), 100%);
+  margin: 0 auto;
+  padding-inline: var(--chat-pad, 2rem);
+  box-sizing: border-box;
+}
+
+/* ---------------- Caption ---------------- */
+
+.caption {
+  flex: none;
+  padding-top: 0.95rem;
+  padding-bottom: 0.2rem;
+}
+
+.title {
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+/* ---------------- Log states ---------------- */
+
+.loading,
+.empty {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.5rem;
+  padding-block: 1.5rem;
+}
+
+.empty {
+  align-content: end;
+  justify-items: stretch;
+  padding-bottom: 1.25rem;
+}
+
+.loadWord {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.loadLine {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------- The dock ---------------- */
+
+.dock {
+  flex: none;
+  padding-top: 0.55rem;
+  padding-bottom: 0.6rem;
+}
+
+/* A band (locked in a terminal, the folder gone): a rounded paper strip like the work strip. */
+.band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.7rem;
+  margin: 0 0 0.55rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: rgba(251, 250, 245, 0.72);
+  color: var(--ink);
+}
+
+/* The gate's band, fitted to the dock (its own width and padding were for the whole stage). */
+.dock .gate {
+  width: 100%;
+  margin: 0 0 0.55rem;
+  padding: 0.5rem 0.6rem 0.5rem 0.6rem;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: rgba(251, 250, 245, 0.72);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.bandWord {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+}
+
+.bandLine {
+  min-width: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.bandButton {
+  min-height: 32px;
+  padding: 0 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.bandButton:hover:not(:disabled) {
+  background: #0d2230;
+}
+
+.bandButton:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.bandLink {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.4em;
+}
+
+.bandLink:hover {
+  text-decoration-color: var(--cobalt);
+}

@@ -1,0 +1,34 @@
+[package]
+name = "nv-core"
+description = "Nostavio domain types and the pure engine: no IO, no async, no clocks."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = []
+# `nv_core::demo`: one fictional workspace built in code (window demo mode, tests, screenshots).
+demo = []
+# `Timestamp::now()`. Only binaries enable it; the engine never reads the clock.
+clock = []
+# `ts_rs::TS` on every wire type, for the window's generated TypeScript (desktop/ui/src/host/gen).
+ts = ["dep:ts-rs"]
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+time.workspace = true
+regex.workspace = true
+url.workspace = true
+sha2.workspace = true
+hex.workspace = true
+ts-rs = { workspace = true, optional = true }
+
+[dev-dependencies]
+nv-core = { path = ".", features = ["demo"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,13 @@
+name: plankton
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - conda-forge::numpy>=1.26
+  - pandas
+  - matplotlib-base
+  - pip
+  - pip:
+      - torch==2.5.1
+      - scikit-learn[alldeps]>=1.5
+      - fictional-plankton-counter

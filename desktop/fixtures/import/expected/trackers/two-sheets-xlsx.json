@@ -1,0 +1,88 @@
+{
+  "source": {
+    "kind": "applications",
+    "file": "tracker.xlsx"
+  },
+  "identity": [],
+  "entries": [],
+  "skills": [],
+  "applications": [
+    {
+      "company": "Quayside Bank",
+      "role": "Product Designer",
+      "date": "2026-03-14",
+      "status": "Interview",
+      "outcome": "interviewing",
+      "link": "",
+      "notes": "Link as written: =HYPERLINK(\"https://jobs.example/q/1\")"
+    },
+    {
+      "company": "Tern Health",
+      "role": "Senior Product Designer",
+      "date": "2026-03-20",
+      "status": "Rejected",
+      "outcome": "rejected",
+      "link": "https://jobs.example/t/2",
+      "notes": ""
+    },
+    {
+      "company": "Rook & Raven Studio",
+      "role": "Designer",
+      "date": "2025-02-12",
+      "status": "Offer",
+      "outcome": "offer",
+      "link": "",
+      "notes": ""
+    }
+  ],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [
+    {
+      "what": "the sheet \"Read me\"",
+      "why": "its columns are not the tracker's"
+    },
+    {
+      "what": "sheet \"2026\", row 2, column \"Link\": a formula",
+      "why": "kept as text; formulas are never run"
+    }
+  ],
+  "reader": {
+    "reader": "applications",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": {
+    "headers": [
+      "Company",
+      "Role",
+      "Applied",
+      "Status",
+      "Link"
+    ],
+    "map": {
+      "company": "Company",
+      "role": "Role",
+      "date": "Applied",
+      "status": "Status",
+      "link": "Link",
+      "notes": null,
+      "location": null,
+      "compensation": null,
+      "dayFirst": null
+    },
+    "confidence": {
+      "company": 98,
+      "role": 98,
+      "date": 97,
+      "status": 99,
+      "link": 99,
+      "notes": 0,
+      "location": 0,
+      "compensation": 0
+    }
+  },
+  "draftsSkipped": 0
+}

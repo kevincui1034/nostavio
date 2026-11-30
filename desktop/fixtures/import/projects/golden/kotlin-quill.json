@@ -1,0 +1,43 @@
+{
+  "card": {
+    "commits": null,
+    "files": 9,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 6,
+        "language": "Kotlin"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 34,
+    "manifests": [
+      "build.gradle.kts",
+      "app/build.gradle.kts",
+      "gradle/libs.versions.toml"
+    ],
+    "readmeLine": "An Android notebook for handwriting, synced through a small Ktor service.",
+    "readmeTitle": "Quill",
+    "remote": null,
+    "stack": [
+      "Android",
+      "Kotlin",
+      "JUnit",
+      "Jetpack Compose",
+      "Ktor",
+      "Gradle"
+    ],
+    "yourShare": null
+  },
+  "name": "Quill",
+  "skills": [
+    "Android",
+    "Kotlin",
+    "JUnit",
+    "Jetpack Compose",
+    "Ktor",
+    "Gradle"
+  ],
+  "summary": "An Android notebook for handwriting, synced through a small Ktor service."
+}

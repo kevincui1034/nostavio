@@ -1,0 +1,520 @@
+/* Settings › PORTALS (round 3, owner G); the section look matches settings.module.css. */
+
+.section {
+  display: grid;
+  padding-top: 1.9rem;
+}
+
+.head,
+.subHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-height: 1.6rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.subHead {
+  margin-top: 1.4rem;
+  border-bottom-color: var(--line);
+}
+
+.heading,
+.subHeading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.subHeading {
+  font-size: 0.6rem;
+  color: var(--ink-soft);
+}
+
+.summary {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.note {
+  margin: 0.75rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- */
+/* Sites                                                             */
+/* ---------------------------------------------------------------- */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem 0 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.siteLine {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 7.4rem 9.6rem;
+  align-items: center;
+  column-gap: 0.85rem;
+}
+
+.who {
+  display: grid;
+  min-width: 0;
+}
+
+.name {
+  overflow: hidden;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+
+.tenant {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
+}
+
+.system {
+  justify-self: end;
+}
+
+.when {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.switches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.6rem;
+}
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.switchName {
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.site[data-lock] .switchName {
+  color: var(--ink-soft);
+}
+
+.switchMark {
+  display: inline-flex;
+  margin-left: auto;
+}
+
+/* Turning a switch on asks once. */
+.ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.9rem;
+  margin: 0;
+  padding: 0.55rem 0.7rem 0.55rem 0.85rem;
+  border: 1px solid rgba(21, 45, 59, 0.12);
+  border-left: 4px solid var(--cobalt);
+  border-radius: 12px;
+  background: var(--cobalt-wash);
+  animation: askIn 260ms var(--ease-out) both;
+}
+
+@keyframes askIn {
+  from {
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+  }
+}
+
+.askWord {
+  flex: 1 1 auto;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.lockLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.inkSmall {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: 0 0.85rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.inkSmall[aria-disabled] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+}
+
+.link:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.link[aria-disabled] {
+  cursor: default;
+  text-decoration-style: dotted;
+}
+
+.inkSmall:focus-visible,
+.link:focus-visible,
+.addButton:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.failLine {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.failLine::before {
+  content: "✕ ";
+}
+
+/* ---------------------------------------------------------------- */
+/* Notes                                                             */
+/* ---------------------------------------------------------------- */
+
+.notes {
+  display: grid;
+}
+
+.noteList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.noteRow {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.noteRow[data-state="proposed"] {
+  padding-left: 1rem;
+}
+
+.noteDot {
+  position: absolute;
+  left: 0.1rem;
+  top: 1.15rem;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--citron);
+  box-shadow: 0 0 0 1px rgba(21, 45, 59, 0.45);
+}
+
+.noteBody {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.noteText {
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.noteRow[data-state="accepted"] .noteText {
+  color: var(--ink);
+}
+
+.noteMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.noteField {
+  color: var(--ink);
+}
+
+.noteActs {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.noteError {
+  grid-column: 1 / -1;
+  margin-top: 0.35rem;
+}
+
+.addNote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 0 0.2rem;
+}
+
+.siteSelect,
+.noteInput {
+  height: 34px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+
+.siteSelect {
+  flex: none;
+  max-width: 11rem;
+  padding: 0 0.6rem;
+}
+
+.noteInput {
+  flex: 1 1 12rem;
+  min-width: 0;
+  padding: 0 0.8rem;
+}
+
+.noteInput::placeholder {
+  color: var(--ink-muted);
+}
+
+.siteSelect:focus,
+.noteInput:focus {
+  outline: none;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(52, 91, 243, 0.14);
+}
+
+.addButton {
+  flex: none;
+  height: 34px;
+  padding: 0 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.addButton:disabled {
+  cursor: default;
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.count {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- */
+/* Empty                                                             */
+/* ---------------------------------------------------------------- */
+
+.empty {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 0 0.4rem;
+}
+
+.emptyWord {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.emptyLine {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask {
+    animation: none;
+  }
+}
+
+/* A locked switch (shared endpoint, another PC) reads as unavailable. */
+.switch button[role="switch"]:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+/* A site with no watched run yet: its switches wait, said once, quietly. */
+.watchLine {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+/* The requests the host saw on a site: a quiet line that opens to the list. */
+.requests {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.requestsToggle {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.15rem 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.requestsToggle:hover {
+  color: var(--ink);
+}
+
+.requestsToggle:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.requestsCaret {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.requestList {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0 0 0 0.75rem;
+  list-style: none;
+  border-left: 1px solid var(--line);
+}
+
+.requestRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.6rem;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.requestKind {
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.requestShape {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.requestSeen {
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+}

@@ -1,0 +1,77 @@
+[package]
+name = "nv-host"
+description = "nostavio-host: the background process (bank, feed, queue, Chrome, Claude Code runs, terminals, pairing, journal)."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "nostavio-host"
+path = "src/main.rs"
+
+# Round 5: the chat's test double for the `claude` CLI (tests only; the same file as nv-agent's
+# `fake-claude-chat`, built here so this crate's tests can name it).
+[[bin]]
+name = "fake-claude-chat-host"
+path = "../nv-agent/src/bin/fake-claude-chat.rs"
+test = false
+doc = false
+
+# Round 5 addendum: the same test double for Codex CLI, OpenCode and Gemini CLI as nv-agent's
+# `fake-agent-chat`.
+[[bin]]
+name = "fake-agent-chat-host"
+path = "../nv-agent/src/bin/fake-agent-chat.rs"
+test = false
+doc = false
+
+[dependencies]
+nv-core = { workspace = true, features = ["clock", "demo"] }
+nv-store = { workspace = true, features = ["demo"] }
+nv-render.workspace = true
+nv-feed = { workspace = true, features = ["demo"] }
+nv-agent.workspace = true
+nv-browser.workspace = true
+nv-proto.workspace = true
+# Round 5: the readers (area C calls them from services/import.rs, linked there until then).
+nv-import.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+clap.workspace = true
+directories.workspace = true
+tempfile.workspace = true
+# Kept for the services still to be written: each is named in its stub's docs and linked there
+# with `use <crate> as _;` until the service uses it.
+uuid.workspace = true          # ids for applications, needs, versions (runloop, queue)
+sha2.workspace = true          # proof and intent fingerprints (runloop)
+hex.workspace = true           # (the same)
+rand.workspace = true          # one-time pairing codes (pairing)
+base64.workspace = true        # device public keys (pairing)
+ed25519-dalek.workspace = true # checking a device key at pair.begin (pairing)
+reqwest.workspace = true       # status upload (status_upload)
+portable-pty.workspace = true  # terminals
+vt100.workspace = true         # the terminals' screen model
+tray-icon.workspace = true     # the tray icon (tray)
+
+[target.'cfg(windows)'.dependencies]
+# SetThreadExecutionState (awake); round 5: the loopback peer's process (server/peer.rs) and
+# the host's local day (local_day.rs). Security round: the child process for untrusted files
+# (pipes, a handle list, a job object: services/import/child.rs) and the data folder's access
+# list (server/private.rs).
+windows-sys = { workspace = true, features = ["Win32_NetworkManagement_IpHelper", "Win32_System_Time", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_Security", "Win32_Security_Authorization"] }
+
+[target.'cfg(unix)'.dependencies]
+# The macOS port: the local time zone's offset (`localtime_r`, local_day.rs).
+libc.workspace = true
+
+[lints]
+workspace = true

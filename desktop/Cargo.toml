@@ -1,0 +1,125 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/nv-core",
+    "crates/nv-store",
+    "crates/nv-render",
+    "crates/nv-feed",
+    "crates/nv-agent",
+    "crates/nv-browser",
+    "crates/nv-proto",
+    "crates/nv-host",
+    "crates/nv-shell",
+    # Round 5: the rules-first readers, the project finder and the GitHub reader.
+    "crates/nv-import",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+license = "AGPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+# Our crates
+nv-core = { path = "crates/nv-core" }
+nv-store = { path = "crates/nv-store" }
+nv-render = { path = "crates/nv-render" }
+nv-feed = { path = "crates/nv-feed" }
+nv-agent = { path = "crates/nv-agent" }
+nv-browser = { path = "crates/nv-browser" }
+nv-proto = { path = "crates/nv-proto" }
+nv-import = { path = "crates/nv-import" }
+
+# Data and errors
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+thiserror = "2.0.21"
+anyhow = "1.0.104"
+time = { version = "0.3.55", features = ["serde", "formatting", "parsing", "macros"] }
+uuid = { version = "1.29.3", features = ["v4", "serde"] }
+sha2 = "0.11.1"
+hex = "0.4.3"
+base64 = "0.23.1"
+regex = "1.13.2"
+url = "2.5.8"
+
+# Async, network
+tokio = { version = "1.54.1", features = ["full"] }
+tokio-tungstenite = "0.30.0"
+futures = "0.3.34"
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "json", "gzip", "http2"] }
+
+# Storage
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+
+# Agent, terminals, tray
+rmcp = { version = "3.11.0", features = ["server", "macros", "transport-io", "transport-streamable-http-server"] }
+portable-pty = "0.9.0"
+vt100 = "0.18.1"
+tray-icon = { version = "0.26.1", default-features = false }
+
+# Crypto
+ed25519-dalek = "3.0.0"
+rand = "0.10.4"
+
+# Logging
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", features = ["env-filter", "fmt"] }
+
+# PDF and documents
+pdf-extract = "0.12.1"
+lopdf = "0.47.0"
+typst-as-lib = "0.18.0"
+typst-pdf = "0.15.1"
+typst-render = "0.15.1"
+html2text = "0.17.4"
+
+# Platform and CLI
+directories = "6.0.0"
+clap = { version = "4.6.9", features = ["derive"] }
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_Power", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+# The macOS port (Unix targets only): process groups, signals, the local time zone. Already in
+# Cargo.lock through tokio and others.
+libc = "0.2.191"
+
+# Window (Tauri 2) and generated TypeScript types
+tauri = { version = "2.12.7", features = [] }
+tauri-build = { version = "2.7.6", features = [] }
+tauri-plugin-dialog = "2.8.4"
+tauri-plugin-opener = "2.7.3"
+# In-app updates of the installed window (nv-shell `updates.rs`). Only rustls (ring) for its
+# requests: no system-proxy (it would switch reqwest's system proxy on for every crate built
+# with it) and no zip (Tauri v1's `.nsis.zip` artifacts).
+tauri-plugin-updater = { version = "2.14.1", default-features = false, features = ["rustls-tls"] }
+ts-rs = { version = "12.0.1", features = ["serde-json-impl", "no-serde-warnings"] }
+
+# Tests
+tempfile = "3.27.0"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+
+[workspace.lints.cargo]
+unused_dependencies = "warn"
+unused_workspace_dependencies = "warn"
+
+[workspace.lints.clippy]
+unwrap_used = "warn"
+dbg_macro = "warn"
+print_stdout = "warn"
+
+[profile.dev]
+# Keep debug builds usable for the GPU UI while compiling fast.
+opt-level = 0
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 16

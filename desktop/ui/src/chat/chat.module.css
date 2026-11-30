@@ -1,0 +1,81 @@
+/* The Chat tab: the Jobs page's frame, a 340px rail (or a 64px strip) and the stage. The reading
+   column and the text size are set here once, as custom properties every part reads:
+   `--chat-col` (the column's width), `--chat-pad` (its side margin), `--chat-fs` (body text),
+   `--chat-lh` (its line height). Flat (no 3D). */
+
+.root {
+  --rail: 340px;
+  --chat-col: 920px;
+  --chat-pad: clamp(1.25rem, 3.2vw, 3rem);
+  --chat-fs: 1.02rem;
+  --chat-lh: 1.65;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: var(--rail) minmax(0, 1fr);
+  min-height: 0;
+  transition: grid-template-columns 320ms var(--ease-out);
+}
+
+.root[data-rail="collapsed"] {
+  --rail: 64px;
+}
+
+.root[data-text="s"] {
+  --chat-fs: 0.94rem;
+  --chat-lh: 1.62;
+}
+
+.root[data-text="l"] {
+  --chat-fs: 1.14rem;
+  --chat-lh: 1.68;
+}
+
+/* A soft wash of sky behind the stage, so the blurred chart never fights the text. */
+.root::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 var(--rail);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 40%, color-mix(in srgb, var(--sky) 90%, transparent), color-mix(in srgb, var(--sky) 60%, transparent) 70%, transparent);
+}
+
+.stage {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.missing {
+  display: grid;
+  justify-items: start;
+  gap: 0.5rem;
+  width: min(calc(var(--chat-col) + 2 * var(--chat-pad)), 100%);
+  margin: 0 auto;
+  padding: 6rem var(--chat-pad) 0;
+  box-sizing: border-box;
+}
+
+.missingWord {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.missingButton {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.4em;
+}

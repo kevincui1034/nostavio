@@ -1,0 +1,764 @@
+/* Boarding scene (sign-up spec §11 "Scene"): the landing's final frame, standing still, in real
+   CSS 3D. Rule: nothing between .stage and the 3D leaves carries overflow, opacity, filter, mask,
+   clip-path, isolation or mix-blend-mode — each flattens the scene. Fades live on leaves or on
+   .stage itself. The fit variables (--ax … --dNon) are written on .stage by a ResizeObserver
+   (scene.tsx); the defaults below are the 1440 × 900 solution, so the first paint is right.
+
+   Motion is keyed on two attributes of .stage:
+     data-up                the session has been read: the sheet stands (700 ms, with overshoot)
+     data-step="cleared"    the take-off, 2.2 s in all, ending faded to the sky:
+        0.50–1.10 s  the sheet folds down flat
+        0.55–1.15 s  the plane lifts, drifts away from the sheet and turns left, banking
+        1.15–2.20 s  it climbs away along a cobalt dashed trail, still in frame through ~1.7 s
+        1.00–2.20 s  the camera tilts towards top-down (54° → 30°) and rises a little
+        1.70–2.20 s  the whole stage fades to the sky
+   The route (--ox … --trail) is solved per viewport in scene.tsx so that neither the plane nor
+   its trail ever crosses the sheet or the copy text; phones take no trail.                 */
+
+.stage {
+  /* Fit (≈ 1440 × 900; replaced on mount). Lengths in px, the rest unitless floor px. */
+  --ax: 942.4px;
+  --ay: 684.9px;
+  --k: 1.1503;
+  --g: 1.25;
+  --sx: 83.1;
+  --plx: -170;
+  --ply: 0;
+  --ps: 1;
+  --d0x: -235;
+  --d0y: -407;
+  --d0yaw: 514;
+  --d0on: 1;
+  --d1x: -380;
+  --d1y: -658.2;
+  --d1yaw: 504;
+  --d1on: 1;
+  --d2x: -259.9;
+  --d2y: -714.2;
+  --d2yaw: 523;
+  --d2on: 1;
+  --d3x: -132;
+  --d3y: -748.5;
+  --d3yaw: 526;
+  --d3on: 1;
+  --d4x: -827.3;
+  --d4y: -694.2;
+  --d4yaw: 495;
+  --d4on: 1;
+  /* Take-off route (see takeoff() in scene.tsx). */
+  --ox: -40;
+  --oy: 0;
+  --hd: -10;
+  --cd: 900;
+  --ch: 700;
+  --lz: 82;
+  --pt: 24;
+  --tl: 1140.2;
+  --ta: 37.87;
+  --ty: 71;
+  --tz: 26.8;
+  --trail: 1;
+
+  /* Pointer parallax (−1…1), written by scene.tsx. */
+  --px: 0;
+  --py: 0;
+  /* Floor tilt in degrees (the take-off animates .tilt itself). */
+  --tilt: 54;
+
+  --ease-climb: cubic-bezier(0.4, 0, 0.7, 0.55);
+
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 30%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------------------------------------------------------------- */
+/* The 3D chain                                                      */
+/* ---------------------------------------------------------------- */
+
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: var(--ax) var(--ay);
+  transform: rotateX(calc(var(--py) * -2deg)) rotateY(calc(var(--px) * 3deg));
+}
+
+.tilt,
+.ground,
+.decor,
+.parkedGroup,
+.orbit,
+.mount,
+.plane,
+.hover,
+.heading,
+.climb,
+.lift,
+.hop,
+.bob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.tilt {
+  transform: translate3d(var(--ax), var(--ay), 0) scale3d(var(--k), var(--k), var(--k)) rotateX(calc(var(--tilt) * 1deg));
+}
+
+/* ---------------------------------------------------------------- */
+/* Floor: rings, pad, comet                                          */
+/* ---------------------------------------------------------------- */
+
+.ring {
+  position: absolute;
+  overflow: visible;
+  fill: none;
+  transform: translateZ(0.2px);
+}
+
+.ring path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-opacity: 0.11;
+}
+
+.ring[data-kind="chart"] path {
+  stroke-width: 2.4;
+  stroke-opacity: 0.18;
+}
+
+.ring[data-kind="dash"] path {
+  stroke-dasharray: 16 14;
+  stroke-opacity: 0.12;
+}
+
+.ring .ticks {
+  stroke-width: 2;
+  stroke-opacity: 0.24;
+  stroke-linecap: round;
+}
+
+.pad {
+  position: absolute;
+  overflow: visible;
+  transform: translateZ(0.35px);
+}
+
+.padDisc {
+  fill: rgba(251, 250, 245, 0.74);
+  stroke: var(--ink);
+  stroke-opacity: 0.24;
+  stroke-width: 2.4;
+}
+
+.padInner {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.1;
+  stroke-width: 1.6;
+}
+
+.padTicks {
+  fill: none;
+  stroke: var(--ink);
+  stroke-opacity: 0.32;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.padN {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  fill: var(--ink);
+  fill-opacity: 0.55;
+}
+
+.orbit {
+  transform: translateZ(0.6px);
+  animation: orbit 36s linear infinite;
+}
+
+@keyframes orbit {
+  to {
+    transform: translateZ(0.6px) rotateZ(360deg);
+  }
+}
+
+.comet {
+  position: absolute;
+  overflow: visible;
+}
+
+.comet path {
+  fill: none;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+
+.comet circle {
+  fill: var(--cobalt);
+}
+
+/* ---------------------------------------------------------------- */
+/* Parked darts: noses in, sitting on their keels                    */
+/* ---------------------------------------------------------------- */
+
+.parked {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translate3d(calc(var(--x) * 1px), calc(var(--y) * 1px), 0) rotateZ(calc(var(--yaw) * 1deg))
+    scale3d(calc(0.6 * var(--on)), calc(0.6 * var(--on)), calc(0.6 * var(--on)));
+}
+
+.parkedShadow {
+  position: absolute;
+  left: -46px;
+  top: -104px;
+  width: 92px;
+  height: 208px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(21, 45, 59, 0.34), rgba(21, 45, 59, 0.12) 60%, rgba(21, 45, 59, 0));
+  transform: translateZ(1px);
+}
+
+.parkedLift {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(36px);
+}
+
+/* Glyph tag on a stem, billboarded to face the camera at constant type size. */
+.post {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform: translateZ(44px) rotateZ(calc(var(--yaw) * -1deg)) rotateX(calc(var(--tilt) * -1deg))
+    scale3d(calc(1 / (0.6 * var(--k))), calc(1 / (0.6 * var(--k))), calc(1 / (0.6 * var(--k))));
+}
+
+.stem {
+  position: absolute;
+  left: -0.5px;
+  bottom: 0;
+  width: 1px;
+  height: 20px;
+  background: linear-gradient(0deg, rgba(21, 45, 59, 0.12), rgba(21, 45, 59, 0.5));
+}
+
+.tag {
+  position: absolute;
+  left: 0;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 13px;
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: default;
+  translate: -50% 0;
+  transition:
+    background-color 300ms ease,
+    border-color 300ms ease,
+    box-shadow 400ms var(--ease-out),
+    padding 400ms var(--ease-out);
+}
+
+.tag:hover {
+  padding: 0 0.6rem 0 4px;
+  border-color: var(--glass-border);
+  background: rgba(251, 250, 245, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(21, 45, 59, 0.06),
+    0 14px 26px -16px rgba(21, 45, 59, 0.45);
+}
+
+.company {
+  display: block;
+  max-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    max-width 450ms var(--ease-out),
+    padding 450ms var(--ease-out);
+}
+
+.tag:hover .company {
+  max-width: 14rem;
+  padding-left: 0.45rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* The sheet slot: hinged on its bottom edge                         */
+/* ---------------------------------------------------------------- */
+
+/* The hinge line's centre on the floor (HINGE_Y in scene.tsx), just above the pad. */
+.mount {
+  transform: translate3d(calc(var(--sx) * 1px), 120px, 1px);
+}
+
+/* The hinge: a line along the sheet's bottom edge (its left end at the origin). Lies flat on the
+   pad until the session has been read. */
+.hinge {
+  position: absolute;
+  left: calc(var(--sheet-width, 420px) / -2);
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 0;
+  transform: rotateX(0deg);
+}
+
+/* The sheet rests on the hinge. It is laid out at its on-screen size
+   (zoom: --g, the scale the camera gives it) and scaled back by 1/--g in 3D, so its own layer
+   reaches the screen at 1 : 1 — text and hairlines stay crisp instead of being magnified from a
+   native-size raster. The desktop preference form expands into its available framing box. */
+.slot {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: grid;
+  width: var(--sheet-width, 420px);
+  height: var(--sheet-height, 560px);
+  zoom: var(--g);
+  transform-origin: 0 100%;
+  transform: scale(calc(1 / var(--g)));
+  pointer-events: auto;
+}
+
+.slot > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Soft ink pool on the floor at the sheet's foot, growing as it stands. */
+.slotShadow {
+  position: absolute;
+  left: -310px;
+  top: -120px;
+  width: 640px;
+  height: 230px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(21, 45, 59, 0.24), rgba(21, 45, 59, 0.09) 55%, rgba(21, 45, 59, 0));
+  opacity: 0;
+  transform: translate3d(18px, 0, 0.2px) scale(0.7, 0.3);
+}
+
+/* Standing: faces the camera squarely (rotateX(−tilt) cancels the floor's tilt), with the
+   landing's overshoot just before it settles. */
+.stage[data-up] .hinge {
+  transform: rotateX(calc(var(--tilt) * -1deg));
+  animation: stand 700ms both;
+}
+
+@keyframes stand {
+  0% {
+    transform: rotateX(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  76% {
+    transform: rotateX(calc(var(--tilt) * -1.065deg));
+    animation-timing-function: cubic-bezier(0.4, 0, 0.4, 1);
+  }
+  100% {
+    transform: rotateX(calc(var(--tilt) * -1deg));
+  }
+}
+
+.stage[data-up] .slotShadow {
+  opacity: 1;
+  transform: translate3d(18px, 0, 0.2px) scale(1, 1);
+  animation: pool 700ms cubic-bezier(0.45, 0, 0.25, 1) both;
+}
+
+@keyframes pool {
+  from {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0.2px) scale(0.7, 0.3);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* The plane                                                         */
+/* ---------------------------------------------------------------- */
+
+.plane {
+  transform: translate3d(calc(var(--plx) * 1px), calc(var(--ply) * 1px), 0) scale3d(var(--ps), var(--ps), var(--ps));
+}
+
+.planeShadow {
+  position: absolute;
+  left: -78px;
+  top: -112px;
+  width: 156px;
+  height: 224px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(21, 45, 59, 0.26), rgba(21, 45, 59, 0.1) 55%, rgba(21, 45, 59, 0));
+  opacity: 0;
+  transform: translate3d(0, 0, 0.9px) scale(1);
+}
+
+.planeShadow[data-tight] {
+  left: -54px;
+  top: -104px;
+  width: 108px;
+  height: 208px;
+  background: radial-gradient(closest-side, rgba(21, 45, 59, 0.42), rgba(21, 45, 59, 0.16) 58%, rgba(21, 45, 59, 0));
+  opacity: 1;
+  transform: translate3d(0, 0, 1px) rotateZ(22deg) scale(1);
+}
+
+/* The drift away from the sheet as it lifts (--ox, --oy). */
+.hover {
+  transform: translate3d(0, 0, 0);
+}
+
+/* Parked attitude, as on the landing's pad: yaw 22°, fold line 36 px up, far wing raised 12°. */
+.heading {
+  transform: rotateZ(22deg);
+}
+
+.climb {
+  transform: translate3d(0, 0, 0);
+}
+
+.lift {
+  transform: translateZ(36px) rotateX(0deg) rotateY(-12deg);
+}
+
+.bob {
+  animation: bob 2.6s ease-in-out infinite alternate;
+}
+
+@keyframes bob {
+  from {
+    transform: translateZ(-3px);
+  }
+  to {
+    transform: translateZ(3px);
+  }
+}
+
+/* The climb's dashed trail: a strip tilted up along the climb (--ta), starting a tail-length
+   behind the lifted plane (--ty, --tz); its leading end is revealed in step with the plane (same
+   timing). --trail 0 (phones) drops it. */
+.trail {
+  position: absolute;
+  left: -8px;
+  top: calc(var(--tl) * -1px);
+  width: 16px;
+  height: calc(var(--tl) * 1px);
+  transform-origin: 50% 100%;
+  transform: translate3d(0, calc(var(--ty) * 1px), calc(var(--tz) * 1px)) rotateX(calc(var(--ta) * -1deg)) scale(var(--trail));
+}
+
+.trail svg {
+  display: block;
+  width: 16px;
+  height: 100%;
+  overflow: visible;
+  clip-path: inset(100% 0 0 0);
+}
+
+.trail line {
+  stroke: var(--cobalt);
+  stroke-opacity: 0.8;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-dasharray: 22 18;
+}
+
+/* ---------------------------------------------------------------- */
+/* The folded dart (the landing's Craft)                             */
+/* ---------------------------------------------------------------- */
+
+.craft {
+  /* Lit from the upper left: near-white tops, the far wing faintly sky-tinted, cobalt keel. */
+  --wl: linear-gradient(90deg, #ffffff 0%, #fafaf6 70%, #eceee8 100%);
+  --wr: linear-gradient(90deg, #d9e7ed 0%, #e6f0f3 30%, #f1f7f8 100%);
+  --keel: linear-gradient(90deg, #4a6cf6, #1f3cb8);
+  --edge: rgba(21, 45, 59, 0.62);
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.inked {
+  --keel: linear-gradient(90deg, #3d5564, #152d3b);
+}
+
+.wingL,
+.wingR,
+.keel {
+  position: absolute;
+  top: -100px;
+  height: 200px;
+  display: block;
+}
+
+.wingL svg,
+.wingR svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.wingL {
+  left: -44px;
+  width: 44px;
+  transform-origin: 100% 50%;
+  transform: rotateY(13deg);
+  clip-path: polygon(100% 0, 100% 93%, 0 100%);
+  background: var(--wl);
+}
+
+.wingR {
+  left: 0;
+  width: 44px;
+  transform-origin: 0 50%;
+  transform: rotateY(-13deg);
+  clip-path: polygon(0 0, 0 93%, 100% 100%);
+  background: var(--wr);
+}
+
+.keel {
+  left: 0;
+  width: 38px;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+  clip-path: polygon(0 3%, 0 92%, 100% 84%);
+  background: var(--keel);
+}
+
+.edge {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.fold {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+  stroke-opacity: 0.95;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------------------------------------------------------------- */
+/* Take-off (data-step="cleared"), 2.2 s, ends faded and still        */
+/* ---------------------------------------------------------------- */
+
+.stage[data-step="cleared"] {
+  animation: fade 500ms 1700ms cubic-bezier(0.4, 0, 0.6, 1) both;
+}
+
+@keyframes fade {
+  to {
+    opacity: 0;
+  }
+}
+
+/* The camera tilts towards top-down and rises a little. */
+.stage[data-step="cleared"] .tilt {
+  animation: camera 1200ms 1000ms cubic-bezier(0.45, 0, 0.2, 1) both;
+}
+
+@keyframes camera {
+  to {
+    transform: translate3d(var(--ax), var(--ay), 0) scale3d(calc(var(--k) * 0.86), calc(var(--k) * 0.86), calc(var(--k) * 0.86))
+      rotateX(30deg);
+  }
+}
+
+/* The sheet folds down flat, like a pop-up page closing. */
+.stage[data-step="cleared"] .hinge {
+  transform: rotateX(0deg);
+  animation: fold 600ms 500ms cubic-bezier(0.5, 0, 0.25, 1) both;
+}
+
+@keyframes fold {
+  from {
+    transform: rotateX(calc(var(--tilt) * -1deg));
+  }
+  to {
+    transform: rotateX(0deg);
+  }
+}
+
+.stage[data-step="cleared"] .slotShadow {
+  opacity: 0;
+  animation: unpool 600ms 500ms cubic-bezier(0.5, 0, 0.25, 1) both;
+}
+
+@keyframes unpool {
+  from {
+    opacity: 1;
+    transform: translate3d(18px, 0, 0.2px) scale(1, 1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(18px, 0, 0.2px) scale(0.7, 0.3);
+  }
+}
+
+/* Lift (0.6–1.15 s): rise, pitch up and bank left into the turn; the wings level out on the
+   climb. The drift and the turn run alongside; all three are solved in scene.tsx (takeoff). */
+.stage[data-step="cleared"] .lift {
+  animation: lift 1600ms 600ms linear both;
+}
+
+@keyframes lift {
+  0% {
+    transform: translateZ(36px) rotateX(0deg) rotateY(-12deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.25, 1);
+  }
+  34.4% {
+    transform: translateZ(calc(var(--lz) * 1px)) rotateX(calc(var(--pt) * -1deg)) rotateY(-24deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1);
+  }
+  70%,
+  100% {
+    transform: translateZ(calc(var(--lz) * 1px)) rotateX(calc(var(--pt) * -1deg)) rotateY(-8deg);
+  }
+}
+
+.stage[data-step="cleared"] .hover {
+  animation: hover 550ms 600ms cubic-bezier(0.3, 0, 0.25, 1) both;
+}
+
+@keyframes hover {
+  to {
+    transform: translate3d(calc(var(--ox) * 1px), calc(var(--oy) * 1px), 0);
+  }
+}
+
+.stage[data-step="cleared"] .heading {
+  animation: turn 600ms 550ms cubic-bezier(0.45, 0, 0.3, 1) both;
+}
+
+@keyframes turn {
+  to {
+    transform: rotateZ(calc(var(--hd) * 1deg));
+  }
+}
+
+/* Climb (1.15–2.2 s): forward and up along the new heading, gathering speed; still in frame
+   through ~1.7 s, gone as the stage fades. */
+.stage[data-step="cleared"] .climb {
+  animation: climb 1050ms 1150ms var(--ease-climb) both;
+}
+
+@keyframes climb {
+  to {
+    transform: translate3d(0, calc(var(--cd) * -1px), calc(var(--ch) * 1px));
+  }
+}
+
+.stage[data-step="cleared"] .trail svg {
+  animation: trail 1050ms 1150ms var(--ease-climb) both;
+}
+
+@keyframes trail {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Shadows: the contact shadow lets go; a soft one runs ahead along the ground track and fades. */
+.stage[data-step="cleared"] .planeShadow[data-tight] {
+  animation: letgo 500ms 700ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+
+@keyframes letgo {
+  to {
+    opacity: 0;
+    transform: translate3d(16px, 12px, 1px) rotateZ(22deg) scale(1.25);
+  }
+}
+
+.stage[data-step="cleared"] .planeShadow:not([data-tight]) {
+  animation: track 1300ms 700ms linear both;
+}
+
+@keyframes track {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0.9px) scale(1);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  35% {
+    opacity: 0.7;
+    transform: translate3d(16px, 10px, 0.9px) scale(1.15);
+    animation-timing-function: var(--ease-climb);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(30px, calc(var(--cd) * -0.45px), 0.9px) scale(1.8);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Reduced motion: no bob, comet, hop or camera move; cuts            */
+/* ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .bob,
+  .orbit {
+    animation: none;
+  }
+
+  .comet {
+    display: none;
+  }
+
+  .stage[data-up] .hinge,
+  .stage[data-up] .slotShadow {
+    animation: none;
+  }
+
+  /* Cleared is a cut to the sky. */
+  .stage[data-step="cleared"],
+  .stage[data-step="cleared"] .tilt,
+  .stage[data-step="cleared"] .hinge,
+  .stage[data-step="cleared"] .slotShadow,
+  .stage[data-step="cleared"] .lift,
+  .stage[data-step="cleared"] .hover,
+  .stage[data-step="cleared"] .heading,
+  .stage[data-step="cleared"] .climb,
+  .stage[data-step="cleared"] .trail svg,
+  .stage[data-step="cleared"] .planeShadow {
+    animation: none;
+  }
+
+  .stage[data-step="cleared"] {
+    opacity: 0;
+  }
+}

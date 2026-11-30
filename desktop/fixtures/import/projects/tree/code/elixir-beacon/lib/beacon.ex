@@ -1,0 +1,1 @@
+defmodule Beacon do end

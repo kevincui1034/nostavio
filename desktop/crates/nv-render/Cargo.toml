@@ -1,0 +1,50 @@
+[package]
+name = "nv-render"
+description = "Resume and letter to PDF (Typst first, LaTeX fallback) and PDF checks."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+default = ["typst", "png"]
+# Typst as a library. Off: only LatexRenderer and FakeRenderer are available.
+typst = ["dep:typst-as-lib", "dep:typst-pdf", "dep:typst", "dep:typst-layout"]
+# PNG previews (`TypstRenderer::render_png`). Off: render_png answers RenderError::NoRaster.
+png = ["typst", "dep:typst-render"]
+
+[dependencies]
+nv-core.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+sha2.workspace = true
+hex.workspace = true
+pdf-extract.workspace = true
+lopdf.workspace = true
+typst-as-lib = { workspace = true, optional = true }
+typst-pdf = { workspace = true, optional = true }
+# PNG previews of a rendered page (`TypstRenderer::render_png`); same version as typst.
+typst-render = { workspace = true, optional = true }
+# Named directly for `Dict`/`Value` (sys.inputs) and `PagedDocument`; already in the lock
+# through typst-as-lib, same version.
+typst = { version = "0.15.1", optional = true }
+# Named for `PagedDocument` (the laid-out pages `render_png` draws); in the lock, same version.
+typst-layout = { version = "0.15.1", optional = true }
+
+[dev-dependencies]
+nv-core = { workspace = true, features = ["demo"] }
+tempfile.workspace = true
+
+[[example]]
+# Render the demo résumé with both engines (dev tool for the Typst/LaTeX comparison).
+name = "compare"
+required-features = ["typst"]
+
+[[example]]
+# Compile any .typ with the demo doc (template development).
+name = "typ"
+required-features = ["typst"]
+
+[lints]
+workspace = true

@@ -1,0 +1,12 @@
+/* The question's answer box: one line high, growing with the answer (height set in JS). The
+   field's own look (pill, tones, send button) stays in needs.module.css; `textarea.box` wins
+   over its `.input` (whose `font: inherit` would reset the line height). */
+
+textarea.box {
+  display: block;
+  resize: none;
+  overflow-y: auto;
+  padding: 0.45rem 0;
+  line-height: 1.35;
+  scrollbar-width: thin;
+}

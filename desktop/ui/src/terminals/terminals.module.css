@@ -1,0 +1,398 @@
+/* Terminals: the ink instrument panel (the stage's `panel` layout gives the ink, radius 18 and
+   the long soft shadow), a rail of folder tabs along its top edge, and the xterm.js screen.
+   Colours come from theme/tokens.css and theme/terminal.css. */
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: 52px minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  border-radius: inherit;
+  background: var(--term-ground);
+  color: var(--term-text);
+}
+
+/* The hairline inner edge, over everything (it never takes the pointer). */
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px var(--line-on-ink),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+/* ---------------- the rail of folder tabs ---------------- */
+
+.rail {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0 1rem 0 0.85rem;
+  background: var(--term-rail);
+  box-shadow: inset 0 -1px 0 var(--line-on-ink);
+}
+
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.3rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+/* A folder tab, as the pile draws them: 34px, 12px top corners, mono caps. The active one is
+   the screen's own ink, so it reads as one piece with the screen below. */
+.tab {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: 36px;
+  border: 1px solid var(--line-on-ink);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background: var(--term-tab);
+  color: var(--term-text-soft);
+  transition:
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.tab:hover {
+  background: var(--term-tab-hover);
+  color: var(--term-text);
+}
+
+.tabOn,
+.tabOn:hover {
+  z-index: 1;
+  background: var(--term-ground);
+  color: var(--ivory);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+/* The active tab covers the rail's bottom hairline so it joins the screen. */
+.tabOn::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--term-ground);
+}
+
+.tabMain {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 1px 0.4rem 0 0.95rem;
+  border-radius: 12px 0 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tabLabel {
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dotLive,
+.dotEnded {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.dotLive {
+  background: var(--term-live);
+}
+
+.dotEnded {
+  border: 1px solid var(--term-text-soft);
+}
+
+.tabClose {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin-right: 0.35rem;
+  border-radius: 8px;
+  color: var(--term-text-soft);
+  cursor: pointer;
+  transition:
+    background-color 160ms var(--ease-out),
+    color 160ms var(--ease-out);
+}
+
+.tabClose:hover {
+  background: var(--term-tab-hover);
+  color: var(--ivory);
+}
+
+.newTab {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.45rem;
+  height: 36px;
+  padding: 0 0.85rem;
+  font-size: 0.82rem;
+  color: var(--term-text-soft);
+  border-radius: 12px 12px 0 0;
+  cursor: pointer;
+  transition: color 160ms var(--ease-out);
+}
+
+.newTab:hover:not(:disabled) {
+  color: var(--ivory);
+}
+
+.newTab:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.railEnd {
+  display: flex;
+  align-items: center;
+  align-self: flex-end;
+  gap: 1.25rem;
+  min-width: 0;
+  height: 36px;
+  margin-left: auto;
+  padding-left: 1rem;
+}
+
+.where,
+.reconnecting,
+.problem {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: var(--term-text-soft);
+}
+
+.reconnecting {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--term-ansi-3);
+}
+
+.problem {
+  max-width: 28rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.04em;
+  color: var(--term-ansi-9);
+}
+
+.pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.4s var(--ease-out) infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ---------------- the screen ---------------- */
+
+.body {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.pane {
+  position: absolute;
+  inset: 0;
+}
+
+.screenBox {
+  position: absolute;
+  inset: 0;
+}
+
+/* The element screens.ts gives xterm.js. The fit addon measures this box and subtracts the
+   padding of xterm's own element, so the padding goes there (padding here would make the
+   grid taller than the box and scroll the panel when the screen takes focus). */
+.host {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+.host :global(.xterm) {
+  height: 100%;
+  background: var(--term-ground);
+  padding: 0.95rem 0.6rem 0.6rem 1.15rem;
+}
+
+/* xterm.css paints the viewport (which spans the padding too) black. */
+.host :global(.xterm .xterm-viewport) {
+  background-color: var(--term-ground);
+  /* xterm draws its own slim scrollbar (theme colours); hide the web view's native one. */
+  scrollbar-width: none;
+}
+
+.host :global(.xterm .xterm-viewport::-webkit-scrollbar) {
+  display: none;
+}
+
+.screenBox[data-ended] .host :global(.xterm) {
+  padding-top: 2.4rem;
+}
+
+/* xterm.js focuses a hidden text area; show focus on the screen instead. */
+.host:focus-within {
+  box-shadow: inset 0 0 0 1px rgba(167, 188, 255, 0.35);
+}
+
+.ended {
+  position: absolute;
+  top: 0.85rem;
+  left: 1.15rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--term-text-soft);
+}
+
+.endedRing {
+  width: 7px;
+  height: 7px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.failed {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  background: var(--term-veil);
+}
+
+.failedWhy {
+  max-width: 34rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--term-text);
+}
+
+.ghost {
+  height: 38px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line-on-ink);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--ivory);
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out);
+}
+
+.ghost:hover {
+  background: var(--term-tab-hover);
+}
+
+/* ---------------- states ---------------- */
+
+.state {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.stateTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  line-height: 1;
+  color: var(--ivory);
+}
+
+/* The ink pill turned over for the ink panel: ivory, with the cobalt arrow. */
+.state .pillOnInk,
+.state .pillOnInk:hover:not(:disabled) {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.stateMono {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--term-text-soft);
+}
+
+.stateGlyph {
+  width: 12px;
+  height: 12px;
+  border: 1.5px dashed var(--term-text-soft);
+  border-radius: 50%;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Focus, visible on ink. */
+.tabMain:focus-visible,
+.tabClose:focus-visible,
+.newTab:focus-visible,
+.ghost:focus-visible {
+  outline: 2px solid var(--term-focus);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}

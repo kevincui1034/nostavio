@@ -1,0 +1,36 @@
+{
+  "card": {
+    "commits": null,
+    "files": 4,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "PHP"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 17,
+    "manifests": [
+      "composer.json"
+    ],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "Laravel",
+      "Redis",
+      "PHPUnit"
+    ],
+    "yourShare": null
+  },
+  "name": "Fernway",
+  "skills": [
+    "Laravel",
+    "Redis",
+    "PHPUnit",
+    "PHP"
+  ],
+  "summary": "Trail-condition reports for hikers, posted from the trailhead."
+}

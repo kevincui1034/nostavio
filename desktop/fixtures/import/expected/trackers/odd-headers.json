@@ -1,0 +1,91 @@
+{
+  "source": {
+    "kind": "applications",
+    "file": "odd-headers.csv"
+  },
+  "identity": [],
+  "entries": [],
+  "skills": [],
+  "applications": [
+    {
+      "company": "Brindle Labs",
+      "role": "Platform Engineer",
+      "date": "2026-03-14",
+      "status": "Rejected after screen",
+      "outcome": "rejected",
+      "link": "https://jobs.example/brindle/123",
+      "notes": "Referred by a friend; Location: Remote; Compensation: $140k–$160k"
+    },
+    {
+      "company": "Quayside Bank",
+      "role": "Senior Backend Engineer",
+      "date": "2026-03-18",
+      "status": "Phone screen 3/25",
+      "outcome": "interviewing",
+      "link": "https://careers.quayside.example/r/88",
+      "notes": "Recruiter: Mo; Location: Chicago, IL"
+    },
+    {
+      "company": "Tern Health",
+      "role": "Staff Engineer",
+      "date": "2026-02-02",
+      "status": "Ghosted",
+      "outcome": "noReply",
+      "link": "",
+      "notes": "Location: Remote; Compensation: $175,000"
+    },
+    {
+      "company": "Larkspur Supply Co.",
+      "role": "Backend Engineer",
+      "date": "2026-01-14",
+      "status": "Offer",
+      "outcome": "offer",
+      "link": "www.larkspur.example/jobs/7",
+      "notes": "Start date to agree; Location: Denver, CO; Compensation: 95,000 - 105,000 USD"
+    }
+  ],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "applications",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": {
+    "headers": [
+      "Employer Name",
+      "Position Applied For",
+      "When",
+      "Where things stand",
+      "Posting URL",
+      "Pay range",
+      "Comments",
+      "Office"
+    ],
+    "map": {
+      "company": "Employer Name",
+      "role": "Position Applied For",
+      "date": "When",
+      "status": "Where things stand",
+      "link": "Posting URL",
+      "notes": "Comments",
+      "location": "Office",
+      "compensation": "Pay range",
+      "dayFirst": null
+    },
+    "confidence": {
+      "company": 95,
+      "role": 88,
+      "date": 94,
+      "status": 85,
+      "link": 92,
+      "notes": 96,
+      "location": 98,
+      "compensation": 96
+    }
+  },
+  "draftsSkipped": 0
+}

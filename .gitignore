@@ -1,0 +1,7 @@
+# Build output and local data are ignored by desktop/.gitignore and desktop/ui/.gitignore.
+.DS_Store
+Thumbs.db
+.env*
+!.env.example
+*.pem
+*.key

@@ -1,0 +1,1019 @@
+/* The approach chart (spec §6). Real CSS 3D.
+   Rule: nothing between .root and the 3D leaves may carry overflow, opacity, filter, mask,
+   clip-path, isolation or mix-blend-mode — each flattens the scene. Fades live on leaves. */
+
+/* A plane's drawn bearing. Registered so a sent plane that is nudged into its ring glides
+   there, its tag counter-rotating in step (the tag reads the same variable). */
+@property --nv-b {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+.root {
+  --k: 0.6;
+  --ax: 50%;
+  --ay: 56%;
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 28%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  opacity: 0;
+  transition:
+    opacity 900ms var(--ease-out),
+    filter 900ms var(--ease-out);
+}
+
+.root[data-ready] {
+  opacity: 1;
+}
+
+/* Backdrop: an out-of-focus instrument behind the paper. Filter on the root only (it is not
+   part of the 3D context, so nothing below it flattens). */
+.root[data-ready][data-mode="backdrop"] {
+  opacity: 0.55;
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.root[data-mode="backdrop"] .marker .tag,
+.root[data-mode="backdrop"] .marker .stem {
+  --nv-veil: 0;
+}
+
+/* Backdrop: nothing on the disc keeps moving (bob, pings, trails), so the blurred layer behind a
+   view or a dossier is not repainted every frame. The idle spin already stops here (JS).
+   `!important`: the markers' own `animation` shorthands are more specific and reset the state. */
+.root[data-mode="backdrop"] *,
+.root[data-mode="backdrop"] *::before,
+.root[data-mode="backdrop"] *::after {
+  animation-play-state: paused !important;
+}
+
+.root[data-dragging] {
+  cursor: grabbing;
+}
+
+/* White glow behind the disc (hero #hero-glow). Screen space, so it never clips in 3D. */
+.glow {
+  position: absolute;
+  left: var(--ax);
+  top: var(--ay);
+  width: 1500px;
+  height: 960px;
+  margin: -560px 0 0 -750px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.35) 55%, rgba(255, 255, 255, 0));
+  transform: scale(var(--k));
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* The 3D chain                                                      */
+/* ---------------------------------------------------------------- */
+
+/* The per-frame values (the camera's parallax, the disc's spin, each tag's counter-turn and depth
+   fade) are written by the engine as plain transform / rotate / opacity declarations on the
+   elements that use them: a changed custom property restyles every descendant of the element
+   that holds it, even a registered, non-inheriting one. The rules here are the resting state. */
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: var(--ax) var(--ay);
+  transform: rotateX(0deg) rotateY(0deg);
+  translate: 0 0 0;
+  transition: translate 900ms var(--ease-out);
+  pointer-events: none;
+}
+
+.root[data-mode="backdrop"] .camera {
+  translate: 0 8% -320px;
+}
+
+.tilt {
+  position: absolute;
+  left: var(--ax);
+  top: var(--ay);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: scale3d(var(--k), var(--k), var(--k)) rotateX(62deg);
+}
+
+.disc,
+.plate {
+  position: absolute;
+  left: -500px;
+  top: -500px;
+  width: 1000px;
+  height: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* Starts at the engine's START_SPIN until its first frame writes the real value. */
+.disc {
+  transform: rotateZ(-24deg);
+}
+
+.plate {
+  transform: translateZ(0.6px);
+}
+
+.rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The comet: a pre-drawn arc on its own sheet, turned by transform (a moving dash offset would
+   repaint the whole plate, lettering and all, every frame). One turn clockwise in 18 s. */
+.cometSpin {
+  position: absolute;
+  inset: 0;
+  animation: ambientComet 18s linear infinite;
+}
+
+@keyframes ambientComet {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.empty {
+  position: absolute;
+  left: 500px;
+  top: 500px;
+  margin: 0;
+  transform-origin: 0 0;
+  transform: translateZ(2px) rotateX(-62deg) scale3d(calc(1 / var(--k)), calc(1 / var(--k)), calc(1 / var(--k)))
+    translate(-50%, -100%);
+  padding-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.sent {
+  font-size: 15px;
+  letter-spacing: 5px;
+}
+
+/* Phones: parked discs sit right on their planes and SENT moves to the very back of the pad,
+   so the two never overlap. */
+.root[data-compact] .sent {
+  font-size: 24px;
+  letter-spacing: 5px;
+  transform: translateY(-16px);
+}
+
+.root[data-compact] .marker[data-status="submitted"]:not([data-active]) {
+  --stem: 2px;
+}
+
+/* Band lettering shrinks to a few px at phone scale: leave the rings bare there (SENT grows instead). */
+.root[data-compact] .lettering {
+  display: none;
+}
+
+.ripple {
+  position: absolute;
+  left: 400px;
+  top: 400px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  border: 2px solid var(--cobalt);
+  opacity: 0;
+  transform: translateZ(1.5px);
+}
+
+/* ---------------------------------------------------------------- */
+/* Spoke: one per application, at its bearing                       */
+/* ---------------------------------------------------------------- */
+
+.spoke {
+  --dim: 1;
+  position: absolute;
+  left: 500px;
+  top: 500px;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--nv-b));
+  transition: --nv-b 1400ms var(--ease-out);
+}
+
+.spoke[data-dim] {
+  --dim: 0.25;
+}
+
+/* Ground track from the rim to the plane, flat on the disc. Revealed by progress. The reveal and
+   the fade at the rim cut the strip inside the leaf (a clip-path or mask on the composited leaf
+   itself would make it a masked render surface, redrawn every frame). */
+.track {
+  position: absolute;
+  left: -4px;
+  top: -460px;
+  width: 8px;
+  height: 360px;
+  transform: translateZ(0.9px);
+  opacity: var(--dim);
+  transition: opacity 400ms ease;
+}
+
+.track svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  clip-path: inset(0 0 calc(100% - var(--p) * 100%) 0);
+  mask-image: linear-gradient(180deg, transparent, #000 70px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 70px);
+  transition: clip-path 1400ms var(--ease-out);
+}
+
+.track line {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-opacity: 0.75;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1.5 8;
+  vector-effect: non-scaling-stroke;
+  animation: ambientRun 1.4s linear infinite;
+}
+
+/* Dashes run inward (towards the pad). Repaints only this 8 px strip, 30 times a second. */
+@keyframes ambientRun {
+  to {
+    stroke-dashoffset: -19;
+  }
+}
+
+.spoke[data-status="needs-you"] .track line {
+  stroke: var(--ink);
+  stroke-opacity: 0.4;
+  animation: none;
+}
+
+.spoke[data-status="submitted"] .track {
+  opacity: calc(var(--dim) * 0.6);
+}
+
+.spoke[data-status="submitted"] .track line {
+  stroke: var(--ink);
+  stroke-opacity: 0.14;
+  stroke-width: 1.2;
+  stroke-dasharray: none;
+  animation: none;
+}
+
+/* Stopped: a short broken trail just behind the plane. */
+.spoke[data-status="stopped"] .track svg {
+  clip-path: inset(max(0px, calc(var(--p) * 360px - 96px)) 0 calc(100% - var(--p) * 100%) 0);
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+
+.spoke[data-status="stopped"] .track line {
+  stroke: var(--ink);
+  stroke-opacity: 0.3;
+  stroke-width: 1.4;
+  stroke-dasharray: 7 9;
+  animation: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Marker                                                            */
+/* ---------------------------------------------------------------- */
+
+.marker {
+  --leaf: var(--dim);
+  --alt: 26px; /* where the plane floats */
+  --stem: 30px;
+  --pop: 0px;
+  --wl: linear-gradient(200deg, #ffffff 10%, #ebefe9 90%);
+  --wr: linear-gradient(160deg, #c3dde9 10%, #9fc4d6 90%);
+  --keel: linear-gradient(90deg, #4a6cf6, #1f3cb8);
+  --edge: rgba(21, 45, 59, 0.75);
+  position: absolute;
+  left: -30px;
+  top: -30px;
+  width: 60px;
+  height: 60px;
+  transform-style: preserve-3d;
+  transform: translateY(calc(-1 * var(--r)));
+  transition: transform 1400ms var(--ease-out);
+  pointer-events: none;
+}
+
+.marker[data-status="needs-you"] {
+  --keel: linear-gradient(90deg, #edf28c, #c4cd3a);
+}
+
+/* Landed: settles onto the pad edge with a small overshoot. */
+.marker[data-status="submitted"] {
+  --alt: 9px;
+  --stem: 12px;
+  --keel: linear-gradient(90deg, #3d5564, #152d3b);
+  transition-timing-function: cubic-bezier(0.3, 1.32, 0.5, 1);
+}
+
+.marker[data-status="stopped"] {
+  --alt: 16px;
+  --stem: 20px;
+  --leaf: calc(var(--dim) * 0.55);
+  --wl: linear-gradient(200deg, #f1f2f0, #dde1e0);
+  --wr: linear-gradient(160deg, #cdd5d8, #b6c0c5);
+  --keel: linear-gradient(90deg, #9aa6ad, #77858d);
+  --edge: rgba(21, 45, 59, 0.5);
+}
+
+/* Round 3 (G): a plane parked on the pad takes its outcome. Interviewing: the flying cobalt
+   keel. Offer: the citron keel. Rejected, no reply, withdrawn: the stopped plane's grey wings at
+   55%. Nothing new moves. */
+.marker[data-status="submitted"][data-outcome="interviewing"] {
+  --keel: linear-gradient(90deg, #4a6cf6, #1f3cb8);
+}
+
+.marker[data-status="submitted"][data-outcome="offer"] {
+  --keel: linear-gradient(90deg, #edf28c, #c4cd3a);
+}
+
+.marker[data-status="submitted"][data-outcome="rejected"],
+.marker[data-status="submitted"][data-outcome="noReply"],
+.marker[data-status="submitted"][data-outcome="withdrawn"] {
+  --leaf: calc(var(--dim) * 0.55);
+  --wl: linear-gradient(200deg, #f1f2f0, #dde1e0);
+  --wr: linear-gradient(160deg, #cdd5d8, #b6c0c5);
+  --keel: linear-gradient(90deg, #9aa6ad, #77858d);
+  --edge: rgba(21, 45, 59, 0.5);
+}
+
+.marker[data-active] {
+  --pop: 60px;
+}
+
+.ground,
+.lift {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+/* Hover / manifest hover / selection lifts the plane. */
+.lift {
+  transition: transform 500ms var(--ease-out);
+}
+
+.marker[data-active] .lift {
+  transform: translateZ(12px);
+}
+
+/* Soft shadow on the disc; tightens as the plane rises. */
+.shadow {
+  position: absolute;
+  left: -25px;
+  top: -32px;
+  width: 50px;
+  height: 66px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(21, 45, 59, 0.34), rgba(21, 45, 59, 0.12) 55%, rgba(21, 45, 59, 0));
+  opacity: var(--dim);
+  transform: translateZ(1.2px);
+  transition: opacity 400ms ease;
+}
+
+.marker[data-status="flying"] .shadow {
+  animation: ambientShade 2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.53s);
+}
+
+.marker[data-status="submitted"] .shadow {
+  transform: translateZ(1.2px) scale(0.78);
+  opacity: calc(var(--dim) * 1.25);
+}
+
+@keyframes ambientShade {
+  to {
+    transform: translateZ(1.2px) scale(0.84);
+    opacity: calc(var(--dim) * 0.7);
+  }
+}
+
+/* Needs you: two citron rings pulse outward under the plane. */
+.ping {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #c9d23f;
+  background: rgba(223, 232, 106, 0.18);
+  opacity: 0;
+  transform: translateZ(1px) scale(0.5);
+  animation: ambientPing 2.6s var(--ease-out) infinite;
+}
+
+.ping + .ping {
+  animation-delay: 1.3s;
+}
+
+@keyframes ambientPing {
+  0% {
+    transform: translateZ(1px) scale(0.5);
+    opacity: calc(var(--dim) * 0.95);
+  }
+  100% {
+    transform: translateZ(1px) scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* The plane: a folded dart, nose towards the centre (+y)            */
+/* ---------------------------------------------------------------- */
+
+.craft {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--alt));
+  transition: transform 1400ms cubic-bezier(0.3, 1.32, 0.5, 1);
+}
+
+.marker[data-status="flying"] .craft {
+  animation: ambientBob 2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.53s);
+}
+
+.marker[data-status="submitted"] .craft {
+  transform: translateZ(var(--alt)) scale3d(0.85, 0.85, 0.85);
+}
+
+@keyframes ambientBob {
+  from {
+    transform: translateZ(22px) rotateY(-4deg);
+  }
+  to {
+    transform: translateZ(34px) rotateY(4deg);
+  }
+}
+
+.wingL,
+.wingR,
+.keel {
+  position: absolute;
+  top: -34px;
+  height: 68px;
+  opacity: var(--leaf);
+  transition: opacity 400ms ease;
+}
+
+.wingL svg,
+.wingR svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The fill and the edge strokes are cut to shape inside the leaf, never on the leaf itself: a
+   clip-path on a composited 3D leaf makes it a masked render surface of its own, redrawn every
+   frame (three per plane). Clipping both children is the same cut as clipping the leaf. */
+.wingL::before,
+.wingR::before,
+.keel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* Wings hinge on the centre line and rise into a shallow V. */
+.wingL {
+  left: -26px;
+  width: 26px;
+  transform-origin: 100% 50%;
+  transform: rotateY(24deg);
+}
+
+.wingL::before,
+.wingL svg {
+  clip-path: polygon(100% 100%, 100% 0, 0 6%);
+}
+
+.wingL::before {
+  background: var(--wl);
+}
+
+.wingR {
+  left: 0;
+  width: 26px;
+  transform-origin: 0 50%;
+  transform: rotateY(-24deg);
+}
+
+.wingR::before,
+.wingR svg {
+  clip-path: polygon(0 100%, 0 0, 100% 6%);
+}
+
+.wingR::before {
+  background: var(--wr);
+}
+
+/* Keel fin standing under the fold (rotated 90° about the centre line, hanging down). */
+.keel {
+  left: 0;
+  width: 12px;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+
+.keel::before {
+  clip-path: polygon(0 98%, 0 2%, 100% 12%);
+  background: var(--keel);
+}
+
+.edge {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.fold {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-opacity: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------------------------------------------------------------- */
+/* Tag: billboarded to face the camera, constant type size            */
+/* ---------------------------------------------------------------- */
+
+/* translateZ(alt) · rotateZ(-bearing - spin) · rotateX(-62deg) · scale(1/k), as individual
+   properties so the engine rewrites only `rotate` as the disc turns (a uniform scale commutes with
+   the tilt). Starts at the engine's START_SPIN. */
+.post {
+  position: absolute;
+  width: 0;
+  height: 0;
+  translate: 0 0 var(--alt);
+  rotate: z calc(-1 * var(--nv-b) + 24deg);
+  scale: calc(1 / var(--k)) calc(1 / var(--k)) calc(1 / var(--k));
+  transform: rotateX(-62deg);
+  /* At rest the stem, the hit area and the tag lie in the post's own plane (the tag's pop is 0):
+     flat, they are one compositor layer instead of three. Active, the tag pops towards the camera
+     in 3D; it stays 3D until the pop has settled back (450 ms). */
+  transform-style: flat;
+  transition: transform-style 0s linear 450ms allow-discrete;
+}
+
+.marker[data-active] .post {
+  transform-style: preserve-3d;
+  transition: none;
+}
+
+.stem {
+  position: absolute;
+  left: -0.5px;
+  bottom: 0;
+  width: 1px;
+  height: var(--stem);
+  background: linear-gradient(0deg, rgba(21, 45, 59, 0.12), rgba(21, 45, 59, 0.5));
+}
+
+/* Stems and tags fade towards the back of the disc (the engine writes their opacity as it turns) and
+   brighten when active; dimmed by the filter, they veil. Only the veil and the lift transition:
+   a depth step is never animated (an opacity transition restarted by every turn of the disc
+   would keep the compositor drawing at the display's rate). */
+@property --nv-veil {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --nv-lit {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.stem,
+.tag {
+  /* At the front; the engine rewrites the depth factor as the disc turns (chart.tsx depthOpacity). */
+  opacity: calc(var(--nv-veil) * (var(--nv-lit) + (1 - var(--nv-lit)) * 1));
+}
+
+.stem {
+  transition:
+    --nv-veil 400ms ease,
+    --nv-lit 400ms ease;
+}
+
+.spoke[data-dim] .stem,
+.spoke[data-dim] .tag {
+  --nv-veil: 0.25;
+}
+
+.marker[data-active] .stem,
+.marker[data-active] .tag {
+  --nv-lit: 1;
+}
+
+/* Covers the plane and the ground point beneath it, so lifting on hover never drops the pointer. */
+.hit {
+  position: absolute;
+  left: -27px;
+  top: -30px;
+  width: 54px;
+  height: calc(var(--alt) + 62px);
+  border-radius: 27px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.tag {
+  position: absolute;
+  left: 0;
+  bottom: var(--stem);
+  display: grid;
+  min-width: max-content;
+  padding: 0 0.6rem 0 0.32rem;
+  border-radius: 11px;
+  border: 1px solid var(--glass-border, rgba(21, 45, 59, 0.1));
+  background: rgba(251, 250, 245, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(21, 45, 59, 0.06),
+    0 14px 26px -16px rgba(21, 45, 59, 0.45);
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  /* 2D at rest (no layer of its own in the flat post); the pop towards the camera only when active. */
+  transform: translateX(-50%);
+  transform-origin: 50% 100%;
+  transition:
+    transform 450ms var(--ease-out),
+    --nv-veil 400ms ease,
+    --nv-lit 400ms ease,
+    box-shadow 450ms var(--ease-out),
+    border-color 300ms ease;
+}
+
+.marker[data-active] .tag {
+  transform: translateX(-50%) translateZ(var(--pop));
+}
+
+.marker[data-selected] .tag {
+  border-color: rgba(52, 91, 243, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 3px rgba(52, 91, 243, 0.12),
+    0 20px 34px -18px rgba(21, 45, 59, 0.5);
+}
+
+.tagHead {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 22px;
+}
+
+.company {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Expands on hover / manifest hover / selection (hero .reveal pattern). */
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 450ms var(--ease-out),
+    opacity 300ms ease;
+}
+
+.more {
+  width: 0;
+  min-width: 100%;
+}
+
+.marker[data-active] .more {
+  width: auto;
+}
+
+.moreInner {
+  display: grid;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.marker[data-active] .more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.role {
+  max-width: 15rem;
+  margin-top: 0.1rem;
+  padding: 0.45rem 0 0 0.15rem;
+  border-top: 1px dashed var(--line-strong);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.word {
+  padding: 0.15rem 0 0.5rem 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--cobalt-deep);
+}
+
+.word[data-status="needs-you"],
+.word[data-status="submitted"] {
+  color: var(--ink);
+}
+
+.word[data-status="queued"],
+.word[data-status="stopped"] {
+  color: var(--ink-soft);
+}
+
+/* Stopped tags read quieter than the ones in flight. */
+.marker[data-status="stopped"]:not([data-active]) .tag {
+  padding-right: 0.5rem;
+}
+
+.marker[data-status="stopped"]:not([data-active]) .company {
+  font-size: 0.56rem;
+  color: var(--ink-soft);
+}
+
+.marker[data-status="stopped"]:not([data-active]) .tagHead {
+  height: 19px;
+  gap: 0.3rem;
+}
+
+/* Glyph-only tags: parked planes at every size (just the ink check disc on its stem), past
+   16 planes every plane but the ones that need you (data-glyph, chart-layout.ts), and on
+   phones every plane except the ones that need you. Hover / selection expands them as usual. */
+.marker[data-status="submitted"]:not([data-active]) .company,
+.marker[data-glyph]:not([data-active]) .company,
+.root[data-compact] .marker:not([data-status="needs-you"]):not([data-active]) .company {
+  display: none;
+}
+
+.marker[data-status="submitted"]:not([data-active]) .tagHead,
+.marker[data-glyph]:not([data-active]) .tagHead,
+.root[data-compact] .marker:not([data-status="needs-you"]):not([data-active]) .tagHead {
+  height: 20px;
+  gap: 0;
+}
+
+.marker[data-glyph]:not([data-active]) .tag,
+.root[data-compact] .marker:not([data-status="needs-you"]):not([data-active]) .tag {
+  padding: 0 2px;
+}
+
+/* A glyph on a short stem: a crowded chart reads as points, not posts. */
+.marker[data-glyph]:not([data-active]) {
+  --stem: 14px;
+}
+
+.marker[data-status="submitted"]:not([data-active]) .tag {
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.root[data-compact] .company {
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+}
+
+.root[data-compact] .marker[data-status="needs-you"]:not([data-active]) .tagHead {
+  height: 20px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Screen-space annotations                                          */
+/* ---------------------------------------------------------------- */
+
+.fig {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.fig p {
+  opacity: 0.55;
+}
+
+.fig p + p {
+  opacity: 0.75;
+}
+
+.hair {
+  display: block;
+  width: 150px;
+  height: 1px;
+  margin-top: 0.55rem;
+  background: var(--ink);
+  opacity: 0.3;
+}
+
+.hint {
+  position: absolute;
+  left: 1.6rem;
+  bottom: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  pointer-events: none;
+  transition: opacity 700ms var(--ease-out);
+}
+
+.hint[data-gone] {
+  opacity: 0;
+}
+
+/* The dossier brings its own FIG. 03; the chart's notes step aside. */
+.fig {
+  transition: opacity 600ms var(--ease-out);
+}
+
+.root[data-mode="backdrop"] .fig,
+.root[data-mode="backdrop"] .hint {
+  opacity: 0;
+}
+
+@media (max-width: 859px) {
+  .fig {
+    top: 0.9rem;
+    right: 1rem;
+    font-size: 0.6rem;
+  }
+
+  .hair {
+    width: 96px;
+  }
+
+  .hint {
+    left: 1rem;
+    bottom: 0.8rem;
+    font-size: 0.6rem;
+  }
+
+  /* Phones: the disc runs to the bottom edge, so the hint moves to the free top-left corner. */
+  .root[data-compact] .hint {
+    top: 0.9rem;
+    bottom: auto;
+    line-height: 1.7;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Reduced motion: no idle spin (JS), bob, parallax or comet           */
+/* ---------------------------------------------------------------- */
+
+/* Looping ambient motion advances on the shared 30 Hz clock (theme/ambient.ts), never by itself
+   at the display's rate. `!important`: the animation shorthands above reset the play state. */
+@media (prefers-reduced-motion: no-preference) {
+  .cometSpin,
+  .track line,
+  .shadow,
+  .ping,
+  .craft {
+    animation-play-state: paused !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cometSpin {
+    display: none;
+  }
+
+  .marker[data-status="flying"] .craft,
+  .marker[data-status="flying"] .shadow,
+  .track line {
+    animation: none;
+  }
+
+  .ping {
+    animation: none;
+    opacity: calc(var(--dim) * 0.8);
+    transform: translateZ(1px) scale(1.4);
+  }
+
+  .ping + .ping {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Window additions                                                  */
+/* ---------------------------------------------------------------- */
+
+/* Queued: waiting just outside the rim (r = 485). Hollow outline wings, a hairline keel, no
+   trail, no bob, a faint shadow: a plane drawn in pencil, not yet folded into the flight. */
+.spoke[data-status="queued"] .track {
+  display: none;
+}
+
+.marker[data-status="queued"] {
+  --alt: 12px;
+  --stem: 16px;
+  --leaf: var(--dim);
+  --wl: rgba(251, 250, 245, 0.18);
+  --wr: rgba(251, 250, 245, 0.1);
+  --keel: rgba(21, 45, 59, 0.28);
+  --edge: rgba(21, 45, 59, 0.62);
+}
+
+.marker[data-status="queued"] .fold {
+  stroke: var(--ink);
+  stroke-opacity: 0.38;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 3;
+}
+
+.marker[data-status="queued"] .keel {
+  width: 9px;
+}
+
+.marker[data-status="queued"] .shadow {
+  opacity: calc(var(--dim) * 0.45);
+  transform: translateZ(1.2px) scale(0.7);
+}
+
+/* Check it (uncertain): holds like needs-you; the `?` is on the tag's glyph. */
+
+/* Density: past 16 planes the craft shrinks (48+: further), so a big search stays legible.
+   The individual `scale` property composes with the bob and lift transforms. */
+.root[data-density="dense"] .craft,
+.root[data-density="dense"] .shadow {
+  scale: 0.8;
+}
+
+.root[data-density="crowded"] .craft,
+.root[data-density="crowded"] .shadow {
+  scale: 0.66;
+}
+
+.root[data-density="crowded"] .ping {
+  scale: 0.8;
+}
+
+.root[data-density="crowded"] .spoke[data-status="flying"] .track line {
+  stroke-opacity: 0.32;
+}

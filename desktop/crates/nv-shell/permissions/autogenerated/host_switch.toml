@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-host-switch"
+description = "Enables the host_switch command without any pre-configured scope."
+commands.allow = ["host_switch"]
+
+[[permission]]
+identifier = "deny-host-switch"
+description = "Denies the host_switch command without any pre-configured scope."
+commands.deny = ["host_switch"]

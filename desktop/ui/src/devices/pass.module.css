@@ -1,0 +1,331 @@
+/* The pairing pass and the request card, centred over the orbit. */
+
+/* The pass is cut with two notches at the perforation (a mask), so its shadow is a
+   drop-shadow on this wrapper, which follows the cut shape. */
+.wrap {
+  --top: 196px;
+  width: min(420px, 100%);
+  filter: drop-shadow(0 1px 2px rgba(21, 45, 59, 0.08)) drop-shadow(0 26px 34px rgba(21, 45, 59, 0.2));
+  animation: rise 420ms var(--ease-out) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+}
+
+.pass {
+  display: grid;
+  grid-template-rows: var(--top) 22px auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffefa 0, var(--paper) 160px);
+  color: var(--ink);
+  -webkit-mask:
+    radial-gradient(circle 11px at 0 calc(var(--top) + 11px), transparent 10.5px, #000 11px),
+    radial-gradient(circle 11px at 100% calc(var(--top) + 11px), transparent 10.5px, #000 11px);
+  -webkit-mask-composite: source-in;
+  mask:
+    radial-gradient(circle 11px at 0 calc(var(--top) + 11px), transparent 10.5px, #000 11px),
+    radial-gradient(circle 11px at 100% calc(var(--top) + 11px), transparent 10.5px, #000 11px);
+  mask-composite: intersect;
+}
+
+.top {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 22px 26px 0;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 46px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+/* The countdown ring: the code's life left, in cobalt, the time in its middle. */
+.timer {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+}
+
+.timer svg {
+  position: absolute;
+  inset: 0;
+}
+
+.ringTrack {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.ringLeft {
+  stroke: var(--cobalt);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1000ms linear;
+}
+
+.wrap[data-state="expired"] .ringLeft {
+  stroke: var(--ink-muted);
+}
+
+.left {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.code {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 2.85rem;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+  transition: color 400ms ease;
+}
+
+.codeOff {
+  color: var(--ink-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--line-strong);
+}
+
+.wrap[data-state="none"] .codeOff {
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.line {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.expired {
+  display: inline-flex;
+  align-items: center;
+  height: 1.45rem;
+  padding: 0 0.6rem 0 calc(0.6rem + 0.16em);
+  border-radius: 999px;
+  background: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ivory);
+}
+
+/* Perforation: a dashed tear line between the notches. */
+.perf {
+  position: relative;
+}
+
+.perfLine {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 5px, transparent 5px 10px);
+}
+
+.stub {
+  display: grid;
+  gap: 16px;
+  padding: 6px 26px 22px;
+}
+
+.rows {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row dt,
+.row dd {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.row dt {
+  color: var(--ink-soft);
+}
+
+.row dd {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.row dd.unknown {
+  font-size: 0.64rem;
+  letter-spacing: 0.14em;
+}
+
+.actions,
+.reqActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.done {
+  height: 44px;
+  padding: 0 1.2rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: border-color 220ms ease;
+}
+
+.done:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.done:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+/* ---------------------------------------------------------------- */
+/* Request: a citron-edged glass card                                */
+/* ---------------------------------------------------------------- */
+
+.request {
+  display: grid;
+  gap: 0.75rem;
+  width: min(400px, 100%);
+  padding: 20px 24px 22px;
+  border: 2px solid var(--citron);
+  border-radius: 18px;
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow:
+    0 0 0 5px rgba(223, 232, 106, 0.28),
+    var(--shadow-card);
+  animation: rise 420ms var(--ease-out) both;
+}
+
+.reqHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ask {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.device {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.deviceName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.kindTag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 1.35rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--citron);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.grant {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.reqActions {
+  justify-content: flex-start;
+  margin-top: 0.2rem;
+}
+
+.error {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+@media (max-height: 760px) {
+  .wrap {
+    --top: 186px;
+  }
+
+  .code {
+    font-size: 2.45rem;
+  }
+}

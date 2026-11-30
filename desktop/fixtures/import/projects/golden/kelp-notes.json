@@ -1,0 +1,40 @@
+{
+  "card": {
+    "commits": null,
+    "files": 6,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 4,
+        "language": "Python"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 37,
+    "manifests": [
+      "pyproject.toml"
+    ],
+    "readmeLine": "A note-taking API for marine biologists, with full-text search over field notes.",
+    "readmeTitle": "Kelp Notes",
+    "remote": "git@github.com:juno-marsh/kelp-notes.git",
+    "stack": [
+      "FastAPI",
+      "SQLAlchemy",
+      "PostgreSQL",
+      "Pydantic",
+      "pytest"
+    ],
+    "yourShare": null
+  },
+  "name": "Kelp Notes",
+  "skills": [
+    "FastAPI",
+    "SQLAlchemy",
+    "PostgreSQL",
+    "Pydantic",
+    "pytest",
+    "Python"
+  ],
+  "summary": "A note-taking API for marine biologists, with full-text search over field notes."
+}

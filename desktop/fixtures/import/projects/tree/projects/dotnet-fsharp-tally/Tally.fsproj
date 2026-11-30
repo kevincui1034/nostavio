@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="Tally.fs" />
+    <PackageReference Update="FSharp.Core" Version="9.0.100" />
+    <PackageReference Include="Npgsql" Version="9.0.2" />
+    <PackageReference Include="NUnit" Version="4.3.0" />
+  </ItemGroup>
+</Project>

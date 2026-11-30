@@ -1,0 +1,6 @@
+[core]
+	bare = false
+[remote "upstream"]
+	url = https://github.com/marine-lab/kelp-notes.git
+[remote "origin"]
+	url = git@github.com:juno-marsh/kelp-notes.git

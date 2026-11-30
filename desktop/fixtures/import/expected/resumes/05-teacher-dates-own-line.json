@@ -1,0 +1,195 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "05-teacher-dates-own-line.txt"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Elena Vasquez-Hart",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "elena.vh@school-mail.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "(555) 010-7734",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "Boise, ID",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "selfIntro",
+      "value": "Fourth-grade teacher looking for a lead-teacher role in a dual-language school.",
+      "from": "résumé, OBJECTIVE"
+    },
+    {
+      "field": "languages",
+      "value": "Spanish (fluent)",
+      "from": "résumé, SKILLS"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "job",
+      "name": "Maple Grove Elementary School",
+      "role": "Fourth Grade Teacher",
+      "summary": "",
+      "dates": "August 2019 – Present",
+      "location": "Boise, ID",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Teach a class of 26 in English and Spanish; reading scores rose 18 points in two years.",
+          "origin": {
+            "kind": "resume",
+            "file": "05-teacher-dates-own-line.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Built the school's first family literacy night, now held each term.",
+          "origin": {
+            "kind": "resume",
+            "file": "05-teacher-dates-own-line.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Mentor two student teachers a year from Snake River College.",
+          "origin": {
+            "kind": "resume",
+            "file": "05-teacher-dates-own-line.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Cottonwood Middle School",
+      "role": "Long-Term Substitute Teacher, Grade 6 Science",
+      "summary": "",
+      "dates": "January 2018 – June 2019",
+      "location": "Meridian, ID",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Planned and taught a full year of sixth-grade science for three sections.",
+          "origin": {
+            "kind": "resume",
+            "file": "05-teacher-dates-own-line.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Ran the after-school robotics club.",
+          "origin": {
+            "kind": "resume",
+            "file": "05-teacher-dates-own-line.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "Snake River College",
+      "role": "Master of Education (M.Ed.)",
+      "summary": "Curriculum and Instruction",
+      "dates": "2017 – 2019",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "Snake River College",
+      "role": "B.A.",
+      "summary": "Elementary Education",
+      "dates": "2013 – 2017",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "Differentiated instruction",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Guided reading",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Classroom management",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Google Classroom",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [
+    {
+      "what": "a line under CERTIFICATIONS: Idaho Standard Elementary Certificate, K–8",
+      "why": "the bank has no place for certifications yet"
+    },
+    {
+      "what": "a line under CERTIFICATIONS: Bilingual Education Endorsement",
+      "why": "the bank has no place for certifications yet"
+    }
+  ],
+  "reader": {
+    "reader": "resume",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

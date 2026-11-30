@@ -1,0 +1,213 @@
+/* Settings › Web view: the switch's states under its row (web-view.tsx). */
+
+.body {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 36rem;
+}
+
+.line,
+.quiet {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.quiet {
+  max-width: 34rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.problem {
+  margin: 0;
+  padding-left: 0.7rem;
+  border-left: 3px solid var(--citron);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+}
+
+.link:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.ink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.9rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.ink[aria-disabled] {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.link:focus-visible,
+.ink:focus-visible,
+.copy:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* The address asked for inline, and the confirm before turning off. */
+.ask,
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  margin: 0;
+  padding: 0.6rem 0.75rem 0.6rem 0.9rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--cobalt);
+  border-radius: 12px;
+  background: var(--cobalt-wash);
+}
+
+.askWord {
+  flex: 1 1 16rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Linking: the code large, its copy button, the actions under it. */
+.linking {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.codeLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+  color: var(--ink);
+  user-select: all;
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.copied {
+  border-color: var(--cobalt);
+  color: var(--cobalt-deep);
+}
+
+.copyWord {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+}
+
+.actions,
+.connected,
+.retry {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+}
+
+/* Connect by hand: a quiet heading inside Advanced. */
+.byHand {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.9rem 0 0.1rem;
+}
+
+.byHandWord {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+/* H7: a GitHub name the website account shows now, one quiet line with its two answers. */
+.offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.9rem;
+}
+
+.offerLine {
+  flex: 1 1 18rem;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.offerName {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.offerButtons {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.8rem;
+}
+
+/* Another PC: linking is in progress there; its code is shown on that PC only. */
+.thatPcLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 0;
+}

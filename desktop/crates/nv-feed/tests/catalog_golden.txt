@@ -1,0 +1,30 @@
+demo|greenhouse:brindlework:4100000001|ruled Country
+demo|greenhouse:brindlework:4100000002|ruled Salary
+demo|greenhouse:brindlework:4100000003|ruled Mode
+demo|greenhouse:brindlework:4100000004|29.50|1|
+demo|greenhouse:brindlework:4100000001|ruled Country
+demo|greenhouse:brindlework:4100000002|29.50|1|SQL
+demo|lever:quillmarsh:0f3c9a1e-1111-4a5b-9c2d-000000000001|ruled Salary
+demo|lever:quillmarsh:0f3c9a1e-2222-4a5b-9c2d-000000000002|ruled Mode
+demo|lever:quillmarsh:0f3c9a1e-3333-4a5b-9c2d-000000000003|ruled Country
+demo|lever:quillmarsh:0f3c9a1e-4444-4a5b-9c2d-000000000004|ruled Country
+demo|lever:quillmarsh:0f3c9a1e-1111-4a5b-9c2d-000000000001|ruled Salary
+demo|ashby:orrowind:6d1e2f30-aaaa-4bcd-8e9f-000000000001|52.50|2|Hybrid,Seattle,Rust
+demo|ashby:orrowind:6d1e2f30-bbbb-4bcd-8e9f-000000000002|ruled Salary
+demo|ashby:orrowind:6d1e2f30-cccc-4bcd-8e9f-000000000003|ruled Country
+demo|ashby:orrowind:6d1e2f30-dddd-4bcd-8e9f-000000000004|ruled Mode
+open|greenhouse:brindlework:4100000001|ruled Country
+open|greenhouse:brindlework:4100000002|ruled Salary
+open|greenhouse:brindlework:4100000003|ruled Salary
+open|greenhouse:brindlework:4100000004|29.50|1|
+open|greenhouse:brindlework:4100000001|ruled Country
+open|greenhouse:brindlework:4100000002|29.50|1|SQL
+open|lever:quillmarsh:0f3c9a1e-1111-4a5b-9c2d-000000000001|ruled Salary
+open|lever:quillmarsh:0f3c9a1e-2222-4a5b-9c2d-000000000002|ruled Salary
+open|lever:quillmarsh:0f3c9a1e-3333-4a5b-9c2d-000000000003|ruled Country
+open|lever:quillmarsh:0f3c9a1e-4444-4a5b-9c2d-000000000004|ruled Country
+open|lever:quillmarsh:0f3c9a1e-1111-4a5b-9c2d-000000000001|ruled Salary
+open|ashby:orrowind:6d1e2f30-aaaa-4bcd-8e9f-000000000001|47.50|2|Seattle,Rust
+open|ashby:orrowind:6d1e2f30-bbbb-4bcd-8e9f-000000000002|ruled Salary
+open|ashby:orrowind:6d1e2f30-cccc-4bcd-8e9f-000000000003|ruled Country
+open|ashby:orrowind:6d1e2f30-dddd-4bcd-8e9f-000000000004|ruled Country

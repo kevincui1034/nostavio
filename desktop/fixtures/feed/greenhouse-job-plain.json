@@ -1,0 +1,32 @@
+{
+  "absolute_url": "https://careers.brindlework.example/open-roles/4100000002?gh_jid=4100000002",
+  "data_compliance": [],
+  "internal_job_id": 7300000002,
+  "location": { "name": "" },
+  "metadata": null,
+  "id": 4100000002,
+  "updated_at": "2026-11-19T08:00:00Z",
+  "requisition_id": null,
+  "title": "Data Analyst, Finance &amp; Ops",
+  "company_name": "Brindlework",
+  "first_published": "2026-10-01T08:00:00Z",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;Help the finance team answer questions with SQL &amp;amp; dbt.&lt;/p&gt;",
+  "departments": [],
+  "offices": [],
+  "questions": [
+    {
+      "description": null,
+      "label": "Resume/CV",
+      "required": false,
+      "fields": [
+        { "name": "resume", "type": "input_file", "values": [] },
+        { "name": "resume_text", "type": "textarea", "values": [] }
+      ]
+    }
+  ],
+  "location_questions": [],
+  "compliance": null,
+  "demographic_questions": null
+}

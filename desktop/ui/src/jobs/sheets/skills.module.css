@@ -1,0 +1,119 @@
+/* SKILLS: ink chips for what the user has, outlined chips for what is missing. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+.group + .group {
+  margin-top: 1.15rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 2rem;
+  padding: 0 0.8rem;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.chip[data-have] {
+  padding-left: 0.6rem;
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--ivory);
+  cursor: default;
+}
+
+.chip[data-have]:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.check {
+  color: var(--citron);
+}
+
+/* The user's own spelling and its source, on hover or focus. */
+.why {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  z-index: 3;
+  padding: 5px 9px;
+  border: 1px solid var(--glass-border);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 160ms ease,
+    transform 240ms var(--ease-out);
+  pointer-events: none;
+}
+
+.chip:hover .why,
+.chip:focus-visible .why {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.none {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: auto 0 0;
+  padding-top: 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.keyHave,
+.keyMissing {
+  display: inline-grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.keyHave {
+  background: var(--ink);
+  color: var(--citron);
+}
+
+.keyMissing {
+  margin-left: 0.8rem;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}

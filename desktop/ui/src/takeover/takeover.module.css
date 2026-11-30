@@ -1,0 +1,208 @@
+/* Takeover: its own window. The bar has the top bar's finish (64px, hairline under it, the
+   sky behind); the tab is drawn on a canvas that fills the stage, letterboxed on the sky. */
+
+.root {
+  display: grid;
+  grid-template-rows: var(--bar) minmax(0, 1fr);
+  height: 100dvh;
+  min-height: 0;
+  overflow: clip;
+  background: var(--sky-canvas);
+  color: var(--ink);
+}
+
+.bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  min-width: 0;
+  height: var(--bar);
+  padding: 0 var(--side);
+  border-bottom: 1px solid var(--line);
+}
+
+/* Round 4: inside the frameless window the controls end the bar, flush with its right edge. */
+.bar[data-frame="drawn"] {
+  padding-right: 0;
+}
+
+.bar[data-frame="drawn"] > :last-child {
+  margin-left: 0.4rem;
+}
+
+/* macOS: room for the system's traffic lights at the left. */
+.bar[data-frame="native"] {
+  padding-left: var(--traffic-lights-inset);
+}
+
+.dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--citron);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.dotIdle {
+  background: none;
+  box-shadow: inset 0 0 0 1.5px var(--ink-muted);
+}
+
+.dotLost {
+  animation: hold 1.6s var(--ease-out) infinite;
+}
+
+@keyframes hold {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.mono {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.what {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+
+.role {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Fills the stage; the page is drawn letterboxed inside it (geometry.ts). */
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: default;
+  transition: opacity 260ms var(--ease-out);
+}
+
+.canvasHidden {
+  opacity: 0;
+}
+
+/* Connection lost: the last frame stays, quieter; nothing is sent. */
+.canvasLost {
+  opacity: 0.5;
+}
+
+/* Keyboard focus is on the canvas while in control: a cobalt hairline at the stage's edge. */
+.canvas:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--cobalt);
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.9rem;
+  padding: 2rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.center > * {
+  pointer-events: auto;
+}
+
+.centerMono {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.centerLine {
+  max-width: 36rem;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+
+.ghost {
+  min-height: 40px;
+  padding: 0 1.15rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--glass);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 180ms var(--ease-out);
+}
+
+.ghost:hover {
+  background: var(--paper);
+}
+
+.ghost:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* A slow arc while connecting. */
+.arc {
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid var(--line-strong);
+  border-top-color: var(--cobalt);
+  border-radius: 50%;
+  animation: spin 1.1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc,
+  .dotLost {
+    animation: none;
+  }
+}

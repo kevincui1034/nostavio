@@ -1,0 +1,1283 @@
+/* Manifest — the left rail (spec §8). Tokens come from the shell's .root. */
+
+.root {
+  --pad: 20px; /* content inset: tally numerals, row glyphs and the dock share it */
+  --mono-xs: 0.64rem;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Tally                                                             */
+/* ---------------------------------------------------------------- */
+
+.tally {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: none;
+  border-bottom: 1px solid var(--line);
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  min-height: 104px;
+  padding: 1rem 0.25rem 0.9rem;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  transition: background-color 300ms var(--ease-out);
+}
+
+.cell + .cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 1px;
+  background: var(--line);
+}
+
+.cell[aria-pressed="true"] {
+  background: var(--paper);
+}
+
+.cell[aria-pressed="true"]::before,
+.cell[aria-pressed="true"] + .cell::before {
+  top: 0;
+  bottom: 0;
+}
+
+.cell:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (hover: hover) {
+  .cell[aria-pressed="false"]:hover {
+    background: rgba(251, 250, 245, 0.45);
+  }
+}
+
+.num {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 2.6rem;
+  height: 2.6rem;
+  font-family: var(--font-serif);
+  font-style: normal;
+  font-weight: 400;
+  font-size: 2.4rem;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Citron disc behind NEEDS YOU when anything waits on the user. */
+.num::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.6rem;
+  height: 2.6rem;
+  margin: -1.3rem 0 0 -1.3rem;
+  border-radius: 50%;
+  background: var(--citron);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 16px -10px rgba(21, 45, 59, 0.5);
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.num[data-disc]::before {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.roll {
+  position: relative;
+  display: inline-grid;
+  /* the digit box is clipped so rolling digits enter and leave cleanly */
+  clip-path: inset(0 -0.3em);
+  padding-top: 0.06em; /* optically centre the lining numerals */
+}
+
+.roll > span {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.rollIn {
+  animation: rollIn 420ms var(--ease-out) both;
+}
+
+.rollOut {
+  animation: rollOut 420ms var(--ease-out) both;
+}
+
+.roll[data-dir="down"] .rollIn {
+  animation-name: rollInDown;
+}
+
+.roll[data-dir="down"] .rollOut {
+  animation-name: rollOutDown;
+}
+
+@keyframes rollIn {
+  from {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+
+@keyframes rollOut {
+  to {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+}
+
+@keyframes rollInDown {
+  from {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+}
+
+@keyframes rollOutDown {
+  to {
+    transform: translateY(70%);
+    opacity: 0;
+  }
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  /* balance the trailing tracking so the word sits truly centred */
+  padding-left: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  transition: color 300ms var(--ease-out);
+}
+
+.cell[aria-pressed="true"] .label {
+  color: var(--ink);
+}
+
+/* The active filter's cobalt underline slides between cells. */
+.underline {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: calc(100% / 3);
+  height: 2px;
+  pointer-events: none;
+  transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform 420ms var(--ease-out);
+}
+
+.underline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cobalt);
+  opacity: 0;
+  transform: scaleX(0.3);
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.underline[data-on]::after {
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+/* ---------------------------------------------------------------- */
+/* List                                                              */
+/* ---------------------------------------------------------------- */
+
+.list {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px 8px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 45, 59, 0.2) transparent;
+  /* soft edges where rows scroll under the tally and the dock; inside the padding, so shadows survive */
+  mask-image: linear-gradient(180deg, transparent 0, #000 10px, #000 calc(100% - 14px), transparent 100%);
+}
+
+.list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.list::-webkit-scrollbar-thumb {
+  border-radius: 6px;
+  background: rgba(21, 45, 59, 0.2);
+}
+
+.list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.none {
+  padding: 1.25rem calc(var(--pad) - 8px);
+  font-family: var(--font-mono);
+  font-size: var(--mono-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* First run in a personal deck: one dashed ghost row where the flights will be. */
+.ghost {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  height: 64px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+  font-family: var(--font-mono);
+  font-size: var(--mono-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.ghostGlyph {
+  width: 22px;
+  height: 22px;
+  margin-left: 2px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 50%;
+}
+
+.rows {
+  display: grid;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  height: 64px;
+}
+
+/* A newly launched row grows in. Rows present at first render never get data-fresh. */
+.item[data-fresh] {
+  overflow: clip;
+  animation: grow 400ms var(--ease-out) both;
+}
+
+.item[data-fresh] .row {
+  animation: arrive 400ms var(--ease-out) both;
+}
+
+@keyframes grow {
+  from {
+    height: 0;
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.row {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 64px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  transition:
+    background-color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out);
+}
+
+.row:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Selected needle: grows from the centre of the left edge. */
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--cobalt);
+  transform: scaleY(0);
+  transition: transform 420ms var(--ease-out);
+}
+
+/* Duplicate-launch flash (driven by WAAPI on this pseudo-element). */
+.row::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--cobalt-wash);
+  box-shadow: inset 0 0 0 1px rgba(52, 91, 243, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.row[data-hover] {
+  background: rgba(251, 250, 245, 0.6);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: rgba(251, 250, 245, 0.6);
+  }
+}
+
+.row[aria-current="true"] {
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+
+.row[aria-current="true"]::before {
+  transform: scaleY(1);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  height: 100%;
+  transition: transform 300ms var(--ease-out);
+}
+
+.row[data-hover] .inner,
+.row[aria-current="true"] .inner {
+  transform: translateX(3px);
+}
+
+@media (hover: hover) {
+  .row:hover .inner {
+    transform: translateX(3px);
+  }
+}
+
+.text {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.company,
+.role {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.company {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.role {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+
+/* `INTERRUPTED BY THE UPDATE`: a quiet chip under the role, small enough for the 64px row. */
+.text .interrupted {
+  justify-self: start;
+  max-width: 100%;
+  height: 1.05rem;
+  margin-top: 2px;
+  padding: 0 0.4rem;
+  font-size: 0.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.state {
+  font-family: var(--font-mono);
+  font-size: var(--mono-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.stateFlying {
+  color: var(--cobalt-deep);
+}
+
+.you {
+  display: inline-grid;
+  place-items: center;
+  height: 1.3rem;
+  padding: 0 0.5rem 0 calc(0.5rem + 0.14em);
+  border-radius: 999px;
+  background: var(--citron);
+  box-shadow: inset 0 0 0 1px rgba(21, 45, 59, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- */
+/* Launch dock — the hero's ink pill                                 */
+/* ---------------------------------------------------------------- */
+
+.dock {
+  position: relative;
+  flex: none;
+  padding: 16px 16px 28px;
+  border-top: 1px solid var(--line);
+}
+
+/* The roles chip and the pill, side by side. */
+.dockRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Paper chip: `24 ROLES` (cobalt count) or a `+`; opens the launch pad. */
+.roles {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  flex: none;
+  min-width: 48px;
+  height: 48px;
+  padding: 0 14px 0 calc(14px + 0.14em);
+  border: 0;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 12px 24px -18px rgba(21, 45, 59, 0.6);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  transition:
+    background-color 220ms ease,
+    box-shadow 300ms var(--ease-out),
+    transform 300ms var(--ease-out);
+}
+
+.roles:has(svg) {
+  padding: 0;
+}
+
+.rolesCount {
+  font-weight: 600;
+  color: var(--cobalt-deep);
+}
+
+@media (hover: hover) {
+  .roles:hover {
+    background: #ffffff;
+    box-shadow:
+      inset 0 0 0 1px rgba(52, 91, 243, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 16px 26px -18px rgba(21, 45, 59, 0.65);
+    transform: translateY(-1px);
+  }
+}
+
+.roles:active {
+  transform: none;
+}
+
+.pill {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 6px 6px 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  box-shadow: 0 18px 36px -20px rgba(21, 45, 59, 0.7);
+  transition: box-shadow 300ms var(--ease-out);
+}
+
+.pill:has(.input:focus-visible) {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* First run: a slow breathing cobalt halo behind the pill, the one next thing to do. */
+.dock[data-first-run] .pill {
+  position: relative;
+}
+
+.dock[data-first-run] .pill::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--cobalt-wash);
+  box-shadow:
+    0 0 0 1px rgba(52, 91, 243, 0.28),
+    0 0 26px 4px rgba(52, 91, 243, 0.32);
+  pointer-events: none;
+  animation: ambientHalo 3.2s ease-in-out infinite;
+}
+
+@keyframes ambientHalo {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.985);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dock[data-first-run] .pill::before {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+.pill:hover {
+  box-shadow: 0 24px 40px -20px rgba(21, 45, 59, 0.75);
+}
+
+.plus {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: rgba(247, 245, 238, 0.7);
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  caret-color: var(--citron);
+  text-overflow: ellipsis;
+}
+
+.input::placeholder {
+  color: rgba(247, 245, 238, 0.62);
+  opacity: 1;
+}
+
+.go {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: var(--ivory);
+  transition:
+    transform 400ms var(--ease-out),
+    background-color 300ms var(--ease-out);
+}
+
+.pill:hover .go,
+.go:focus-visible {
+  transform: rotate(-45deg);
+}
+
+.go:active {
+  background: var(--cobalt-deep);
+}
+
+.message {
+  position: absolute;
+  left: calc(16px + 1rem);
+  bottom: 8px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(-3px);
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+  pointer-events: none;
+}
+
+.message[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+.message::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 0.55rem 0.08em 0;
+  border-radius: 50%;
+  background: var(--citron);
+  box-shadow: 0 0 0 1px rgba(21, 45, 59, 0.25);
+  vertical-align: middle;
+}
+
+.goArrow {
+  display: grid;
+  place-items: center;
+}
+
+/* ---------------------------------------------------------------- */
+/* Refused links: the count, and each link with why on hover/focus    */
+/* ---------------------------------------------------------------- */
+
+.message[data-details] {
+  pointer-events: auto;
+}
+
+.why {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 4px;
+  cursor: help;
+}
+
+.why:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+}
+
+.whyMark {
+  display: inline-grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font-size: 0.56rem;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.refused {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: calc(100% - 6px);
+  z-index: 5;
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 8px;
+  list-style: none;
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition:
+    opacity 200ms ease,
+    transform 320ms var(--ease-out),
+    visibility 0s linear 320ms;
+  pointer-events: none;
+}
+
+.message[data-details]:hover + .refused,
+.message[data-details]:focus-within + .refused {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 200ms ease,
+    transform 320ms var(--ease-out),
+    visibility 0s linear 0s;
+}
+
+.refused li {
+  display: grid;
+  gap: 2px;
+  padding: 7px 8px;
+  border-radius: 9px;
+}
+
+.refused li + li {
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+}
+
+.refusedLink {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink);
+}
+
+.refusedWhy {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------------------------------------------------------- */
+/* Batch: SELECT above the list, ticks on ready rows, the batch bar   */
+/* ---------------------------------------------------------------- */
+
+.selectBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  min-height: 40px;
+  padding: 6px 12px 0 var(--pad);
+}
+
+.selectNote {
+  font-family: var(--font-mono);
+  font-size: var(--mono-xs);
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.selectButton {
+  display: inline-grid;
+  place-items: center;
+  min-height: 30px;
+  padding: 0 0.7rem 0 calc(0.7rem + 0.16em);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--mono-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+  .selectButton:hover {
+    background: var(--paper);
+  }
+}
+
+.selectButton[aria-pressed="true"] {
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--ivory);
+}
+
+/* Select mode: rows that cannot be ticked step back (they still open). */
+.list[data-selecting] .row:not([data-ready]) .inner {
+  opacity: 0.42;
+  transition: opacity 260ms var(--ease-out), transform 300ms var(--ease-out);
+}
+
+.list[data-selecting] .row:not([data-ready]):hover .inner,
+.list[data-selecting] .row:not([data-ready]):focus-visible .inner {
+  opacity: 0.8;
+}
+
+.row[data-ready][aria-checked="true"] {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px rgba(52, 91, 243, 0.28);
+}
+
+.tick {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-left: 2px;
+  border-radius: 7px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  color: var(--ivory);
+  transition:
+    background-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.tick svg {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 200ms ease,
+    transform 320ms var(--ease-out);
+}
+
+.tick[data-on] {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.tick[data-on] svg {
+  opacity: 1;
+  transform: none;
+}
+
+.batchDock {
+  display: grid;
+  gap: 10px;
+  padding-top: 12px;
+  animation: barIn 320ms var(--ease-out) both;
+}
+
+@keyframes barIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.batchHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: 4px;
+}
+
+.batchCount {
+  font-family: var(--font-mono);
+  font-size: var(--mono-xs);
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.cancel {
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.4em;
+  transition: text-decoration-color 200ms ease;
+}
+
+.cancel:hover {
+  text-decoration-color: var(--cobalt);
+}
+
+/* `Approve 2`: the hero's ink pill, the full width of the rail. */
+.approve {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 6px 6px 1.2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 18px 36px -20px rgba(21, 45, 59, 0.7);
+  transition:
+    opacity 260ms ease,
+    box-shadow 300ms var(--ease-out);
+}
+
+.approveArrow {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--cobalt);
+  transition: transform 400ms var(--ease-out);
+}
+
+.approve:not(:disabled):hover .approveArrow,
+.approve:focus-visible .approveArrow {
+  transform: rotate(-45deg);
+}
+
+.approve:disabled {
+  opacity: 0.38;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* Naming: the pill becomes a field with the send button at its end. */
+.namePill {
+  padding-left: 1.2rem;
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex: none;
+  height: 2.25rem;
+  padding: 0 4px 0 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cobalt);
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 500;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 300ms var(--ease-out);
+}
+
+.send .goArrow {
+  width: 1.75rem;
+  height: 1.75rem;
+  transition: transform 400ms var(--ease-out);
+}
+
+.send:hover .goArrow,
+.send:focus-visible .goArrow {
+  transform: rotate(-45deg);
+}
+
+.send:active {
+  background: var(--cobalt-deep);
+}
+
+.send:disabled {
+  opacity: 0.6;
+}
+
+.batchDock .message {
+  bottom: 6px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Tablet: 300px rail                                                */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 1099px) {
+  .cell {
+    min-height: 96px;
+  }
+
+  .num {
+    font-size: 2.2rem;
+  }
+
+  .inner {
+    gap: 12px;
+  }
+
+  .dock {
+    padding-inline: 14px;
+  }
+
+  .roles {
+    padding: 0 11px 0 calc(11px + 0.14em);
+  }
+
+  .roles:has(svg) {
+    padding: 0;
+  }
+
+  .message {
+    left: calc(14px + 1rem);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Mobile < 860: the shell flattens the rail; parts join page flow.  */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 859px) {
+  .root {
+    display: contents;
+  }
+
+  .tally {
+    border-bottom: 1px solid var(--line);
+    background: rgba(251, 250, 245, 0.35);
+  }
+
+  .cell {
+    min-height: 88px;
+    padding-block: 0.8rem 0.75rem;
+  }
+
+  .num {
+    font-size: 2.1rem;
+    min-width: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .num::before {
+    width: 2.4rem;
+    height: 2.4rem;
+    margin: -1.2rem 0 0 -1.2rem;
+  }
+
+  .list {
+    overflow: visible;
+    mask-image: none;
+    padding: 10px 4px 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .none {
+    padding-inline: 12px;
+  }
+
+  .ghost {
+    margin-inline: 4px;
+  }
+
+  .dock {
+    border-top: 0;
+  }
+
+  .pill {
+    min-height: 56px;
+    padding-left: 1.1rem;
+  }
+
+  .roles {
+    min-width: 56px;
+    height: 56px;
+  }
+
+  .input {
+    height: 44px;
+    font-size: 1rem; /* 16px: no zoom-on-focus in iOS Safari */
+  }
+
+  .go {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* Nothing lies beneath the pinned pill, so the message floats just above it. */
+  .message {
+    left: calc(var(--side, 16px) + 0.75rem);
+    bottom: calc(100% - 6px);
+    padding: 0.45rem 0.7rem;
+    border-radius: 999px;
+    background: var(--paper);
+    box-shadow: var(--shadow-card);
+    transform: translateY(4px);
+  }
+}
+
+/* The pill's halo advances on the shared 30 Hz clock (theme/ambient.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  .dock[data-first-run] .pill::before {
+    animation-play-state: paused;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Round 3 (G): outcome words, the follow-up dot, EXPORT              */
+/* ---------------------------------------------------------------- */
+
+.stateWrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+/* A sent row's outcome, in mono ink (the time reads soft; an answer reads firmer). */
+.outcome {
+  color: var(--ink);
+}
+
+.outcome[data-outcome="interviewing"] {
+  color: var(--cobalt-deep);
+}
+
+.outcome[data-outcome="rejected"],
+.outcome[data-outcome="noReply"],
+.outcome[data-outcome="withdrawn"] {
+  color: var(--ink-soft);
+}
+
+.followDot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--citron);
+  box-shadow: 0 0 0 1px rgba(21, 45, 59, 0.45);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.exportBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: none;
+  min-height: 38px;
+  padding: 4px 12px 0 var(--pad);
+}
+
+.exportNote {
+  min-width: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: var(--mono-xs);
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
+}
+
+.exportFail {
+  color: var(--ink);
+}
+
+.exportFail::before {
+  content: "✕ ";
+}
+
+/* The reason a save failed, in the writer's own words (the whole of it on hover). */
+.exportReason {
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.exportButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 30px;
+  padding: 0 0.7rem 0 calc(0.7rem + 0.16em);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--mono-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  transition:
+    background-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+@media (hover: hover) {
+  .exportButton:hover {
+    background: var(--paper);
+  }
+}
+
+.exportButton[aria-busy] {
+  cursor: progress;
+  color: var(--ink-soft);
+}
+
+.exportSpin {
+  animation: exportSpin 900ms linear infinite;
+}
+
+@keyframes exportSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exportSpin {
+    animation: none;
+  }
+}

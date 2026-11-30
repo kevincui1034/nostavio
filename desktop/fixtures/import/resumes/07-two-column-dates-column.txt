@@ -1,0 +1,35 @@
+Amara Nwosu
+Product Designer
+amara@nwosu.example  |  (555) 010-5520  |  amaranwosu.example
+
+EXPERIENCE
+
+2022 – Present
+Remote
+Tern Health
+Senior Product Designer
+• Redesigned the appointment booking flow; completed bookings rose 31%.
+• Set up the design system in Figma used by four product squads.
+
+2019 – 2022
+Chicago, IL
+Quayside Bank
+Product Designer
+• Led research for the small-business app with 24 customer interviews.
+• Shipped the card-controls screen to 1.1 million customers.
+
+2017 – 2019
+Chicago, IL
+Rook & Raven Studio
+Junior Designer
+• Designed marketing sites for twelve clients.
+
+EDUCATION
+
+2013 – 2017
+Lakeshore Institute of Design
+BFA, Interaction Design
+
+SKILLS
+Design: Figma, Prototyping, User research, Design systems
+Front end: HTML, CSS, React

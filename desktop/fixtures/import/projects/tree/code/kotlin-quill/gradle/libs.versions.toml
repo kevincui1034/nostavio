@@ -1,0 +1,11 @@
+[versions]
+ktor = "3.0.3"
+
+[libraries]
+ktor-client-core = { module = "io.ktor:ktor-client-core", version.ref = "ktor" }
+compose-ui = { group = "androidx.compose.ui", name = "ui", version = "1.7.6" }
+room = "androidx.room:room-runtime:2.6.1"
+fictional-ink = "com.fictional:ink:1.0"
+
+[plugins]
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version = "2.1.0" }

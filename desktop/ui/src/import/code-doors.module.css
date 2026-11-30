@@ -1,0 +1,262 @@
+/* `Do you have code projects?` (one line, two pills) and its two doors, side by side on wide
+   windows: hairline cards on the paper. */
+
+.question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.ask {
+  margin: 0;
+  margin-right: auto;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.pills {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+}
+
+.pill {
+  min-width: 4.2rem;
+  min-height: 1.95rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.pill:hover:not(.pillOn) {
+  color: var(--ink);
+}
+
+.pillOn {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.hint {
+  order: -1;
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  color: var(--cobalt-deep);
+}
+
+.doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.9rem;
+  padding: 1rem 0 0.4rem;
+}
+
+.door {
+  display: grid;
+  align-content: start;
+  gap: 0.7rem;
+  padding: 1rem 1.05rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 254, 250, 0.55);
+}
+
+.doorHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.75rem;
+}
+
+.doorTitle {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.doorNote,
+.quietLine {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.folders {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.folder {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.3rem 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.folderName {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.folderPath {
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.x {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.x:hover:not(:disabled) {
+  background: rgba(21, 45, 59, 0.07);
+  color: var(--ink);
+}
+
+.add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.9rem;
+  padding: 0 0.8rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.add:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.go {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.45rem;
+  min-height: 2.15rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ivory);
+  transition: background-color 200ms ease;
+}
+
+.go:hover:not(:disabled) {
+  background: #0d2230;
+}
+
+.go:disabled,
+.add:disabled,
+.x:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.userRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.userLabel {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.user {
+  min-width: 0;
+  min-height: 2.15rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+
+.user::placeholder {
+  color: var(--ink-muted);
+}
+
+.ghRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+}
+
+.ghWord {
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.ghRow .quietLine {
+  margin-right: auto;
+}
+
+.problem {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.pill:focus-visible,
+.x:focus-visible,
+.add:focus-visible,
+.go:focus-visible,
+.user:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}

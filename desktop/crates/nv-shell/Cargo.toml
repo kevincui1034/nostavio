@@ -1,0 +1,57 @@
+[package]
+name = "nv-shell"
+description = "nostavio: the window (Tauri 2 + the React UI in desktop/ui), a client of the host."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "nostavio"
+path = "src/main.rs"
+
+[features]
+# `custom-protocol` serves the built UI (desktop/ui/dist) from inside the binary. Without it
+# (`cargo run -p nv-shell --no-default-features`) the window loads the Vite dev server
+# (http://localhost:1420) instead, for hot reload while working on the UI.
+default = ["custom-protocol"]
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build.workspace = true
+
+[dependencies]
+nv-core = { workspace = true, features = ["clock"] }
+nv-proto.workspace = true
+tauri.workspace = true
+tauri-plugin-dialog.workspace = true
+tauri-plugin-opener.workspace = true
+tauri-plugin-updater.workspace = true
+tokio.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+url.workspace = true
+directories.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+# Remote PCs: the device key type.
+ed25519-dalek.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# Device keys in the Windows Credential Manager.
+# The install location from the uninstall entry (updates.rs: only an installed copy updates).
+windows-sys = { workspace = true, features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Credentials", "Win32_System_Registry"] }
+# A minimised window's WebView2 is made invisible (`ICoreWebView2Controller::SetIsVisible`), so the
+# page stops rendering; the same version Tauri's runtime uses.
+webview2-com = "0.39.1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Device keys in the login keychain (keyring.rs; port phase A2). Already in Cargo.lock through
+# rustls-native-certs; no default features (they only name older macOS versions and TLS bits).
+security-framework = { version = "3.7.0", default-features = false }
+
+[lints]
+workspace = true

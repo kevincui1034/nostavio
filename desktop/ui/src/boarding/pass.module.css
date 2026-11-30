@@ -1,0 +1,408 @@
+/* Pass — the boarding pass (forked from the website). Designed at exactly 420 × 560 CSS px; the scene scales it whole.
+   Top zone (the active step, ~382px) · perforation (22px) · stub (156px). */
+
+.root {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 22px 156px;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sheet);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  text-align: left;
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+/* Round 5, YOUR WORK: the pass steps aside for the wide work sheet (boarding.module.css). A fade
+   on the leaf itself, never on the 3D container around it. */
+.root[data-step="work"] {
+  opacity: 0;
+  transform: translateY(24px) scale(0.96);
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Top zone: faces turning over                                      */
+/* ---------------------------------------------------------------- */
+
+.top {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  overflow: clip;
+  border-radius: 17px 17px 0 0;
+  perspective: 1100px;
+}
+
+.face {
+  grid-area: 1 / 1;
+  min-width: 0;
+  min-height: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* The old content tips away upward (hinged on its foot, top falling back) … */
+.leave {
+  pointer-events: none;
+  transform-origin: 50% 100%;
+  animation:
+    tipAway 300ms cubic-bezier(0.55, 0, 0.8, 0.35) both,
+    fadeOut 140ms linear 60ms both;
+}
+
+@keyframes tipAway {
+  to {
+    transform: translateY(-46px) rotateX(62deg);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
+/* … and the new content turns in from below (hinged on its head). 420 ms in all. */
+.enter {
+  transform-origin: 50% 0;
+  animation:
+    turnIn 330ms var(--ease-out) 90ms both,
+    fadeIn 180ms linear 200ms both;
+}
+
+@keyframes turnIn {
+  from {
+    transform: translateY(46px) rotateX(-62deg);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Cleared                                                           */
+/* ---------------------------------------------------------------- */
+
+.cleared {
+  justify-content: center;
+  padding-bottom: 40px;
+}
+
+.name {
+  display: -webkit-box;
+  margin: 20px 0 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: var(--name-size, 52px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* ---------------------------------------------------------------- */
+/* Perforation: dashed tear line with two notches cut into the edges */
+/* ---------------------------------------------------------------- */
+
+.perf {
+  position: relative;
+}
+
+.perfLine {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 5px, transparent 5px 10px);
+}
+
+.notch {
+  position: absolute;
+  top: 0;
+  width: 11px;
+  height: 22px;
+  background: var(--notch, var(--sky));
+}
+
+.notch[data-side="left"] {
+  left: -1px;
+  border-radius: 0 11px 11px 0;
+  box-shadow:
+    inset -1px 0 0 var(--line),
+    inset 3px 0 4px -2px rgba(21, 45, 59, 0.18);
+}
+
+.notch[data-side="right"] {
+  right: -1px;
+  border-radius: 11px 0 0 11px;
+  box-shadow:
+    inset 1px 0 0 var(--line),
+    inset -3px 0 4px -2px rgba(21, 45, 59, 0.18);
+}
+
+/* ---------------------------------------------------------------- */
+/* Stub                                                              */
+/* ---------------------------------------------------------------- */
+
+.stub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  /* rows 34 + 34 + 58 = 126; the first row sits where it always has (stamp clearance) */
+  padding: 14px 26px 16px;
+}
+
+.rows {
+  min-width: 0;
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  height: 34px;
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+/* The rows run to the barcode (234px of value); only PASSENGER, beside the postmark, stops at
+   x≈322 so the CLEARED stamp never covers it. */
+.row:first-child dd {
+  padding-right: 30px;
+}
+
+/* ROUTE: two lines of value; the work modes stacked under the label */
+.routeRow {
+  height: 58px;
+}
+
+.routeRow dt {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.modes {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  color: var(--ink-soft);
+  transform-origin: 50% 0;
+  animation: tick 420ms var(--ease-out) both;
+}
+
+.row .route {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.from {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--ink-soft);
+}
+
+.fromText {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.arrow {
+  flex: none;
+  padding-left: 0.45em;
+  color: var(--ink-muted);
+}
+
+.to {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row dt {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.row dd {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ink);
+  perspective: 240px;
+}
+
+.value {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform-origin: 50% 0;
+  animation: tick 420ms var(--ease-out) both;
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: rotateX(-88deg);
+  }
+}
+
+.empty {
+  display: block;
+  color: var(--ink-muted);
+}
+
+/* Barcode, printed top to bottom: a third of its bars per completed step. */
+.code {
+  display: block;
+  width: 34px;
+  height: 118px;
+  fill: var(--ink);
+}
+
+/* the unprinted code, faint */
+.codeGhost {
+  opacity: 0.1;
+}
+
+/* ink prints across each bar, left to right, a bar at a time */
+.codeInk rect {
+  transform: scaleX(0);
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  transition: transform 300ms var(--ease-out) var(--d, 0ms);
+}
+
+.codeInk rect[data-on] {
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Postmark (cleared): stamps over the stub                          */
+/* ---------------------------------------------------------------- */
+
+/* clips the faint ring to the paper */
+.marks {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 17px;
+  pointer-events: none;
+}
+
+/* Straddles the perforation at the right, above the barcode: centred at (350, 371) in the
+   418 × 558 padding box, outer radius ≈58, so it clears row 1's text (x ≤ 322 from y ≈ 425). */
+.mark {
+  position: absolute;
+  left: 290px;
+  top: 311px;
+  width: 120px;
+  height: 120px;
+}
+
+.stamp {
+  width: 100%;
+  height: 100%;
+  color: var(--cobalt);
+  opacity: 0.94;
+  mix-blend-mode: multiply;
+}
+
+.postmark {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pmRing {
+  font-family: var(--font-mono);
+  font-size: 9.8px;
+  font-weight: 600;
+}
+
+.pmOk {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  stroke: currentColor;
+  stroke-width: 0.4px;
+}
+
+.ring {
+  position: absolute;
+  inset: 4px;
+  border: 2px solid var(--cobalt);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Reduced motion: every change cuts                                 */
+/* ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .leave {
+    display: none;
+  }
+
+  .enter,
+  .value,
+  .modes {
+    animation: none;
+  }
+
+  .codeInk rect {
+    transition: none;
+  }
+}

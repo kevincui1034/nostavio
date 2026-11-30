@@ -1,0 +1,231 @@
+{
+  "absolute_url": "https://job-boards.greenhouse.io/brindlework/jobs/4100000001",
+  "data_compliance": [
+    {
+      "type": "gdpr",
+      "requires_consent": true,
+      "requires_processing_consent": false,
+      "requires_retention_consent": false,
+      "retention_period": 365,
+      "demographic_data_consent_applies": true
+    }
+  ],
+  "internal_job_id": 7300000001,
+  "location": { "name": "Lisbon, Portugal or Remote - EU " },
+  "metadata": null,
+  "id": 4100000001,
+  "updated_at": "2026-11-18T10:30:00-05:00",
+  "requisition_id": "R-2041",
+  "title": "Senior Platform Engineer ",
+  "company_name": "Brindlework",
+  "first_published": "2026-11-12T09:00:00-05:00",
+  "language": "en",
+  "application_deadline": null,
+  "content": "&lt;p&gt;You will own the deploy pipeline &amp;mdash; and the Postgres fleet.&lt;/p&gt;",
+  "departments": [],
+  "offices": [],
+  "ai_disclaimer": null,
+  "include_ai_disclaimer": false,
+  "ai_opt_out_request_url": null,
+  "questions": [
+    {
+      "description": null,
+      "label": "First Name",
+      "required": true,
+      "fields": [{ "name": "first_name", "type": "input_text", "values": [] }]
+    },
+    {
+      "description": null,
+      "label": "Email",
+      "required": true,
+      "fields": [{ "name": "email", "type": "input_text", "values": [] }]
+    },
+    {
+      "description": null,
+      "label": "Resume/CV",
+      "required": true,
+      "fields": [
+        { "name": "resume", "type": "input_file", "values": [] },
+        { "name": "resume_text", "type": "textarea", "values": [] }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Cover Letter",
+      "required": false,
+      "fields": [
+        { "name": "cover_letter", "type": "input_file", "values": [] },
+        { "name": "cover_letter_text", "type": "textarea", "values": [] }
+      ]
+    },
+    {
+      "description": "<p>Tell us about a system you kept running.</p>",
+      "label": "Why Brindlework?",
+      "required": true,
+      "fields": [{ "name": "question_9100000001", "type": "textarea", "values": [] }]
+    },
+    {
+      "description": null,
+      "label": "Will you now or in the future require visa sponsorship? ",
+      "required": true,
+      "fields": [
+        {
+          "name": "question_9100000002",
+          "type": "multi_value_single_select",
+          "values": [
+            { "label": "Yes", "value": 1 },
+            { "label": "No", "value": 0 }
+          ]
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Which tools have you used in production?",
+      "required": false,
+      "fields": [
+        {
+          "name": "question_9100000003[]",
+          "type": "multi_value_multi_select",
+          "values": [
+            { "label": "Kubernetes", "value": 9200000001 },
+            { "label": "Terraform", "value": 9200000002 },
+            { "label": "Nomad", "value": 9200000003 }
+          ]
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "Website",
+      "required": false,
+      "fields": [{ "name": "question_9100000004", "type": "input_text", "values": [] }]
+    },
+    {
+      "description": null,
+      "label": "Agreement",
+      "required": true,
+      "fields": [
+        {
+          "name": "question_9100000005",
+          "type": "multi_value_single_select",
+          "values": [{ "label": "I have read the privacy notice.", "value": 9200000010 }]
+        }
+      ]
+    },
+    {
+      "description": null,
+      "label": "A question with no usable field",
+      "required": false,
+      "fields": []
+    },
+    {
+      "description": null,
+      "label": "Desk sensor",
+      "required": false,
+      "fields": [{ "name": "question_9100000006", "type": "input_signature", "values": [] }]
+    }
+  ],
+  "location_questions": [
+    {
+      "description": null,
+      "label": "Longitude",
+      "required": true,
+      "fields": [{ "name": "longitude", "type": "input_hidden", "values": [] }]
+    },
+    {
+      "description": null,
+      "label": "Latitude",
+      "required": true,
+      "fields": [{ "name": "latitude", "type": "input_hidden", "values": [] }]
+    },
+    {
+      "description": null,
+      "label": "Location",
+      "required": true,
+      "fields": [{ "name": "location", "type": "input_text", "values": [] }]
+    }
+  ],
+  "compliance": [
+    {
+      "type": "eeoc",
+      "questions": [
+        {
+          "required": false,
+          "label": "VeteranStatus",
+          "fields": [
+            {
+              "name": "veteran_status",
+              "type": "multi_value_single_select",
+              "values": [
+                { "label": "I don't wish to answer", "value": "3" },
+                { "label": "I identify as one or more of the classifications of a protected veteran", "value": "2" },
+                { "label": "I am not a protected veteran", "value": "1" }
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "&lt;p&gt;We ask this for government reporting.&lt;/p&gt;"
+    },
+    {
+      "type": "eeoc",
+      "questions": [
+        {
+          "required": false,
+          "label": "DisabilityStatus",
+          "fields": [
+            {
+              "name": "disability_status",
+              "type": "multi_value_single_select",
+              "values": [
+                { "label": "Yes, I have a disability (or previously had a disability)", "value": "1" },
+                { "label": "No, I do not have a disability", "value": "2" },
+                { "label": "I do not want to answer", "value": "3" }
+              ]
+            }
+          ]
+        }
+      ],
+      "description": "&lt;p&gt;Voluntary self-identification.&lt;/p&gt;"
+    }
+  ],
+  "demographic_questions": {
+    "header": "Voluntary Self Identification",
+    "description": "<p>Answers are optional and kept apart from your application.</p>",
+    "questions": [
+      {
+        "id": 6100000001,
+        "label": "Gender Identity (optional)",
+        "required": false,
+        "type": "multi_value_single_select",
+        "answer_options": [
+          { "id": 6200000001, "label": "Woman", "free_form": false, "decline_to_answer": false },
+          { "id": 6200000002, "label": "Man", "free_form": false, "decline_to_answer": false },
+          { "id": 6200000003, "label": "Prefer to self-describe", "free_form": true, "decline_to_answer": false },
+          { "id": 6200000004, "label": "I don't wish to answer", "free_form": false, "decline_to_answer": true }
+        ]
+      },
+      {
+        "id": 6100000002,
+        "label": "Race or Ethnicity (optional)",
+        "required": false,
+        "type": "multi_value_multi_select",
+        "answer_options": [
+          { "id": 6200000011, "label": "East Asian", "free_form": false, "decline_to_answer": false },
+          { "id": 6200000012, "label": "White or European", "free_form": false, "decline_to_answer": false },
+          { "id": 6200000013, "label": "I don't wish to answer", "free_form": false, "decline_to_answer": true }
+        ]
+      }
+    ]
+  },
+  "pay_input_ranges": [
+    {
+      "min_cents": 7200000,
+      "max_cents": 9000000,
+      "currency_type": "EUR",
+      "title": "Base salary",
+      "blurb": "<p>Pay depends on level.</p>"
+    }
+  ]
+}

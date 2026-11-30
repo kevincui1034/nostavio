@@ -1,0 +1,392 @@
+demo|now|greenhouse:fernway:4012345|93.51|4|Title match,Remote,Kubernetes
+demo|now|lever:halden:8c1f2a90-halden-be|88.50|4|Title match,Hybrid,Python
+demo|now|greenhouse:northcove:5550120|62.50|3|Hybrid,Seattle,Terraform
+demo|now|ashby:loomstack:a7d3-rust-devtools|64.00|3|Remote,Rust,Tokio
+demo|now|lever:pinecrest:2b9e-sre|ruled Mode
+demo|now|greenhouse:saltmarsh:6100200|86.50|4|Title match,Remote,Kafka
+demo|now|ashby:kestrelpay:f00d-payments-be|83.00|4|Title match,Hybrid,Go
+demo|now|ashby:ombra:c0de-fullstack|62.50|3|Remote,TypeScript,React
+demo|now|greenhouse:glasswing:7300410|91.00|4|Title match,Hybrid,Tacoma
+demo|now|greenhouse:fernway:4012401|89.50|4|Title match,Remote,REST APIs
+demo|now|greenhouse:fernway:4012402|69.00|3|Remote,REST APIs,TypeScript
+demo|now|greenhouse:fernway:4012403|64.50|3|Hybrid,Seattle,REST APIs
+demo|now|greenhouse:fernway:4012404|62.50|3|Remote,REST APIs,Kubernetes
+demo|now|greenhouse:fernway:4012405|65.00|3|Remote,Python,SQL
+demo|now|lever:halden:9a2b-halden-sre|61.00|3|Hybrid,REST APIs,Kubernetes
+demo|now|lever:halden:9a2c-halden-data|58.50|3|Hybrid,Python,SQL
+demo|now|lever:halden:9a2d-halden-intern|ruled Mode
+demo|now|lever:halden:9a2e-halden-staff|86.50|4|Title match,Remote,Go
+demo|now|greenhouse:northcove:5550131|100.00|4|Title match,Hybrid,Seattle
+demo|now|greenhouse:northcove:5550132|63.50|3|Remote,REST APIs,Python
+demo|now|greenhouse:northcove:5550133|ruled Mode
+demo|now|greenhouse:northcove:5550134|94.50|4|Title match,Remote,REST APIs
+demo|now|ashby:loomstack:b81e-platform-eng|98.50|4|Title match,Remote,REST APIs
+demo|now|ashby:loomstack:b81f-staff-rust|62.50|3|Remote,Rust,REST APIs
+demo|now|ashby:loomstack:b820-dev-advocate|ruled Salary
+demo|now|ashby:loomstack:b821-contract-sre|66.00|3|Remote,REST APIs,Kubernetes
+demo|now|lever:pinecrest:3c0a-platform|92.00|4|Title match,Hybrid,REST APIs
+demo|now|lever:pinecrest:3c0b-backend|ruled Mode
+demo|now|lever:pinecrest:3c0c-sre-dup|ruled Mode
+demo|now|lever:pinecrest:3c0d-data|ruled Salary
+demo|now|greenhouse:saltmarsh:6100211|94.50|4|Title match,Remote,REST APIs
+demo|now|greenhouse:saltmarsh:6100212|64.00|3|Hybrid,REST APIs,Go
+demo|now|greenhouse:saltmarsh:6100213|ruled Experience
+demo|now|greenhouse:saltmarsh:6100214|95.50|4|Title match,Remote,REST APIs
+demo|now|ashby:kestrelpay:f00e-platform|93.50|4|Title match,Hybrid,REST APIs
+demo|now|ashby:kestrelpay:f00f-ledger|88.00|4|Title match,Hybrid,REST APIs
+demo|now|ashby:kestrelpay:f010-sre|64.50|3|Remote,REST APIs,Kubernetes
+demo|now|ashby:kestrelpay:f011-mobile|ruled Mode
+demo|now|ashby:ombra:c0df-design-eng|67.50|3|Remote,REST APIs,TypeScript
+demo|now|ashby:ombra:c0e0-backend|95.50|4|Title match,Remote,REST APIs
+demo|now|greenhouse:glasswing:7300421|94.50|4|Title match,Hybrid,Tacoma
+demo|now|greenhouse:glasswing:7300422|89.00|4|Title match,Remote,REST APIs
+demo|now|greenhouse:glasswing:7300423|ruled Salary
+demo|now|greenhouse:glasswing:7300424|50.50|2|Hybrid,Seattle,Kubernetes
+demo|now|greenhouse:glasswing:7300425|62.50|3|Remote,REST APIs,TypeScript
+demo|now|workday:tallowind.wd5.careers:R-10422|97.00|4|Title match,Hybrid,Seattle
+demo|now|avature:careers.brackenridge.example:4471|91.50|4|Title match,Remote,REST APIs
+demo|now|icims:careers-cindervale:2231|91.50|4|Title match,Remote,REST APIs
+demo|now|order|5550131 b81e-platform-eng R-10422 c0e0-backend 6100214 7300421 5550134 6100211 4012345 f00e-platform 3c0a-platform 2231 4471 7300410 4012401 7300422 8c1f2a90-halden-be f00f-ledger 9a2e-halden-staff 6100200 f00d-payments-be 4012402 c0df-design-eng b821-contract-sre 4012405 4012403 f010-sre a7d3-rust-devtools 6100212 5550132 5550120 7300425 b81f-staff-rust 4012404 c0de-fullstack 9a2b-halden-sre 9a2c-halden-data 7300424
+demo|later|greenhouse:fernway:4012345|90.51|4|Title match,Remote,Kubernetes
+demo|later|lever:halden:8c1f2a90-halden-be|85.50|4|Title match,Hybrid,Python
+demo|later|greenhouse:northcove:5550120|59.50|3|Hybrid,Seattle,Terraform
+demo|later|ashby:loomstack:a7d3-rust-devtools|62.50|3|Remote,Rust,Tokio
+demo|later|lever:pinecrest:2b9e-sre|ruled Mode
+demo|later|greenhouse:saltmarsh:6100200|86.50|4|Title match,Remote,Kafka
+demo|later|ashby:kestrelpay:f00d-payments-be|81.50|4|Title match,Hybrid,Go
+demo|later|ashby:ombra:c0de-fullstack|62.50|3|Remote,TypeScript,React
+demo|later|greenhouse:glasswing:7300410|88.00|4|Title match,Hybrid,Tacoma
+demo|later|greenhouse:fernway:4012401|86.50|4|Title match,Remote,REST APIs
+demo|later|greenhouse:fernway:4012402|67.50|3|Remote,REST APIs,TypeScript
+demo|later|greenhouse:fernway:4012403|64.50|3|Hybrid,Seattle,REST APIs
+demo|later|greenhouse:fernway:4012404|62.50|3|Remote,REST APIs,Kubernetes
+demo|later|greenhouse:fernway:4012405|63.50|3|Remote,Python,SQL
+demo|later|lever:halden:9a2b-halden-sre|59.50|3|Hybrid,REST APIs,Kubernetes
+demo|later|lever:halden:9a2c-halden-data|58.50|3|Hybrid,Python,SQL
+demo|later|lever:halden:9a2d-halden-intern|ruled Mode
+demo|later|lever:halden:9a2e-halden-staff|86.50|4|Title match,Remote,Go
+demo|later|greenhouse:northcove:5550131|97.00|4|Title match,Hybrid,Seattle
+demo|later|greenhouse:northcove:5550132|63.50|3|Remote,REST APIs,Python
+demo|later|greenhouse:northcove:5550133|ruled Mode
+demo|later|greenhouse:northcove:5550134|91.50|4|Title match,Remote,REST APIs
+demo|later|ashby:loomstack:b81e-platform-eng|95.50|4|Title match,Remote,REST APIs
+demo|later|ashby:loomstack:b81f-staff-rust|62.50|3|Remote,Rust,REST APIs
+demo|later|ashby:loomstack:b820-dev-advocate|ruled Salary
+demo|later|ashby:loomstack:b821-contract-sre|64.50|3|Remote,REST APIs,Kubernetes
+demo|later|lever:pinecrest:3c0a-platform|90.50|4|Title match,Hybrid,REST APIs
+demo|later|lever:pinecrest:3c0b-backend|ruled Mode
+demo|later|lever:pinecrest:3c0c-sre-dup|ruled Mode
+demo|later|lever:pinecrest:3c0d-data|ruled Salary
+demo|later|greenhouse:saltmarsh:6100211|91.50|4|Title match,Remote,REST APIs
+demo|later|greenhouse:saltmarsh:6100212|62.50|3|Hybrid,REST APIs,Go
+demo|later|greenhouse:saltmarsh:6100213|ruled Experience
+demo|later|greenhouse:saltmarsh:6100214|95.50|4|Title match,Remote,REST APIs
+demo|later|ashby:kestrelpay:f00e-platform|90.50|4|Title match,Hybrid,REST APIs
+demo|later|ashby:kestrelpay:f00f-ledger|86.50|4|Title match,Hybrid,REST APIs
+demo|later|ashby:kestrelpay:f010-sre|64.50|3|Remote,REST APIs,Kubernetes
+demo|later|ashby:kestrelpay:f011-mobile|ruled Mode
+demo|later|ashby:ombra:c0df-design-eng|67.50|3|Remote,REST APIs,TypeScript
+demo|later|ashby:ombra:c0e0-backend|95.50|4|Title match,Remote,REST APIs
+demo|later|greenhouse:glasswing:7300421|91.50|4|Title match,Hybrid,Tacoma
+demo|later|greenhouse:glasswing:7300422|87.50|4|Title match,Remote,REST APIs
+demo|later|greenhouse:glasswing:7300423|ruled Salary
+demo|later|greenhouse:glasswing:7300424|50.50|2|Hybrid,Seattle,Kubernetes
+demo|later|greenhouse:glasswing:7300425|59.50|3|Remote,REST APIs,TypeScript
+demo|later|workday:tallowind.wd5.careers:R-10422|95.50|4|Title match,Hybrid,Seattle
+demo|later|avature:careers.brackenridge.example:4471|91.50|4|Title match,Remote,REST APIs
+demo|later|icims:careers-cindervale:2231|91.50|4|Title match,Remote,REST APIs
+demo|later|order|5550131 b81e-platform-eng R-10422 c0e0-backend 6100214 7300421 5550134 6100211 2231 4471 4012345 f00e-platform 3c0a-platform 7300410 7300422 4012401 f00f-ledger 9a2e-halden-staff 6100200 8c1f2a90-halden-be f00d-payments-be 4012402 c0df-design-eng b821-contract-sre 4012403 f010-sre 4012405 5550132 a7d3-rust-devtools 6100212 b81f-staff-rust 4012404 c0de-fullstack 5550120 7300425 9a2b-halden-sre 9a2c-halden-data 7300424
+designer|now|greenhouse:fernway:4012345|40.00|2|Remote,Posted today
+designer|now|lever:halden:8c1f2a90-halden-be|28.50|1|Hybrid
+designer|now|greenhouse:northcove:5550120|28.50|1|Hybrid
+designer|now|ashby:loomstack:a7d3-rust-devtools|37.00|2|Remote
+designer|now|lever:pinecrest:2b9e-sre|ruled Mode
+designer|now|greenhouse:saltmarsh:6100200|35.50|2|Remote
+designer|now|ashby:kestrelpay:f00d-payments-be|27.00|1|Hybrid
+designer|now|ashby:ombra:c0de-fullstack|35.50|2|Remote
+designer|now|greenhouse:glasswing:7300410|30.00|1|Hybrid,Posted today
+designer|now|greenhouse:fernway:4012401|38.50|2|Remote
+designer|now|greenhouse:fernway:4012402|37.00|2|Remote
+designer|now|greenhouse:fernway:4012403|25.50|1|Hybrid
+designer|now|greenhouse:fernway:4012404|35.50|2|Remote
+designer|now|greenhouse:fernway:4012405|37.00|2|Remote
+designer|now|lever:halden:9a2b-halden-sre|27.00|1|Hybrid
+designer|now|lever:halden:9a2c-halden-data|25.50|1|Hybrid
+designer|now|lever:halden:9a2d-halden-intern|ruled Mode
+designer|now|lever:halden:9a2e-halden-staff|35.50|2|Remote
+designer|now|greenhouse:northcove:5550131|30.00|1|Hybrid,Posted today
+designer|now|greenhouse:northcove:5550132|35.50|2|Remote
+designer|now|greenhouse:northcove:5550133|ruled Mode
+designer|now|greenhouse:northcove:5550134|38.50|2|Remote
+designer|now|ashby:loomstack:b81e-platform-eng|38.50|2|Remote
+designer|now|ashby:loomstack:b81f-staff-rust|35.50|2|Remote
+designer|now|ashby:loomstack:b820-dev-advocate|35.50|2|Remote
+designer|now|ashby:loomstack:b821-contract-sre|37.00|2|Remote
+designer|now|lever:pinecrest:3c0a-platform|27.00|1|Hybrid
+designer|now|lever:pinecrest:3c0b-backend|ruled Mode
+designer|now|lever:pinecrest:3c0c-sre-dup|ruled Mode
+designer|now|lever:pinecrest:3c0d-data|25.50|1|Hybrid
+designer|now|greenhouse:saltmarsh:6100211|38.50|2|Remote
+designer|now|greenhouse:saltmarsh:6100212|27.00|1|Hybrid
+designer|now|greenhouse:saltmarsh:6100213|35.50|2|Remote
+designer|now|greenhouse:saltmarsh:6100214|35.50|2|Remote
+designer|now|ashby:kestrelpay:f00e-platform|28.50|1|Hybrid
+designer|now|ashby:kestrelpay:f00f-ledger|27.00|1|Hybrid
+designer|now|ashby:kestrelpay:f010-sre|35.50|2|Remote
+designer|now|ashby:kestrelpay:f011-mobile|ruled Mode
+designer|now|ashby:ombra:c0df-design-eng|61.50|3|Close title,Remote,Design systems
+designer|now|ashby:ombra:c0e0-backend|35.50|2|Remote
+designer|now|greenhouse:glasswing:7300421|28.50|1|Hybrid
+designer|now|greenhouse:glasswing:7300422|37.00|2|Remote
+designer|now|greenhouse:glasswing:7300423|30.00|1|Hybrid,Posted today
+designer|now|greenhouse:glasswing:7300424|25.50|1|Hybrid
+designer|now|greenhouse:glasswing:7300425|38.50|2|Remote
+designer|now|workday:tallowind.wd5.careers:R-10422|27.00|1|Hybrid
+designer|now|avature:careers.brackenridge.example:4471|35.50|2|Remote
+designer|now|icims:careers-cindervale:2231|35.50|2|Remote
+designer|now|order|c0df-design-eng 4012345 5550134 6100211 b81e-platform-eng 4012401 7300425 4012405 7300422 a7d3-rust-devtools 4012402 b821-contract-sre 9a2e-halden-staff b81f-staff-rust 4012404 f010-sre 6100200 b820-dev-advocate 6100213 c0de-fullstack 2231 c0e0-backend 5550132 6100214 4471 7300410 7300423 5550131 7300421 5550120 8c1f2a90-halden-be f00e-platform 3c0a-platform f00d-payments-be 9a2b-halden-sre f00f-ledger R-10422 6100212 4012403 7300424 3c0d-data 9a2c-halden-data
+designer|later|greenhouse:fernway:4012345|37.00|2|Remote
+designer|later|lever:halden:8c1f2a90-halden-be|25.50|1|Hybrid
+designer|later|greenhouse:northcove:5550120|25.50|1|Hybrid
+designer|later|ashby:loomstack:a7d3-rust-devtools|35.50|2|Remote
+designer|later|lever:pinecrest:2b9e-sre|ruled Mode
+designer|later|greenhouse:saltmarsh:6100200|35.50|2|Remote
+designer|later|ashby:kestrelpay:f00d-payments-be|25.50|1|Hybrid
+designer|later|ashby:ombra:c0de-fullstack|35.50|2|Remote
+designer|later|greenhouse:glasswing:7300410|27.00|1|Hybrid
+designer|later|greenhouse:fernway:4012401|35.50|2|Remote
+designer|later|greenhouse:fernway:4012402|35.50|2|Remote
+designer|later|greenhouse:fernway:4012403|25.50|1|Hybrid
+designer|later|greenhouse:fernway:4012404|35.50|2|Remote
+designer|later|greenhouse:fernway:4012405|35.50|2|Remote
+designer|later|lever:halden:9a2b-halden-sre|25.50|1|Hybrid
+designer|later|lever:halden:9a2c-halden-data|25.50|1|Hybrid
+designer|later|lever:halden:9a2d-halden-intern|ruled Mode
+designer|later|lever:halden:9a2e-halden-staff|35.50|2|Remote
+designer|later|greenhouse:northcove:5550131|27.00|1|Hybrid
+designer|later|greenhouse:northcove:5550132|35.50|2|Remote
+designer|later|greenhouse:northcove:5550133|ruled Mode
+designer|later|greenhouse:northcove:5550134|35.50|2|Remote
+designer|later|ashby:loomstack:b81e-platform-eng|35.50|2|Remote
+designer|later|ashby:loomstack:b81f-staff-rust|35.50|2|Remote
+designer|later|ashby:loomstack:b820-dev-advocate|35.50|2|Remote
+designer|later|ashby:loomstack:b821-contract-sre|35.50|2|Remote
+designer|later|lever:pinecrest:3c0a-platform|25.50|1|Hybrid
+designer|later|lever:pinecrest:3c0b-backend|ruled Mode
+designer|later|lever:pinecrest:3c0c-sre-dup|ruled Mode
+designer|later|lever:pinecrest:3c0d-data|25.50|1|Hybrid
+designer|later|greenhouse:saltmarsh:6100211|35.50|2|Remote
+designer|later|greenhouse:saltmarsh:6100212|25.50|1|Hybrid
+designer|later|greenhouse:saltmarsh:6100213|35.50|2|Remote
+designer|later|greenhouse:saltmarsh:6100214|35.50|2|Remote
+designer|later|ashby:kestrelpay:f00e-platform|25.50|1|Hybrid
+designer|later|ashby:kestrelpay:f00f-ledger|25.50|1|Hybrid
+designer|later|ashby:kestrelpay:f010-sre|35.50|2|Remote
+designer|later|ashby:kestrelpay:f011-mobile|ruled Mode
+designer|later|ashby:ombra:c0df-design-eng|61.50|3|Close title,Remote,Design systems
+designer|later|ashby:ombra:c0e0-backend|35.50|2|Remote
+designer|later|greenhouse:glasswing:7300421|25.50|1|Hybrid
+designer|later|greenhouse:glasswing:7300422|35.50|2|Remote
+designer|later|greenhouse:glasswing:7300423|27.00|1|Hybrid
+designer|later|greenhouse:glasswing:7300424|25.50|1|Hybrid
+designer|later|greenhouse:glasswing:7300425|35.50|2|Remote
+designer|later|workday:tallowind.wd5.careers:R-10422|25.50|1|Hybrid
+designer|later|avature:careers.brackenridge.example:4471|35.50|2|Remote
+designer|later|icims:careers-cindervale:2231|35.50|2|Remote
+designer|later|order|c0df-design-eng 4012345 5550134 6100211 b81e-platform-eng 4012401 7300425 4012405 7300422 a7d3-rust-devtools 4012402 b821-contract-sre 9a2e-halden-staff b81f-staff-rust 4012404 f010-sre 6100200 b820-dev-advocate 6100213 c0de-fullstack 2231 c0e0-backend 5550132 6100214 4471 7300410 7300423 5550131 7300421 5550120 8c1f2a90-halden-be f00e-platform 3c0a-platform f00d-payments-be 9a2b-halden-sre f00f-ledger R-10422 6100212 4012403 7300424 3c0d-data 9a2c-halden-data
+strict|now|greenhouse:fernway:4012345|64.91|3|Close title,Kubernetes,AWS
+strict|now|lever:halden:8c1f2a90-halden-be|83.50|4|Title match,Berlin,Go
+strict|now|greenhouse:northcove:5550120|62.50|3|Close title,AWS,Kubernetes
+strict|now|ashby:loomstack:a7d3-rust-devtools|57.67|3|Close title,Rust
+strict|now|lever:pinecrest:2b9e-sre|57.17|3|Close title,Kubernetes,Go
+strict|now|greenhouse:saltmarsh:6100200|64.50|3|Close title,Kafka,PostgreSQL
+strict|now|ashby:kestrelpay:f00d-payments-be|78.33|4|Title match,Go,PostgreSQL
+strict|now|ashby:ombra:c0de-fullstack|49.50|2|Close title
+strict|now|greenhouse:glasswing:7300410|70.00|3|Close title,Kubernetes,Go
+strict|now|greenhouse:fernway:4012401|73.83|3|Title match,Kubernetes,AWS
+strict|now|greenhouse:fernway:4012402|51.00|2|Close title
+strict|now|greenhouse:fernway:4012403|55.50|3|Close title,Kubernetes,Go
+strict|now|greenhouse:fernway:4012404|45.50|2|Kubernetes
+strict|now|greenhouse:fernway:4012405|57.00|3|Close title,PostgreSQL,Kafka
+strict|now|lever:halden:9a2b-halden-sre|62.00|3|Close title,Berlin,Kubernetes
+strict|now|lever:halden:9a2c-halden-data|60.50|3|Close title,Berlin,PostgreSQL
+strict|now|lever:halden:9a2d-halden-intern|43.50|2|Berlin,Go
+strict|now|lever:halden:9a2e-halden-staff|72.50|3|Title match,Go,PostgreSQL
+strict|now|greenhouse:northcove:5550131|67.33|3|Close title,Kubernetes,AWS
+strict|now|greenhouse:northcove:5550132|55.50|3|Close title,PostgreSQL,Kafka
+strict|now|greenhouse:northcove:5550133|62.00|3|Close title,AWS,Go
+strict|now|greenhouse:northcove:5550134|ruled Salary
+strict|now|ashby:loomstack:b81e-platform-eng|65.83|3|Close title,Kubernetes,AWS
+strict|now|ashby:loomstack:b81f-staff-rust|67.50|3|Title match,Rust
+strict|now|ashby:loomstack:b820-dev-advocate|ruled Salary
+strict|now|ashby:loomstack:b821-contract-sre|57.00|3|Close title,Kubernetes,Go
+strict|now|lever:pinecrest:3c0a-platform|64.33|3|Close title,Kubernetes,AWS
+strict|now|lever:pinecrest:3c0b-backend|ruled Salary
+strict|now|lever:pinecrest:3c0c-sre-dup|55.50|3|Close title,Kubernetes,Go
+strict|now|lever:pinecrest:3c0d-data|ruled Salary
+strict|now|greenhouse:saltmarsh:6100211|65.83|3|Close title,Kubernetes,AWS
+strict|now|greenhouse:saltmarsh:6100212|ruled Salary
+strict|now|greenhouse:saltmarsh:6100213|55.50|3|Close title,PostgreSQL,Kafka
+strict|now|greenhouse:saltmarsh:6100214|76.50|4|Title match,Go,PostgreSQL
+strict|now|ashby:kestrelpay:f00e-platform|65.83|3|Close title,Kubernetes,AWS
+strict|now|ashby:kestrelpay:f00f-ledger|74.00|3|Title match,Go,PostgreSQL
+strict|now|ashby:kestrelpay:f010-sre|55.50|3|Close title,Kubernetes,Go
+strict|now|ashby:kestrelpay:f011-mobile|49.50|2|Close title
+strict|now|ashby:ombra:c0df-design-eng|49.50|2|Close title
+strict|now|ashby:ombra:c0e0-backend|76.50|4|Title match,Go,PostgreSQL
+strict|now|greenhouse:glasswing:7300421|75.50|4|Title match,Go,PostgreSQL
+strict|now|greenhouse:glasswing:7300422|57.00|3|Close title,PostgreSQL,Kafka
+strict|now|greenhouse:glasswing:7300423|ruled Salary
+strict|now|greenhouse:glasswing:7300424|45.50|2|Kubernetes
+strict|now|greenhouse:glasswing:7300425|52.50|2|Close title
+strict|now|workday:tallowind.wd5.careers:R-10422|64.33|3|Close title,Kubernetes,AWS
+strict|now|avature:careers.brackenridge.example:4471|72.50|3|Title match,Go,PostgreSQL
+strict|now|icims:careers-cindervale:2231|72.50|3|Title match,Go,PostgreSQL
+strict|now|order|8c1f2a90-halden-be f00d-payments-be c0e0-backend 6100214 7300421 f00f-ledger 4012401 9a2e-halden-staff 2231 4471 7300410 b81f-staff-rust 5550131 6100211 b81e-platform-eng f00e-platform 4012345 6100200 3c0a-platform R-10422 5550120 9a2b-halden-sre 5550133 9a2c-halden-data a7d3-rust-devtools 2b9e-sre 4012405 7300422 b821-contract-sre 4012403 f010-sre 6100213 5550132 7300425 4012402 f011-mobile c0de-fullstack c0df-design-eng 4012404 7300424 9a2d-halden-intern
+strict|later|greenhouse:fernway:4012345|61.91|3|Close title,Kubernetes,AWS
+strict|later|lever:halden:8c1f2a90-halden-be|80.50|4|Title match,Berlin,Go
+strict|later|greenhouse:northcove:5550120|59.50|3|Close title,AWS,Kubernetes
+strict|later|ashby:loomstack:a7d3-rust-devtools|56.17|3|Close title,Rust
+strict|later|lever:pinecrest:2b9e-sre|57.17|3|Close title,Kubernetes,Go
+strict|later|greenhouse:saltmarsh:6100200|64.50|3|Close title,Kafka,PostgreSQL
+strict|later|ashby:kestrelpay:f00d-payments-be|76.83|4|Title match,Go,PostgreSQL
+strict|later|ashby:ombra:c0de-fullstack|49.50|2|Close title
+strict|later|greenhouse:glasswing:7300410|67.00|3|Close title,Kubernetes,Go
+strict|later|greenhouse:fernway:4012401|70.83|3|Title match,Kubernetes,AWS
+strict|later|greenhouse:fernway:4012402|49.50|2|Close title
+strict|later|greenhouse:fernway:4012403|55.50|3|Close title,Kubernetes,Go
+strict|later|greenhouse:fernway:4012404|45.50|2|Kubernetes
+strict|later|greenhouse:fernway:4012405|55.50|3|Close title,PostgreSQL,Kafka
+strict|later|lever:halden:9a2b-halden-sre|60.50|3|Close title,Berlin,Kubernetes
+strict|later|lever:halden:9a2c-halden-data|60.50|3|Close title,Berlin,PostgreSQL
+strict|later|lever:halden:9a2d-halden-intern|40.50|2|Berlin,Go
+strict|later|lever:halden:9a2e-halden-staff|72.50|3|Title match,Go,PostgreSQL
+strict|later|greenhouse:northcove:5550131|64.33|3|Close title,Kubernetes,AWS
+strict|later|greenhouse:northcove:5550132|55.50|3|Close title,PostgreSQL,Kafka
+strict|later|greenhouse:northcove:5550133|60.50|3|Close title,AWS,Go
+strict|later|greenhouse:northcove:5550134|ruled Salary
+strict|later|ashby:loomstack:b81e-platform-eng|62.83|3|Close title,Kubernetes,AWS
+strict|later|ashby:loomstack:b81f-staff-rust|67.50|3|Title match,Rust
+strict|later|ashby:loomstack:b820-dev-advocate|ruled Salary
+strict|later|ashby:loomstack:b821-contract-sre|55.50|3|Close title,Kubernetes,Go
+strict|later|lever:pinecrest:3c0a-platform|62.83|3|Close title,Kubernetes,AWS
+strict|later|lever:pinecrest:3c0b-backend|ruled Salary
+strict|later|lever:pinecrest:3c0c-sre-dup|55.50|3|Close title,Kubernetes,Go
+strict|later|lever:pinecrest:3c0d-data|ruled Salary
+strict|later|greenhouse:saltmarsh:6100211|62.83|3|Close title,Kubernetes,AWS
+strict|later|greenhouse:saltmarsh:6100212|ruled Salary
+strict|later|greenhouse:saltmarsh:6100213|55.50|3|Close title,PostgreSQL,Kafka
+strict|later|greenhouse:saltmarsh:6100214|76.50|4|Title match,Go,PostgreSQL
+strict|later|ashby:kestrelpay:f00e-platform|62.83|3|Close title,Kubernetes,AWS
+strict|later|ashby:kestrelpay:f00f-ledger|72.50|3|Title match,Go,PostgreSQL
+strict|later|ashby:kestrelpay:f010-sre|55.50|3|Close title,Kubernetes,Go
+strict|later|ashby:kestrelpay:f011-mobile|49.50|2|Close title
+strict|later|ashby:ombra:c0df-design-eng|49.50|2|Close title
+strict|later|ashby:ombra:c0e0-backend|76.50|4|Title match,Go,PostgreSQL
+strict|later|greenhouse:glasswing:7300421|72.50|3|Title match,Go,PostgreSQL
+strict|later|greenhouse:glasswing:7300422|55.50|3|Close title,PostgreSQL,Kafka
+strict|later|greenhouse:glasswing:7300423|ruled Salary
+strict|later|greenhouse:glasswing:7300424|45.50|2|Kubernetes
+strict|later|greenhouse:glasswing:7300425|49.50|2|Close title
+strict|later|workday:tallowind.wd5.careers:R-10422|62.83|3|Close title,Kubernetes,AWS
+strict|later|avature:careers.brackenridge.example:4471|72.50|3|Title match,Go,PostgreSQL
+strict|later|icims:careers-cindervale:2231|72.50|3|Title match,Go,PostgreSQL
+strict|later|order|8c1f2a90-halden-be f00d-payments-be c0e0-backend 6100214 7300421 f00f-ledger 9a2e-halden-staff 2231 4471 4012401 b81f-staff-rust 7300410 6100200 5550131 6100211 b81e-platform-eng f00e-platform 3c0a-platform R-10422 4012345 9a2b-halden-sre 5550133 9a2c-halden-data 5550120 2b9e-sre a7d3-rust-devtools 4012405 7300422 b821-contract-sre 4012403 f010-sre 6100213 5550132 7300425 4012402 f011-mobile c0de-fullstack c0df-design-eng 4012404 7300424 9a2d-halden-intern
+onsite|now|greenhouse:fernway:4012345|ruled Mode
+onsite|now|lever:halden:8c1f2a90-halden-be|ruled Mode
+onsite|now|greenhouse:northcove:5550120|ruled Mode
+onsite|now|ashby:loomstack:a7d3-rust-devtools|ruled Mode
+onsite|now|lever:pinecrest:2b9e-sre|45.17|2|On-site,Kubernetes,Go
+onsite|now|greenhouse:saltmarsh:6100200|ruled Mode
+onsite|now|ashby:kestrelpay:f00d-payments-be|ruled Mode
+onsite|now|ashby:ombra:c0de-fullstack|ruled Mode
+onsite|now|greenhouse:glasswing:7300410|ruled Mode
+onsite|now|greenhouse:fernway:4012401|ruled Mode
+onsite|now|greenhouse:fernway:4012402|ruled Mode
+onsite|now|greenhouse:fernway:4012403|ruled Mode
+onsite|now|greenhouse:fernway:4012404|ruled Mode
+onsite|now|greenhouse:fernway:4012405|ruled Mode
+onsite|now|lever:halden:9a2b-halden-sre|ruled Mode
+onsite|now|lever:halden:9a2c-halden-data|ruled Mode
+onsite|now|lever:halden:9a2d-halden-intern|38.50|2|On-site,Go
+onsite|now|lever:halden:9a2e-halden-staff|ruled Mode
+onsite|now|greenhouse:northcove:5550131|ruled Mode
+onsite|now|greenhouse:northcove:5550132|ruled Mode
+onsite|now|greenhouse:northcove:5550133|60.00|3|On-site,Seattle,AWS
+onsite|now|greenhouse:northcove:5550134|ruled Mode
+onsite|now|ashby:loomstack:b81e-platform-eng|ruled Mode
+onsite|now|ashby:loomstack:b81f-staff-rust|ruled Mode
+onsite|now|ashby:loomstack:b820-dev-advocate|ruled Mode
+onsite|now|ashby:loomstack:b821-contract-sre|ruled Mode
+onsite|now|lever:pinecrest:3c0a-platform|ruled Mode
+onsite|now|lever:pinecrest:3c0b-backend|48.50|2|On-site,Go,PostgreSQL
+onsite|now|lever:pinecrest:3c0c-sre-dup|43.50|2|On-site,Kubernetes,Go
+onsite|now|lever:pinecrest:3c0d-data|ruled Mode
+onsite|now|greenhouse:saltmarsh:6100211|ruled Mode
+onsite|now|greenhouse:saltmarsh:6100212|ruled Mode
+onsite|now|greenhouse:saltmarsh:6100213|ruled Mode
+onsite|now|greenhouse:saltmarsh:6100214|ruled Mode
+onsite|now|ashby:kestrelpay:f00e-platform|ruled Mode
+onsite|now|ashby:kestrelpay:f00f-ledger|ruled Mode
+onsite|now|ashby:kestrelpay:f010-sre|ruled Mode
+onsite|now|ashby:kestrelpay:f011-mobile|37.50|2|On-site
+onsite|now|ashby:ombra:c0df-design-eng|ruled Mode
+onsite|now|ashby:ombra:c0e0-backend|ruled Mode
+onsite|now|greenhouse:glasswing:7300421|ruled Mode
+onsite|now|greenhouse:glasswing:7300422|ruled Mode
+onsite|now|greenhouse:glasswing:7300423|ruled Mode
+onsite|now|greenhouse:glasswing:7300424|ruled Mode
+onsite|now|greenhouse:glasswing:7300425|ruled Mode
+onsite|now|workday:tallowind.wd5.careers:R-10422|ruled Mode
+onsite|now|avature:careers.brackenridge.example:4471|ruled Mode
+onsite|now|icims:careers-cindervale:2231|ruled Mode
+onsite|now|order|5550133 3c0b-backend 2b9e-sre 9a2d-halden-intern f011-mobile
+onsite|later|greenhouse:fernway:4012345|ruled Mode
+onsite|later|lever:halden:8c1f2a90-halden-be|ruled Mode
+onsite|later|greenhouse:northcove:5550120|ruled Mode
+onsite|later|ashby:loomstack:a7d3-rust-devtools|ruled Mode
+onsite|later|lever:pinecrest:2b9e-sre|45.17|2|On-site,Kubernetes,Go
+onsite|later|greenhouse:saltmarsh:6100200|ruled Mode
+onsite|later|ashby:kestrelpay:f00d-payments-be|ruled Mode
+onsite|later|ashby:ombra:c0de-fullstack|ruled Mode
+onsite|later|greenhouse:glasswing:7300410|ruled Mode
+onsite|later|greenhouse:fernway:4012401|ruled Mode
+onsite|later|greenhouse:fernway:4012402|ruled Mode
+onsite|later|greenhouse:fernway:4012403|ruled Mode
+onsite|later|greenhouse:fernway:4012404|ruled Mode
+onsite|later|greenhouse:fernway:4012405|ruled Mode
+onsite|later|lever:halden:9a2b-halden-sre|ruled Mode
+onsite|later|lever:halden:9a2c-halden-data|ruled Mode
+onsite|later|lever:halden:9a2d-halden-intern|35.50|2|On-site,Go
+onsite|later|lever:halden:9a2e-halden-staff|ruled Mode
+onsite|later|greenhouse:northcove:5550131|ruled Mode
+onsite|later|greenhouse:northcove:5550132|ruled Mode
+onsite|later|greenhouse:northcove:5550133|58.50|3|On-site,Seattle,AWS
+onsite|later|greenhouse:northcove:5550134|ruled Mode
+onsite|later|ashby:loomstack:b81e-platform-eng|ruled Mode
+onsite|later|ashby:loomstack:b81f-staff-rust|ruled Mode
+onsite|later|ashby:loomstack:b820-dev-advocate|ruled Mode
+onsite|later|ashby:loomstack:b821-contract-sre|ruled Mode
+onsite|later|lever:pinecrest:3c0a-platform|ruled Mode
+onsite|later|lever:pinecrest:3c0b-backend|48.50|2|On-site,Go,PostgreSQL
+onsite|later|lever:pinecrest:3c0c-sre-dup|43.50|2|On-site,Kubernetes,Go
+onsite|later|lever:pinecrest:3c0d-data|ruled Mode
+onsite|later|greenhouse:saltmarsh:6100211|ruled Mode
+onsite|later|greenhouse:saltmarsh:6100212|ruled Mode
+onsite|later|greenhouse:saltmarsh:6100213|ruled Mode
+onsite|later|greenhouse:saltmarsh:6100214|ruled Mode
+onsite|later|ashby:kestrelpay:f00e-platform|ruled Mode
+onsite|later|ashby:kestrelpay:f00f-ledger|ruled Mode
+onsite|later|ashby:kestrelpay:f010-sre|ruled Mode
+onsite|later|ashby:kestrelpay:f011-mobile|37.50|2|On-site
+onsite|later|ashby:ombra:c0df-design-eng|ruled Mode
+onsite|later|ashby:ombra:c0e0-backend|ruled Mode
+onsite|later|greenhouse:glasswing:7300421|ruled Mode
+onsite|later|greenhouse:glasswing:7300422|ruled Mode
+onsite|later|greenhouse:glasswing:7300423|ruled Mode
+onsite|later|greenhouse:glasswing:7300424|ruled Mode
+onsite|later|greenhouse:glasswing:7300425|ruled Mode
+onsite|later|workday:tallowind.wd5.careers:R-10422|ruled Mode
+onsite|later|avature:careers.brackenridge.example:4471|ruled Mode
+onsite|later|icims:careers-cindervale:2231|ruled Mode
+onsite|later|order|5550133 3c0b-backend 2b9e-sre f011-mobile 9a2d-halden-intern

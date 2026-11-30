@@ -1,0 +1,29 @@
+{
+  "card": {
+    "commits": null,
+    "files": 3,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "Jupyter Notebook"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 15,
+    "manifests": [],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "Jupyter"
+    ],
+    "yourShare": null
+  },
+  "name": "Notebooks Tide Model",
+  "skills": [
+    "Jupyter"
+  ],
+  "summary": ""
+}

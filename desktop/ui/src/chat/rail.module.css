@@ -1,0 +1,554 @@
+/* The chat rail: the Jobs rail's frame, the dock's ink-pill search, manifest-style rows. */
+
+.rail {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(251, 250, 245, 0.62), rgba(251, 250, 245, 0.42));
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex: none;
+  padding: 18px 20px 4px 16px;
+}
+
+.count {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+/* ---------------- Search: the Jobs page's ink pill ---------------- */
+
+.searchRow {
+  flex: none;
+  padding: 12px 16px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 4px 6px 4px 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  box-shadow: 0 18px 36px -20px rgba(21, 45, 59, 0.7);
+}
+
+.pill:has(.input:focus-visible) {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.lens {
+  flex: none;
+  color: rgba(247, 245, 238, 0.7);
+}
+
+.input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  caret-color: var(--citron);
+  appearance: none;
+}
+
+.input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.input::placeholder {
+  color: rgba(247, 245, 238, 0.62);
+  opacity: 1;
+}
+
+.slash {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-right: 2px;
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--line-on-ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(247, 245, 238, 0.7);
+}
+
+.clearText {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: var(--ivory);
+  transition: transform 300ms var(--ease-out);
+}
+
+.clearText:hover,
+.clearText:focus-visible {
+  transform: rotate(90deg);
+}
+
+/* ---------------- The list ---------------- */
+
+.list {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 45, 59, 0.2) transparent;
+}
+
+.rows {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 8px 8px 14px;
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  border-radius: 14px;
+  transition:
+    background-color 220ms var(--ease-out),
+    box-shadow 220ms var(--ease-out);
+}
+
+/* The open chat's needle, as the Jobs list draws it. */
+.row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--cobalt);
+  transform: scaleY(0);
+  transition: transform 420ms var(--ease-out);
+}
+
+@media (hover: hover) {
+  .row:hover {
+    background: rgba(251, 250, 245, 0.6);
+  }
+}
+
+.row[data-open] {
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+
+.row[data-open]::before {
+  transform: scaleY(1);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "title end"
+    "sub end";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 3px;
+  min-height: 64px;
+  padding: 10px 14px 10px 15px;
+  border-radius: 14px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.main:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--cobalt);
+}
+
+.title {
+  grid-area: title;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+}
+
+.sub {
+  grid-area: sub;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.agent {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.folder {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+
+.end {
+  grid-area: end;
+  display: grid;
+  justify-items: end;
+  align-content: center;
+  gap: 6px;
+  transition: opacity 160ms ease;
+}
+
+.age {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+/* A turn runs: the status chip's cobalt dot, its pulse on the ambient clock. */
+.dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  margin-right: 3px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+.dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cobalt);
+  animation: ambientChatDot 1.8s var(--ease-out) infinite;
+}
+
+@keyframes ambientChatDot {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot::after {
+    animation-play-state: paused;
+  }
+}
+
+.needs,
+.locked {
+  display: inline-flex;
+  align-items: center;
+  height: 1.3rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.needs {
+  background: var(--citron);
+  box-shadow: inset 0 0 0 1px rgba(21, 45, 59, 0.2);
+}
+
+.locked {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink-soft);
+}
+
+/* Rename and remove: on hover or keyboard focus, over the row's end. */
+.actions {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(4px, -50%);
+  transition:
+    opacity 160ms ease,
+    transform 220ms var(--ease-out);
+}
+
+.row:hover .actions,
+.row:focus-within .actions {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(0, -50%);
+}
+
+.row:hover .end,
+.row:focus-within .end {
+  opacity: 0;
+}
+
+.act {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+}
+
+.act:hover,
+.act:focus-visible {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+/* Rename in place */
+.rename {
+  display: grid;
+  gap: 4px;
+  min-height: 64px;
+  align-content: center;
+  padding: 8px 12px 8px 12px;
+}
+
+.renameInput {
+  min-width: 0;
+  height: 32px;
+  padding: 0 0.6rem;
+  border: 0;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1.5px var(--cobalt);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+  outline: none;
+}
+
+.renameHint {
+  padding-left: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+/* Remove, asked once */
+.asking {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.ask {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px 12px 15px;
+}
+
+.askWord {
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.askNote {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.askButtons {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 2px;
+}
+
+.askYes,
+.askNo {
+  min-height: 32px;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.askYes {
+  border: 0;
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.askNo {
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+}
+
+/* ---------------- States ---------------- */
+
+.state {
+  display: grid;
+  justify-items: start;
+  gap: 0.45rem;
+  padding: 1.5rem 20px;
+}
+
+.stateWord {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.stateLine {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.stateButton {
+  min-height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.4em;
+}
+
+/* ---------------- Fold to a strip ---------------- */
+
+.fold {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  color: var(--ink-soft);
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.fold:hover {
+  background: rgba(21, 45, 59, 0.06);
+  color: var(--ink);
+}
+
+.fold:focus-visible,
+.stripNew:focus-visible,
+.stripNeeds:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.head .fold {
+  margin-right: -10px;
+}
+
+.strip {
+  align-items: center;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.stripNew {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ivory);
+  box-shadow: 0 12px 24px -14px rgba(21, 45, 59, 0.7);
+  transition: transform 400ms var(--ease-out);
+}
+
+.stripNew:hover {
+  transform: rotate(90deg);
+}
+
+
+.stripNeeds {
+  margin-top: 6px;
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--citron);
+  box-shadow: inset 0 0 0 1px rgba(21, 45, 59, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  color: var(--ink);
+}

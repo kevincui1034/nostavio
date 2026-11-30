@@ -1,0 +1,44 @@
+{
+  "card": {
+    "commits": null,
+    "files": 5,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "Go"
+      },
+      {
+        "files": 1,
+        "language": "Protocol Buffers"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 14,
+    "manifests": [
+      "go.mod"
+    ],
+    "readmeLine": "Book berths and check harbour fees from the terminal.",
+    "readmeTitle": "harbor-cli",
+    "remote": null,
+    "stack": [
+      "PostgreSQL",
+      "gRPC",
+      "Prometheus",
+      "Redis",
+      "Protocol Buffers"
+    ],
+    "yourShare": null
+  },
+  "name": "harbor-cli",
+  "skills": [
+    "PostgreSQL",
+    "gRPC",
+    "Prometheus",
+    "Redis",
+    "Protocol Buffers",
+    "Go"
+  ],
+  "summary": "Book berths and check harbour fees from the terminal."
+}

@@ -1,0 +1,10 @@
+# pinned for production
+-r requirements-base.txt
+--index-url https://pypi.example.org/simple
+Flask==3.1.0 \
+    --hash=sha256:0000000000000000000000000000000000000000000000000000000000000000
+redis>=5 ; sys_platform != "win32"
+boto3[crt]~=1.35  # aws
+-e git+https://git.example.org/gull/wingtips.git#egg=wingtips
+https://files.example.org/fictional_wheel-1.0-py3-none-any.whl
+./local/shim

@@ -1,0 +1,65 @@
+/* FORM: one row per question with its state tag. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.row[data-state="needsYou"] {
+  box-shadow: inset 3px 0 0 var(--citron);
+  padding-left: 0.75rem;
+}
+
+.label {
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.required {
+  margin-left: 0.2rem;
+  color: var(--ink-soft);
+}
+
+.tags {
+  display: inline-flex;
+  gap: 0.35rem;
+}
+
+.unknown {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.4rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 14px;
+}
+
+.unknownWord {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.unknownLine {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}

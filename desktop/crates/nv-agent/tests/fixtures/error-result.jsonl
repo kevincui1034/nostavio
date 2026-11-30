@@ -1,0 +1,2 @@
+{"type":"system","subtype":"init","session_id":"5d1f0c1e-0000-4000-8000-000000000201","tools":[],"mcp_servers":[],"model":"claude-haiku-5-5"}
+{"type":"result","subtype":"error_during_execution","is_error":true,"num_turns":0,"duration_ms":40,"errors":["Not logged in. Please run /login"],"total_cost_usd":0,"usage":{"input_tokens":0,"output_tokens":0,"cache_read_input_tokens":0,"cache_creation_input_tokens":0},"permission_denials":[]}

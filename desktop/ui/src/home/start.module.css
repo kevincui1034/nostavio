@@ -1,0 +1,209 @@
+/* Home's Start something: the blocking line, the paste bar, the strong matches. */
+
+.body {
+  display: grid;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+/* The one thing in the way: a citron rule at left, the sentence, its button. */
+.blocker {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.75rem 0.9rem 0.75rem 1rem;
+  border-radius: 12px;
+  background: rgba(223, 232, 106, 0.16);
+  box-shadow: inset 3px 0 0 var(--citron);
+}
+
+.blockerLine {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.blockerAct {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.fail {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.fix {
+  height: 32px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ink);
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease;
+}
+
+.fix:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: #ffffff;
+}
+
+.fix:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.fix:focus-visible,
+.link:focus-visible,
+.onDeck:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Strong matches                                                     */
+/* ---------------------------------------------------------------- */
+
+.matches {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+  container-type: inline-size;
+}
+
+.match {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  grid-template-areas:
+    "icon text"
+    ". foot"
+    ". reason";
+  column-gap: 0.8rem;
+  row-gap: 0.45rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.icon {
+  grid-area: icon;
+}
+
+.text {
+  grid-area: text;
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.role {
+  overflow: hidden;
+  font-size: 0.9rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+
+.where {
+  overflow: hidden;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
+}
+
+.foot {
+  grid-area: foot;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.fitWord {
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+.acts {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-left: auto;
+}
+
+.link {
+  padding: 0.15rem 0;
+  border: 0;
+  background: transparent;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--cobalt-deep);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  text-decoration-color: currentColor;
+}
+
+.onDeck {
+  height: 32px;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cobalt-wash);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--cobalt-deep);
+}
+
+.reason {
+  grid-area: reason;
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* In the one wide column (1100px, a quiet day): each match on one line. */
+@container (min-width: 520px) {
+  .match {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "icon text foot"
+      ". reason reason";
+    align-items: center;
+  }
+
+  .foot {
+    gap: 0.6rem;
+  }
+
+  .acts {
+    margin-left: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fix {
+    transition: none;
+  }
+}

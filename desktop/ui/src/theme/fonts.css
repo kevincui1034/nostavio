@@ -1,0 +1,72 @@
+/* The three typefaces, served locally (OFL; licences beside the files in ./fonts). The website
+   gets them from next/font, which sets these same variables on <html>; tokens.css reads them. */
+
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/geist/Geist-Regular.ttf") format("truetype");
+  font-weight: 100 449;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/geist/Geist-Medium.ttf") format("truetype");
+  font-weight: 450 549;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/geist/Geist-SemiBold.ttf") format("truetype");
+  font-weight: 550 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/geist-mono/GeistMono-Regular.ttf") format("truetype");
+  font-weight: 100 449;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/geist-mono/GeistMono-Medium.ttf") format("truetype");
+  font-weight: 450 549;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/geist-mono/GeistMono-SemiBold.ttf") format("truetype");
+  font-weight: 550 900;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./fonts/instrument-serif/InstrumentSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./fonts/instrument-serif/InstrumentSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+}
+
+:root {
+  --font-geist-sans: "Geist";
+  --font-geist-mono: "Geist Mono";
+  --font-instrument-serif: "Instrument Serif";
+}

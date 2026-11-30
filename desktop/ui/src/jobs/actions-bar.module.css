@@ -1,0 +1,148 @@
+/* A job's actions: the ink pill (or ON DECK →), then the dossier's mono links. */
+
+.root {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.primary {
+  display: flex;
+}
+
+.pillWrap {
+  display: inline-flex;
+}
+
+/* ON DECK →: the ink pill, as a link to the application on the deck. */
+.deck {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0 0.32rem 0 1.15rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  box-shadow: 0 14px 28px -18px rgba(21, 45, 59, 0.7);
+  animation: deckIn 420ms var(--ease-out) both;
+}
+
+@keyframes deckIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+.deckArrow {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--cobalt);
+  transition: transform 400ms var(--ease-out);
+}
+
+.deck:hover .deckArrow,
+.deck:focus-visible .deckArrow {
+  transform: translateX(2px);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.4rem;
+  margin: 0.4rem 0 0;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+  transition: text-decoration-color 240ms var(--ease-out);
+}
+
+.link:hover {
+  text-decoration-color: var(--ink);
+}
+
+.link[data-on] {
+  color: var(--cobalt-deep);
+  text-decoration-color: var(--cobalt);
+}
+
+.up {
+  transition: transform 300ms var(--ease-out);
+}
+
+.link:hover .up {
+  transform: translate(2px, -2px);
+}
+
+.ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 0 1.1rem;
+}
+
+.askWord {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.error {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.error::before {
+  content: "✕ ";
+}
+
+/* Round 5: `Launch` on a job applied to before asks once, in the pill's place. */
+.again {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.againWord {
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.againActions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.2rem;
+}
+
+.again {
+  padding-top: 0.35rem;
+}

@@ -1,0 +1,138 @@
+/* Settings › About › UPDATES: the status words, the hairline, the waiting reason, the notes. */
+
+.status {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.fail {
+  max-width: 26rem;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.under {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.under:empty {
+  display: none;
+}
+
+/* The download's hairline: one pixel of cobalt over the rule colour. */
+.track {
+  position: relative;
+  height: 1px;
+  overflow: hidden;
+  background: var(--line-strong);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--cobalt);
+  transform-origin: left center;
+  transition: transform 200ms linear;
+}
+
+.blocked {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+/* Applications waiting on the user: the sentence, then their names under a hairline. */
+.warning {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 30rem;
+}
+
+.names {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0 0 0 0.75rem;
+  border-left: 1px solid var(--line-strong);
+  list-style: none;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.names li {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.more {
+  color: var(--ink-muted);
+}
+
+.quiet {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.notes {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+}
+
+.notesHead {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+/* Plain text as written (new lines kept), its own scroll past a few lines. */
+.notesText {
+  margin: 0;
+  max-height: 9.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  scrollbar-width: thin;
+}
+
+.link {
+  display: inline;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: var(--cobalt-deep);
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+}

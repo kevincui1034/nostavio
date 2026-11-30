@@ -1,0 +1,654 @@
+{
+ "_comment": "Recorded, fictional GitHub REST API answers for the loopback stand-in (tests/github_api.rs). Keys are the exact path and query the client sends; a missing key answers 404. Every person, repository and token here is made up.",
+ "routes": {
+  "/repos/juno-marsh/harbor-cli/contents/go.mod?ref=main": {
+   "headers": {
+    "etag": "\"m-harbor-cli-go.mod\""
+   },
+   "text": "module github.com/juno-marsh/harbor-cli\n\ngo 1.23\n\nrequire (\n\tgithub.com/jackc/pgx/v5 v5.7.1\n\tgoogle.golang.org/grpc v1.68.0\n)\n"
+  },
+  "/repos/juno-marsh/harbor-cli/git/trees/main?recursive=1": {
+   "headers": {
+    "etag": "\"tree-harbor-cli\""
+   },
+   "json": {
+    "sha": "0000000000000000000000000000000000000000",
+    "tree": [
+     {
+      "mode": "040000",
+      "path": "api",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "cmd",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "vendor",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "vendor/github.com",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "vendor/github.com/x",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "vendor/github.com/x/y",
+      "type": "tree"
+     },
+     {
+      "mode": "100644",
+      "path": "go.mod",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "go.sum",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "main.go",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "cmd/book.go",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "cmd/fees.go",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "api/berth.pb.go",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "api/berth.proto",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "vendor/github.com/x/y/y.go",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "README.md",
+      "size": 100,
+      "type": "blob"
+     }
+    ],
+    "truncated": false
+   }
+  },
+  "/repos/juno-marsh/harbor-cli/readme": {
+   "headers": {
+    "etag": "\"readme-harbor-cli\""
+   },
+   "text": "# harbor-cli\n\nBook berths and check harbour fees from the terminal.\n"
+  },
+  "/repos/juno-marsh/kelp-notes/contents/pyproject.toml?ref=main": {
+   "headers": {
+    "etag": "\"m-kelp-notes-pyproject.toml\""
+   },
+   "text": "[project]\nname = \"kelp-notes\"\ndependencies = [\"fastapi>=0.115\", \"SQLAlchemy>=2\", \"psycopg2-binary\"]\n\n[project.optional-dependencies]\ndev = [\"pytest\"]\n"
+  },
+  "/repos/juno-marsh/kelp-notes/git/trees/main?recursive=1": {
+   "headers": {
+    "etag": "\"tree-kelp-notes\""
+   },
+   "json": {
+    "sha": "0000000000000000000000000000000000000000",
+    "tree": [
+     {
+      "mode": "040000",
+      "path": "kelp",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "tests",
+      "type": "tree"
+     },
+     {
+      "mode": "100644",
+      "path": "pyproject.toml",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "README.md",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "kelp/__init__.py",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "kelp/main.py",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "kelp/db.py",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "tests/test_main.py",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "kelp/notes_pb2.py",
+      "size": 100,
+      "type": "blob"
+     }
+    ],
+    "truncated": false
+   }
+  },
+  "/repos/juno-marsh/kelp-notes/readme": {
+   "headers": {
+    "etag": "\"readme-kelp-notes\""
+   },
+   "text": "Kelp Notes\n==========\n\nA note-taking API for marine biologists, with full-text search over field notes.\n"
+  },
+  "/repos/juno-marsh/ledgerline/contents/Cargo.toml?ref=main": {
+   "headers": {
+    "etag": "\"m-ledgerline-Cargo.toml\""
+   },
+   "text": "[package]\nname = \"ledgerline\"\n\n[dependencies]\naxum = \"0.7\"\ntokio = { version = \"1\", features = [\"full\"] }\nrusqlite = \"0.32\"\n"
+  },
+  "/repos/juno-marsh/ledgerline/git/trees/main?recursive=1": {
+   "headers": {
+    "etag": "\"tree-ledgerline\""
+   },
+   "json": {
+    "sha": "0000000000000000000000000000000000000000",
+    "tree": [
+     {
+      "mode": "040000",
+      "path": "src",
+      "type": "tree"
+     },
+     {
+      "mode": "100644",
+      "path": "Cargo.toml",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "Cargo.lock",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "src/main.rs",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "src/ledger.rs",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "src/http.rs",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": ".gitlab-ci.yml",
+      "size": 100,
+      "type": "blob"
+     }
+    ],
+    "truncated": false
+   }
+  },
+  "/repos/juno-marsh/ledgerline/readme": {
+   "json": {
+    "message": "Not Found"
+   },
+   "status": 404
+  },
+  "/repos/juno-marsh/quick-sketch/contents/pubspec.yaml?ref=main": {
+   "headers": {
+    "etag": "\"m-qs\""
+   },
+   "json": {
+    "content": "bmFtZTogcXVpY2tfc2tldGNoCmRlcGVuZGVuY2llczoKICBmbHV0dGVyOgogICAgc2RrOiBmbHV0\ndGVyCiAgZmlyZWJhc2VfY29yZTogXjMuOC4wCiAgc3FmbGl0ZTogXjIuNC4xCg==\n",
+    "encoding": "base64",
+    "name": "pubspec.yaml"
+   }
+  },
+  "/repos/juno-marsh/quick-sketch/git/trees/main?recursive=1": {
+   "headers": {
+    "etag": "\"tree-quick-sketch\""
+   },
+   "json": {
+    "sha": "0000000000000000000000000000000000000000",
+    "tree": [
+     {
+      "mode": "040000",
+      "path": "lib",
+      "type": "tree"
+     },
+     {
+      "mode": "100644",
+      "path": "pubspec.yaml",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "lib/main.dart",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "lib/canvas.dart",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "lib/sync.dart",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "firebase.json",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "README.md",
+      "size": 100,
+      "type": "blob"
+     }
+    ],
+    "truncated": false
+   }
+  },
+  "/repos/juno-marsh/quick-sketch/readme": {
+   "headers": {
+    "etag": "\"readme-quick-sketch\""
+   },
+   "text": "# Quick Sketch\n\nA sketch pad that syncs drawings between phones.\n"
+  },
+  "/repos/juno-marsh/tidewatch/contents/package.json?ref=main": {
+   "headers": {
+    "etag": "\"m-tidewatch-package.json\""
+   },
+   "text": "{\n  \"name\": \"tidewatch\",\n  \"dependencies\": {\n    \"next\": \"15.1.0\",\n    \"react\": \"19.0.0\",\n    \"@prisma/client\": \"6.1.0\",\n    \"pg\": \"8.13.0\"\n  },\n  \"devDependencies\": {\n    \"typescript\": \"5.7.2\",\n    \"tailwindcss\": \"3.4.17\"\n  }\n}"
+  },
+  "/repos/juno-marsh/tidewatch/git/trees/main?recursive=1": {
+   "headers": {
+    "etag": "\"tree-tidewatch\""
+   },
+   "json": {
+    "sha": "0000000000000000000000000000000000000000",
+    "tree": [
+     {
+      "mode": "040000",
+      "path": ".github",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": ".github/workflows",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "node_modules",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "node_modules/react",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "prisma",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "public",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "src",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "src/app",
+      "type": "tree"
+     },
+     {
+      "mode": "040000",
+      "path": "src/lib",
+      "type": "tree"
+     },
+     {
+      "mode": "100644",
+      "path": "package.json",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "package-lock.json",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "tsconfig.json",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "Dockerfile",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": ".github/workflows/ci.yml",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "src/app/page.tsx",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "src/app/layout.tsx",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "src/lib/db.ts",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "src/lib/tides.ts",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "prisma/schema.prisma",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "public/vendor.min.js",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "node_modules/react/package.json",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "node_modules/react/index.js",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": ".env",
+      "size": 100,
+      "type": "blob"
+     },
+     {
+      "mode": "100644",
+      "path": "README.md",
+      "size": 100,
+      "type": "blob"
+     }
+    ],
+    "truncated": false
+   }
+  },
+  "/repos/juno-marsh/tidewatch/readme": {
+   "headers": {
+    "etag": "\"readme-tidewatch\""
+   },
+   "text": "# Tidewatch\n\nA tide-table dashboard for small harbours, with alerts when the water runs low.\n"
+  },
+  "/users/juno-marsh/repos?type=owner&sort=pushed&per_page=100&page=1": {
+   "headers": {
+    "etag": "\"list-1\"",
+    "link": "<https://api.github.com/user/4242/repos?page=2>; rel=\"next\", <https://api.github.com/user/4242/repos?page=2>; rel=\"last\""
+   },
+   "json": [
+    {
+     "archived": false,
+     "clone_url": "https://github.com/juno-marsh/tidewatch.git",
+     "created_at": "2024-03-02T10:00:00Z",
+     "default_branch": "main",
+     "description": "Tide tables for small harbours",
+     "fork": false,
+     "full_name": "juno-marsh/tidewatch",
+     "html_url": "https://github.com/juno-marsh/tidewatch",
+     "id": 11534,
+     "language": "TypeScript",
+     "name": "tidewatch",
+     "owner": {
+      "id": 4242,
+      "login": "juno-marsh",
+      "type": "User"
+     },
+     "private": false,
+     "pushed_at": "2025-08-14T18:30:00Z",
+     "size": 120,
+     "stargazers_count": 3,
+     "topics": [
+      "nextjs",
+      "tides",
+      "react"
+     ],
+     "updated_at": "2025-08-14T18:30:00Z"
+    },
+    {
+     "archived": false,
+     "clone_url": "https://github.com/juno-marsh/kelp-notes.git",
+     "created_at": "2023-11-20T09:00:00Z",
+     "default_branch": "main",
+     "description": "Field notes API for marine biologists",
+     "fork": false,
+     "full_name": "juno-marsh/kelp-notes",
+     "html_url": "https://github.com/juno-marsh/kelp-notes",
+     "id": 29740,
+     "language": "Python",
+     "name": "kelp-notes",
+     "owner": {
+      "id": 4242,
+      "login": "juno-marsh",
+      "type": "User"
+     },
+     "private": false,
+     "pushed_at": "2025-05-01T12:00:00Z",
+     "size": 120,
+     "stargazers_count": 3,
+     "topics": [
+      "fastapi",
+      "postgresql",
+      "marine-biology"
+     ],
+     "updated_at": "2025-05-01T12:00:00Z"
+    },
+    {
+     "archived": false,
+     "clone_url": "https://github.com/juno-marsh/awesome-tides.git",
+     "created_at": "2022-01-01T00:00:00Z",
+     "default_branch": "main",
+     "description": "A list of tide resources (fork)",
+     "fork": true,
+     "full_name": "juno-marsh/awesome-tides",
+     "html_url": "https://github.com/juno-marsh/awesome-tides",
+     "id": 94897,
+     "language": null,
+     "name": "awesome-tides",
+     "owner": {
+      "id": 4242,
+      "login": "juno-marsh",
+      "type": "User"
+     },
+     "private": false,
+     "pushed_at": "2022-02-01T00:00:00Z",
+     "size": 120,
+     "stargazers_count": 3,
+     "topics": [],
+     "updated_at": "2022-02-01T00:00:00Z"
+    }
+   ]
+  },
+  "/users/juno-marsh/repos?type=owner&sort=pushed&per_page=100&page=2": {
+   "headers": {
+    "etag": "\"list-2\"",
+    "link": "<https://api.github.com/user/4242/repos?page=1>; rel=\"prev\""
+   },
+   "json": [
+    {
+     "archived": false,
+     "clone_url": "https://github.com/juno-marsh/ledgerline.git",
+     "created_at": "2024-06-01T00:00:00Z",
+     "default_branch": "main",
+     "description": null,
+     "fork": false,
+     "full_name": "juno-marsh/ledgerline",
+     "html_url": "https://github.com/juno-marsh/ledgerline",
+     "id": 76883,
+     "language": "Rust",
+     "name": "ledgerline",
+     "owner": {
+      "id": 4242,
+      "login": "juno-marsh",
+      "type": "User"
+     },
+     "private": false,
+     "pushed_at": "2025-01-10T00:00:00Z",
+     "size": 120,
+     "stargazers_count": 3,
+     "topics": [
+      "rust",
+      "accounting"
+     ],
+     "updated_at": "2025-01-10T00:00:00Z"
+    },
+    {
+     "archived": false,
+     "clone_url": "https://github.com/juno-marsh/harbor-cli.git",
+     "created_at": "2023-02-14T00:00:00Z",
+     "default_branch": "main",
+     "description": "Book berths from the terminal",
+     "fork": false,
+     "full_name": "juno-marsh/harbor-cli",
+     "html_url": "https://github.com/juno-marsh/harbor-cli",
+     "id": 39280,
+     "language": "Go",
+     "name": "harbor-cli",
+     "owner": {
+      "id": 4242,
+      "login": "juno-marsh",
+      "type": "User"
+     },
+     "private": false,
+     "pushed_at": "2024-09-30T00:00:00Z",
+     "size": 120,
+     "stargazers_count": 3,
+     "topics": [
+      "golang",
+      "cli"
+     ],
+     "updated_at": "2024-09-30T00:00:00Z"
+    },
+    {
+     "archived": false,
+     "clone_url": "https://github.com/juno-marsh/quick-sketch.git",
+     "created_at": "2025-04-01T00:00:00Z",
+     "default_branch": "main",
+     "description": "Sketch pad that syncs drawings",
+     "fork": false,
+     "full_name": "juno-marsh/quick-sketch",
+     "html_url": "https://github.com/juno-marsh/quick-sketch",
+     "id": 95619,
+     "language": "Dart",
+     "name": "quick-sketch",
+     "owner": {
+      "id": 4242,
+      "login": "juno-marsh",
+      "type": "User"
+     },
+     "private": false,
+     "pushed_at": "2025-04-20T00:00:00Z",
+     "size": 120,
+     "stargazers_count": 3,
+     "topics": [
+      "flutter",
+      "firebase"
+     ],
+     "updated_at": "2025-04-20T00:00:00Z"
+    }
+   ]
+  }
+ }
+}

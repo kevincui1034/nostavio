@@ -1,0 +1,735 @@
+/* The orbit (spec section 9). Real CSS 3D in the approach chart's language, calmer.
+   Rule: nothing between .root and the 3D leaves carries overflow, opacity, filter, mask,
+   clip-path, isolation or mix-blend-mode. Fades live on the leaves. */
+
+.root {
+  --k: 0.6;
+  --ax: 50%;
+  --ay: 56%;
+  position: absolute;
+  inset: 0;
+  perspective: 1400px;
+  perspective-origin: 50% 28%;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: grab;
+  opacity: 0;
+  transition: opacity 900ms var(--ease-out);
+}
+
+.root[data-ready] {
+  opacity: 1;
+}
+
+.root[data-dragging] {
+  cursor: grabbing;
+}
+
+/* White glow behind the disc. Screen space, so it never clips in 3D. */
+.glow {
+  position: absolute;
+  left: var(--ax);
+  top: var(--ay);
+  width: 1300px;
+  height: 840px;
+  margin: -470px 0 0 -650px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.4) 55%, rgba(255, 255, 255, 0));
+  transform: scale(var(--k));
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* The 3D chain                                                      */
+/* ---------------------------------------------------------------- */
+
+/* The per-frame values (parallax, spin, each tag's counter-turn and depth fade) are written by the
+   engine as plain transform / rotate / opacity declarations on the elements that use them (a
+   changed custom property restyles every descendant of its element). These are the resting state. */
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: var(--ax) var(--ay);
+  transform: rotateX(0deg) rotateY(0deg);
+  pointer-events: none;
+}
+
+.tilt {
+  position: absolute;
+  left: var(--ax);
+  top: var(--ay);
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: scale3d(var(--k), var(--k), var(--k)) rotateX(62deg);
+}
+
+.disc,
+.plate {
+  position: absolute;
+  left: -500px;
+  top: -500px;
+  width: 1000px;
+  height: 1000px;
+  transform-style: preserve-3d;
+}
+
+/* Starts at the engine's START_SPIN. */
+.disc {
+  transform: rotateZ(-18deg);
+}
+
+.plate {
+  transform: translateZ(0.6px);
+}
+
+.rings {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The comet: a pre-drawn arc on its own sheet, turned by transform (a moving dash offset would
+   repaint the whole plate every frame). One turn clockwise in 36 s. */
+.cometSpin {
+  position: absolute;
+  inset: 0;
+  animation: ambientComet 36s linear infinite;
+}
+
+@keyframes ambientComet {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.padLabel {
+  letter-spacing: 6px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Spoke and marker                                                  */
+/* ---------------------------------------------------------------- */
+
+.spoke {
+  position: absolute;
+  left: 500px;
+  top: 500px;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--b));
+}
+
+.marker {
+  --leaf: 1;
+  --alt: 22px;
+  --stem: 26px;
+  --pop: 0px;
+  --wl: linear-gradient(200deg, #ffffff 10%, #ebefe9 90%);
+  --wr: linear-gradient(160deg, #c3dde9 10%, #9fc4d6 90%);
+  --keel: linear-gradient(90deg, var(--ink-soft), var(--ink));
+  --edge: rgba(21, 45, 59, 0.75);
+  --fill: 1;
+  --turn: -90deg; /* nose along the ring, in the direction the disc drifts */
+  position: absolute;
+  left: -30px;
+  top: -30px;
+  width: 60px;
+  height: 60px;
+  transform-style: preserve-3d;
+  transform: translateY(calc(-1 * var(--r)));
+  transition: transform 1400ms var(--ease-out);
+  pointer-events: none;
+}
+
+/* Seen within five minutes: cobalt keel and a slow pulse on the disc. */
+.marker[data-fresh="fresh"] {
+  --keel: linear-gradient(90deg, #4a6cf6, #1f3cb8);
+}
+
+/* Revoked: grey wings at 55%, drifted outside the dashed ring, sitting lower. */
+.marker[data-fresh="revoked"] {
+  --alt: 12px;
+  --stem: 16px;
+  --leaf: 0.55;
+  --wl: linear-gradient(200deg, #f1f2f0, #dde1e0);
+  --wr: linear-gradient(160deg, #cdd5d8, #b6c0c5);
+  --keel: linear-gradient(90deg, #9aa6ad, #77858d);
+  --edge: rgba(21, 45, 59, 0.5);
+}
+
+.marker[data-active] {
+  --pop: 48px;
+}
+
+.ground,
+.lift {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.lift {
+  transition: transform 500ms var(--ease-out);
+}
+
+.marker[data-active] .lift {
+  transform: translateZ(14px);
+}
+
+.shadow {
+  position: absolute;
+  left: -32px;
+  top: -25px;
+  width: 64px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(21, 45, 59, 0.3), rgba(21, 45, 59, 0.1) 55%, rgba(21, 45, 59, 0));
+  opacity: var(--leaf);
+  transform: translateZ(1.2px);
+  transition: opacity 400ms ease;
+}
+
+/* The slow cobalt pulse under a device seen in the last five minutes. */
+.pulse {
+  position: absolute;
+  left: -30px;
+  top: -30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 2px solid var(--cobalt);
+  background: rgba(52, 91, 243, 0.06);
+  opacity: 0;
+  transform: translateZ(1px) scale(0.6);
+  animation: ambientPulse 3.6s var(--ease-out) infinite;
+  animation-delay: calc(var(--i) * -0.45s);
+}
+
+@keyframes ambientPulse {
+  0% {
+    transform: translateZ(1px) scale(0.6);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateZ(1px) scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* The dart (the chart's folded plane), turned along the ring        */
+/* ---------------------------------------------------------------- */
+
+.heading {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--turn)) scale3d(1.32, 1.32, 1.32);
+  transition: transform 900ms var(--ease-out);
+}
+
+.craft {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(var(--alt));
+  transition: transform 1400ms cubic-bezier(0.3, 1.32, 0.5, 1);
+}
+
+/* Fresh darts ride a slow swell; older and revoked ones are still. */
+.marker[data-fresh="fresh"] .craft {
+  animation: ambientBob 3.2s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.6s);
+}
+
+@keyframes ambientBob {
+  from {
+    transform: translateZ(19px) rotateX(-3deg);
+  }
+  to {
+    transform: translateZ(27px) rotateX(3deg);
+  }
+}
+
+.wingL,
+.wingR,
+.keel {
+  position: absolute;
+  top: -34px;
+  height: 68px;
+  opacity: var(--leaf);
+  transition: opacity 500ms ease;
+}
+
+.wingL svg,
+.wingR svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  opacity: var(--fill);
+  transition: opacity 700ms ease;
+}
+
+.wingL {
+  left: -26px;
+  width: 26px;
+  transform-origin: 100% 50%;
+  transform: rotateY(24deg);
+}
+
+/* Cut to shape inside the leaf, never on the leaf: a clip-path on a composited 3D leaf makes it a
+   masked render surface of its own, redrawn every frame. Clipping both children is the same cut. */
+.wingL .fill,
+.wingL svg {
+  clip-path: polygon(100% 100%, 100% 0, 0 6%);
+}
+
+.wingL .fill {
+  background: var(--wl);
+}
+
+.wingR {
+  left: 0;
+  width: 26px;
+  transform-origin: 0 50%;
+  transform: rotateY(-24deg);
+}
+
+.wingR .fill,
+.wingR svg {
+  clip-path: polygon(0 100%, 0 0, 100% 6%);
+}
+
+.wingR .fill {
+  background: var(--wr);
+}
+
+.keel {
+  left: 0;
+  width: 12px;
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+
+.keel .fill {
+  clip-path: polygon(0 98%, 0 2%, 100% 12%);
+  background: var(--keel);
+}
+
+.edge {
+  fill: none;
+  stroke: var(--edge);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.fold {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+  stroke-opacity: 0.9;
+  vector-effect: non-scaling-stroke;
+}
+
+/* A device that pairs while the view is open crossfades in as the ghost solidifies. */
+.marker[data-arrived] .wingL,
+.marker[data-arrived] .wingR,
+.marker[data-arrived] .keel,
+.marker[data-arrived] .shadow,
+.marker[data-arrived] .tag,
+.marker[data-arrived] .stem {
+  animation: appear 500ms ease 1300ms backwards;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* The ghost: a pairing in progress                                  */
+/* ---------------------------------------------------------------- */
+
+.marker[data-ghost] {
+  --fill: 0;
+  --turn: 0deg; /* nose to the centre while it approaches */
+  --edge: rgba(21, 45, 59, 0.62);
+  --leaf: 0.85;
+}
+
+.marker[data-ghost] .edge {
+  stroke-dasharray: 4 3;
+}
+
+.marker[data-ghost] .fold {
+  stroke: var(--ink);
+  stroke-opacity: 0.3;
+  stroke-width: 1.2;
+  stroke-dasharray: 3 4;
+}
+
+.marker[data-ghost] .shadow {
+  opacity: 0.45;
+}
+
+.marker[data-ghost="waiting"] {
+  --leaf: 0.5;
+}
+
+.marker[data-ghost="waiting"] .craft,
+.marker[data-ghost="approaching"] .craft {
+  animation: ambientBob 2.6s ease-in-out infinite alternate;
+}
+
+.marker[data-ghost="approaching"] {
+  transition-duration: 2600ms;
+}
+
+/* Accepted: it settles on the ring, turns along it and solidifies. */
+.marker[data-ghost="arriving"] {
+  --fill: 1;
+  --turn: -90deg;
+  --edge: rgba(21, 45, 59, 0.75);
+  --leaf: 1;
+  --keel: linear-gradient(90deg, #4a6cf6, #1f3cb8);
+}
+
+.marker[data-ghost="arriving"] .edge,
+.marker[data-ghost="arriving"] .fold {
+  stroke-dasharray: none;
+}
+
+/* Rejected or expired: it turns away and fades past the rim. */
+.marker[data-ghost="leaving"] {
+  --turn: 180deg;
+  --leaf: 0;
+  transition: transform 1600ms cubic-bezier(0.55, 0, 0.8, 0.35);
+}
+
+.marker[data-ghost="leaving"] .wingL,
+.marker[data-ghost="leaving"] .wingR,
+.marker[data-ghost="leaving"] .keel,
+.marker[data-ghost="leaving"] .shadow {
+  transition: opacity 1200ms ease 300ms;
+  opacity: 0;
+}
+
+/* The dashed trail from the rim to the ghost (dashes run inward). */
+.trail {
+  position: absolute;
+  left: -4px;
+  top: -640px;
+  width: 8px;
+  height: 310px;
+  transform: translateZ(0.9px);
+  transition: opacity 900ms ease;
+}
+
+.spoke[data-ghost="arriving"] .trail,
+.spoke[data-ghost="leaving"] .trail {
+  opacity: 0;
+}
+
+.trail svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  /* The reveal and the fade cut the strip inside the leaf (see the wings). */
+  clip-path: inset(0 0 calc(100% - var(--p) * 100%) 0);
+  mask-image: linear-gradient(180deg, transparent, #000 90px);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 90px);
+  transition: clip-path 2600ms var(--ease-out);
+}
+
+.trail line {
+  fill: none;
+  stroke: var(--cobalt);
+  stroke-opacity: 0.7;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1.5 8;
+  vector-effect: non-scaling-stroke;
+  animation: ambientRun 1.4s linear infinite;
+}
+
+.spoke[data-ghost="waiting"] .trail line {
+  stroke: var(--ink);
+  stroke-opacity: 0.35;
+}
+
+@keyframes ambientRun {
+  to {
+    stroke-dashoffset: -19;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Tag: billboarded to face the camera, constant type size            */
+/* ---------------------------------------------------------------- */
+
+/* translateZ(alt) · rotateZ(-bearing - spin) · rotateX(-62deg) · scale(1/k), as individual
+   properties so the engine rewrites only `rotate` (a uniform scale commutes with the tilt). */
+.post {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  translate: 0 0 var(--alt);
+  rotate: z calc(-1 * var(--b) + 18deg);
+  scale: calc(1 / var(--k)) calc(1 / var(--k)) calc(1 / var(--k));
+  transform: rotateX(-62deg);
+}
+
+.stem {
+  position: absolute;
+  left: -0.5px;
+  bottom: 0;
+  width: 1px;
+  height: var(--stem);
+  background: linear-gradient(0deg, rgba(21, 45, 59, 0.12), rgba(21, 45, 59, 0.5));
+  --nv-veil: var(--leaf);
+  transition:
+    --nv-veil 400ms ease,
+    --nv-lit 400ms ease;
+}
+
+/* Stems and tags fade towards the back of the disc (the engine writes their opacity) and brighten
+   when active. Only the veil and the lift transition: a depth step is never animated (an opacity
+   transition restarted by every turn would keep the compositor drawing at the display's rate). */
+@property --nv-veil {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --nv-lit {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.stem,
+.tag {
+  opacity: calc(var(--nv-veil) * (var(--nv-lit) + (1 - var(--nv-lit)) * 1));
+}
+
+.marker[data-active] .stem,
+.marker[data-active] .tag {
+  --nv-lit: 1;
+}
+
+.hit {
+  position: absolute;
+  left: -27px;
+  top: -30px;
+  width: 54px;
+  height: calc(var(--alt) + 62px);
+  border-radius: 27px;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.tag {
+  position: absolute;
+  left: 0;
+  bottom: var(--stem);
+  display: grid;
+  gap: 1px;
+  min-width: max-content;
+  padding: 0.32rem 0.62rem 0.38rem 0.5rem;
+  border-radius: 11px;
+  border: 1px solid var(--glass-border);
+  background: rgba(251, 250, 245, 0.93);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(21, 45, 59, 0.06),
+    0 14px 26px -16px rgba(21, 45, 59, 0.45);
+  color: var(--ink);
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+  transform: translateX(-50%) translateZ(var(--pop));
+  transform-origin: 50% 100%;
+  transition:
+    transform 450ms var(--ease-out),
+    --nv-veil 400ms ease,
+    --nv-lit 400ms ease,
+    box-shadow 450ms var(--ease-out),
+    border-color 300ms ease;
+}
+
+.marker[data-selected] .tag,
+.marker[data-active] .tag {
+  border-color: rgba(52, 91, 243, 0.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 3px rgba(52, 91, 243, 0.12),
+    0 20px 34px -18px rgba(21, 45, 59, 0.5);
+}
+
+.marker[data-fresh="revoked"] .tag {
+  padding: 0.22rem 0.5rem 0.24rem;
+  background: rgba(251, 250, 245, 0.7);
+  border-style: dashed;
+  border-color: var(--line-strong);
+  box-shadow: none;
+  --nv-veil: 0.9;
+}
+
+.tagHead {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Fresh: a cobalt dot; older: a hollow ink ring (status is never colour alone: the rail and
+   the tag's kind line carry the words). */
+.seen {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid var(--ink-muted);
+}
+
+.seen[data-fresh="fresh"] {
+  border-color: var(--cobalt);
+  background: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(52, 91, 243, 0.16);
+}
+
+.name {
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.25;
+}
+
+.kind {
+  padding-left: calc(7px + 0.4rem);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.marker[data-fresh="revoked"] .kind {
+  padding-left: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Screen-space annotations                                          */
+/* ---------------------------------------------------------------- */
+
+.fig {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  line-height: 1.7;
+  text-transform: uppercase;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+.fig p {
+  margin: 0;
+  opacity: 0.55;
+}
+
+.fig p + p {
+  opacity: 0.75;
+}
+
+.hair {
+  display: block;
+  width: 150px;
+  height: 1px;
+  margin-top: 0.55rem;
+  background: var(--ink);
+  opacity: 0.3;
+}
+
+.hint {
+  position: absolute;
+  left: 1.6rem;
+  bottom: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  pointer-events: none;
+  transition: opacity 700ms var(--ease-out);
+}
+
+.hint[data-gone] {
+  opacity: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Reduced motion: no drift (JS), bob, pulse, comet or running dashes */
+/* ---------------------------------------------------------------- */
+
+/* Looping ambient motion advances on the shared 30 Hz clock (theme/ambient.ts), never by itself
+   at the display's rate. `!important`: the animation shorthands above reset the play state. */
+@media (prefers-reduced-motion: no-preference) {
+  .cometSpin,
+  .pulse,
+  .craft,
+  .trail line {
+    animation-play-state: paused !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cometSpin {
+    display: none;
+  }
+
+  .craft,
+  .marker[data-fresh="fresh"] .craft,
+  .marker[data-ghost] .craft,
+  .trail line {
+    animation: none;
+  }
+
+  .pulse {
+    animation: none;
+    opacity: 0.5;
+    transform: translateZ(1px) scale(1.5);
+  }
+}

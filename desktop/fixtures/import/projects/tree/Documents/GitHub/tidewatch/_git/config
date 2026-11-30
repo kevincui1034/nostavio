@@ -1,0 +1,8 @@
+[core]
+	repositoryformatversion = 0
+	bare = false
+[remote "origin"]
+	url = https://juno-marsh:ghp_CANARYTOKEN000fictional@github.com/juno-marsh/tidewatch.git
+	fetch = +refs/heads/*:refs/remotes/origin/*
+[branch "main"]
+	remote = origin

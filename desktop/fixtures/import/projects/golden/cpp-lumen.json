@@ -1,0 +1,30 @@
+{
+  "card": {
+    "commits": null,
+    "files": 4,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "C++"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 6,
+    "manifests": [],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "CMake"
+    ],
+    "yourShare": null
+  },
+  "name": "Cpp Lumen",
+  "skills": [
+    "CMake",
+    "C++"
+  ],
+  "summary": ""
+}

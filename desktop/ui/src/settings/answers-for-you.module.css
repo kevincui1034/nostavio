@@ -1,0 +1,89 @@
+/* Settings › Applying › ANSWERED FOR YOU (round 7). */
+
+.line {
+  margin: 0;
+  max-width: 34rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.topics {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.7rem 0 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.topicsHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.empty {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.topic:last-child {
+  border-bottom: 0;
+}
+
+.topicName {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+  color: var(--ink);
+}
+
+.answer {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.topic[data-off] .topicName,
+.topic[data-off] .answer {
+  color: var(--ink-muted);
+}
+
+/* Round 7 correction: under Answers, after a search hit on this block while Answers is Ask me. */
+.whenHint {
+  margin: 0.55rem 0 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}

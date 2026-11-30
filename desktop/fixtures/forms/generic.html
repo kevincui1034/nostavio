@@ -1,0 +1,180 @@
+<!doctype html>
+<!--
+  A fictional application form on an unknown careers site, with the awkward widgets the reader
+  and filler have to cope with: labels by placeholder, aria-label, aria-labelledby and nearby
+  text only; a custom (div) select; a visually hidden consent checkbox; an ARIA checkbox; a
+  radio group; a textarea with a word limit; a hidden template row; a honeypot; a display:none
+  field; a field in an open shadow root; and fields inside a same-origin iframe.
+  Posts form-encoded to the local test server. Company and text are invented.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Careers at Ostrander &amp; Pike - Data Engineer</title>
+<style>
+  body { font-family: Georgia, serif; margin: 24px auto; max-width: 700px; color: #222; }
+  .row { margin: 14px 0; }
+  .row > label, .q { display: block; margin-bottom: 4px; }
+  input[type=text], input[type=email], textarea { width: 100%; padding: 6px; box-sizing: border-box; }
+  .nv-select { position: relative; }
+  .nv-select [role=combobox] { border: 1px solid #777; padding: 6px; cursor: pointer; background: #fff; }
+  .nv-select [role=listbox] { position: absolute; left: 0; right: 0; background: #fff; border: 1px solid #777; margin: 0; padding: 0; list-style: none; z-index: 2; }
+  .nv-select [role=option] { padding: 6px; cursor: pointer; }
+  .nv-select [role=option]:hover { background: #eee; }
+  .consent { display: flex; gap: 8px; align-items: center; position: relative; }
+  .consent input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+  .consent .box { width: 16px; height: 16px; border: 1px solid #333; display: inline-block; }
+  .consent input:checked + .box { background: #333; }
+  [role=checkbox] { display: inline-flex; gap: 6px; cursor: pointer; }
+  [role=checkbox]::before { content: ""; width: 14px; height: 14px; border: 1px solid #333; display: inline-block; }
+  [role=checkbox][aria-checked=true]::before { background: #333; }
+  .count.over { color: #b00; }
+  iframe { width: 100%; height: 170px; border: 1px dashed #aaa; }
+  .trap { position: absolute; left: -9999px; top: 0; }
+</style>
+</head>
+<body>
+<h1>Data Engineer</h1>
+<p>Ostrander &amp; Pike · Lisbon</p>
+
+<form id="apply" action="/generic/submit" method="post">
+  <div class="row"><input type="text" name="full_name" placeholder="Full name" required></div>
+  <div class="row"><input type="email" name="contact_email" aria-label="Email address" required></div>
+  <div class="row">
+    <span id="lbl-phone">Mobile number</span>
+    <input type="text" name="mobile" aria-labelledby="lbl-phone">
+  </div>
+  <div class="row">
+    <p class="q">Preferred name</p>
+    <input type="text" name="preferred_name">
+  </div>
+
+  <div class="row nv-select">
+    <span id="lbl-team" class="q">Team you are applying to *</span>
+    <div role="combobox" id="team" tabindex="0" aria-haspopup="listbox" aria-expanded="false" aria-controls="team-list" aria-labelledby="lbl-team" aria-required="true">Choose a team</div>
+    <ul role="listbox" id="team-list" hidden>
+      <li role="option" data-value="infra" aria-selected="false">Infrastructure</li>
+      <li role="option" data-value="data" aria-selected="false">Data Platform</li>
+      <li role="option" data-value="apps" aria-selected="false">Applications</li>
+    </ul>
+    <input type="hidden" name="team" value="">
+  </div>
+
+  <div class="row" role="radiogroup" aria-labelledby="q-mode">
+    <span id="q-mode" class="q">Preferred work mode</span>
+    <label><input type="radio" name="work_mode" value="remote"> Remote</label>
+    <label><input type="radio" name="work_mode" value="hybrid"> Hybrid</label>
+    <label><input type="radio" name="work_mode" value="office"> In the office</label>
+  </div>
+
+  <div class="row">
+    <label for="motivation">In 150 words or fewer, why this role?</label>
+    <textarea id="motivation" name="motivation" rows="5" data-word-limit="150"></textarea>
+    <div class="count" id="motivation-count">0 / 150 words</div>
+  </div>
+
+  <div class="row">
+    <span class="q">References</span>
+    <div id="refs"></div>
+    <div class="ref-row template" id="ref-template" style="display:none">
+      <label>Reference name <input type="text" name="ref_name[]"></label>
+      <label>Reference email <input type="text" name="ref_email[]"></label>
+    </div>
+    <button type="button" id="add-ref">Add a reference</button>
+  </div>
+
+  <div class="row"><nv-city id="city-field"></nv-city></div>
+
+  <div class="row">
+    <iframe src="generic-frame.html" name="extra" title="Additional questions"></iframe>
+  </div>
+
+  <div class="row">
+    <label class="consent">
+      <input type="checkbox" name="privacy_consent" value="yes" required>
+      <span class="box"></span>
+      <span>I agree that Ostrander &amp; Pike may store my application for 12 months.</span>
+    </label>
+  </div>
+  <div class="row">
+    <div role="checkbox" aria-checked="false" tabindex="0" id="alerts" aria-label="Send me alerts for similar roles"></div>
+  </div>
+
+  <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <input type="text" name="legacy_id" style="display:none">
+  <template><input type="text" name="never_rendered"></template>
+
+  <input type="hidden" name="city" value="">
+  <input type="hidden" name="expected_salary" value="">
+  <input type="hidden" name="notice_period" value="">
+  <input type="hidden" name="alerts" value="no">
+
+  <button type="submit" id="send">Send application</button>
+</form>
+
+<script>
+  // Custom select.
+  var combo = document.getElementById('team');
+  var list = document.getElementById('team-list');
+  var hidden = document.querySelector('input[name=team]');
+  function close() { list.hidden = true; combo.setAttribute('aria-expanded', 'false'); }
+  combo.addEventListener('click', function () {
+    var open = list.hidden;
+    list.hidden = !open;
+    combo.setAttribute('aria-expanded', String(open));
+  });
+  list.addEventListener('click', function (e) {
+    var opt = e.target.closest('[role=option]');
+    if (!opt) return;
+    list.querySelectorAll('[role=option]').forEach(function (o) { o.setAttribute('aria-selected', String(o === opt)); });
+    hidden.value = opt.getAttribute('data-value');
+    combo.textContent = opt.textContent;
+    close();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+  // ARIA checkbox.
+  var alerts = document.getElementById('alerts');
+  alerts.addEventListener('click', function () {
+    var on = alerts.getAttribute('aria-checked') !== 'true';
+    alerts.setAttribute('aria-checked', String(on));
+    document.querySelector('input[name=alerts]').value = on ? 'yes' : 'no';
+  });
+
+  // Word limit.
+  var ta = document.getElementById('motivation');
+  ta.addEventListener('input', function () {
+    var n = ta.value.trim() ? ta.value.trim().split(/\s+/).length : 0;
+    var c = document.getElementById('motivation-count');
+    c.textContent = n + ' / 150 words';
+    c.classList.toggle('over', n > 150);
+  });
+
+  // Reference rows cloned from the hidden template row.
+  document.getElementById('add-ref').addEventListener('click', function () {
+    var row = document.getElementById('ref-template').cloneNode(true);
+    row.removeAttribute('id');
+    row.style.display = '';
+    document.getElementById('refs').appendChild(row);
+  });
+
+  // A field in an open shadow root.
+  customElements.define('nv-city', class extends HTMLElement {
+    constructor() {
+      super();
+      var s = this.attachShadow({ mode: 'open' });
+      s.innerHTML = '<label for="city">City you live in</label> <input id="city" name="city_shadow" type="text">';
+    }
+  });
+
+  // Copy shadow and iframe values into the form before it posts.
+  document.getElementById('apply').addEventListener('submit', function () {
+    var shadowCity = document.getElementById('city-field').shadowRoot.getElementById('city');
+    document.querySelector('input[name=city]').value = shadowCity.value;
+    var fd = document.querySelector('iframe[name=extra]').contentDocument;
+    document.querySelector('input[name=expected_salary]').value = fd.querySelector('[name=expected_salary]').value;
+    document.querySelector('input[name=notice_period]').value = fd.querySelector('[name=notice_period]').value;
+  });
+</script>
+</body>
+</html>

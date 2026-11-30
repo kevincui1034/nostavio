@@ -1,0 +1,43 @@
+{
+  "card": {
+    "commits": null,
+    "files": 6,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 3,
+        "language": "C#"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 28,
+    "manifests": [
+      "LanternDesk.Tests/LanternDesk.Tests.csproj",
+      "LanternDesk/LanternDesk.csproj"
+    ],
+    "readmeLine": null,
+    "readmeTitle": null,
+    "remote": null,
+    "stack": [
+      "xUnit",
+      "ASP.NET Core",
+      "Entity Framework",
+      "SQL Server",
+      "OpenAPI",
+      ".NET"
+    ],
+    "yourShare": null
+  },
+  "name": "LanternDesk",
+  "skills": [
+    "xUnit",
+    "ASP.NET Core",
+    "Entity Framework",
+    "SQL Server",
+    "OpenAPI",
+    ".NET",
+    "C#"
+  ],
+  "summary": ""
+}

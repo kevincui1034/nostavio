@@ -1,0 +1,463 @@
+<!doctype html>
+<!--
+  Careers-site-like replica (round 3; `Portal::Avature` is a working name), served by the
+  Nostavio sandbox under /av/{tenant}/careers/. Invented from the generic shape of such sites:
+  company, wording and markup are fictional. The server fills `window.NV` (page, job, session,
+  this step's saved values, errors); this script draws the page. Step saves are full-page form
+  posts (document navigations); pressing Enter in a field submits the page, as a native form
+  does. Fixed routes: fixtures/forms/README.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<style>
+  body { font-family: "Trebuchet MS", sans-serif; margin: 0; color: #222; }
+  header { display: flex; justify-content: space-between; padding: 12px 28px; background: #12355b; color: #fff; }
+  header a { color: #fff; margin-left: 14px; }
+  .wrap { display: flex; gap: 28px; max-width: 980px; margin: 20px auto; padding: 0 16px; }
+  .wrap main { flex: 3; }
+  .wrap aside { flex: 1; border-left: 1px solid #ddd; padding-left: 18px; }
+  main.single { max-width: 760px; margin: 20px auto; padding: 0 16px; }
+  label, .q { display: block; margin: 10px 0 3px; }
+  input[type=text], input[type=email], input[type=password], input[type=number], select, textarea { width: 100%; padding: 6px; box-sizing: border-box; }
+  .btn { display: inline-block; padding: 8px 16px; background: #12355b; color: #fff; border: 0; border-radius: 3px; cursor: pointer; text-decoration: none; }
+  .btn.light { background: #e8edf3; color: #12355b; }
+  .btn:disabled, input:disabled, select:disabled { opacity: 0.45; }
+  .av-select { position: relative; }
+  .av-select [role=combobox] { width: 100%; text-align: left; padding: 6px; background: #fff; border: 1px solid #888; cursor: pointer; }
+  .av-select [role=listbox] { border: 1px solid #888; background: #fff; max-height: 220px; overflow: auto; }
+  .av-select [role=option] { padding: 5px 8px; cursor: pointer; }
+  .av-select [role=option]:hover { background: #eef2f7; }
+  .row { border: 1px solid #ddd; padding: 8px 12px; margin: 8px 0; }
+  .chip { display: inline-block; background: #e8edf3; border-radius: 12px; padding: 3px 4px 3px 10px; margin: 3px; }
+  .chip button { border: 0; background: none; cursor: pointer; }
+  .errors { border: 1px solid #b00020; color: #b00020; padding: 8px 12px; margin: 10px 0; }
+  .banner { background: #fff4d6; padding: 8px 12px; margin: 10px 0; }
+  dl { display: grid; grid-template-columns: 1fr 2fr; gap: 4px 12px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; }
+  .inline { display: flex; gap: 8px; align-items: center; }
+  .inline label { margin: 0; }
+  .dob { display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+<header id="av-header"></header>
+<div id="app"></div>
+<script>window.NV = /*NV*/null;</script>
+<script>
+(function () {
+  'use strict';
+  var NV = window.NV || {};
+  var job = NV.job || {};
+  var base = NV.base || '';
+  var jobQ = '?jobId=' + encodeURIComponent(job.id || '');
+  var values = NV.values || {};
+  var root = document.getElementById('app');
+
+  function E(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k === 'text') el.textContent = v;
+      else if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : String(v));
+    });
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined) return;
+      el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return el;
+  }
+  function val(name, i) { var a = values[name]; return a && a[i || 0] !== undefined ? a[i || 0] : ''; }
+  function all(name) { return values[name] || []; }
+  var uid = 0;
+
+  // ---- header
+  (function () {
+    var h = document.getElementById('av-header');
+    h.appendChild(E('span', {}, [(job.company || 'Company') + ' Careers']));
+    var right = E('span');
+    if (NV.signedIn) {
+      right.appendChild(E('span', {}, ['Welcome, ' + (NV.email || '')]));
+      right.appendChild(E('a', { href: base + '/MyApplications?offset=0&size=10' }, ['My applications']));
+      right.appendChild(E('a', { href: base + '/Logout' }, ['Sign out']));
+    } else {
+      right.appendChild(E('a', { href: base + '/Login' + jobQ }, ['Sign in']));
+    }
+    h.appendChild(right);
+  })();
+
+  function single() { var m = E('main', { 'class': 'single' }); root.appendChild(m); if (NV.banner) m.appendChild(E('div', { 'class': 'banner', role: 'status' }, [NV.banner])); return m; }
+  function errorsBox(form) {
+    if (!NV.errors || !NV.errors.length) return;
+    var box = E('div', { 'class': 'errors', role: 'alert' }, [E('strong', {}, ['Please correct the following:']), ' ']);
+    var ul = E('ul');
+    NV.errors.forEach(function (t) { ul.appendChild(E('li', {}, [t])); });
+    box.appendChild(ul);
+    form.appendChild(box);
+  }
+
+  // A custom select: a button that opens a listbox; it ignores typed keys.
+  function avSelect(name, label, options, required, searchable) {
+    var id = 'sel-' + name, lbl = 'lbl-' + name;
+    var cur = val(name);
+    var hidden = E('input', { type: 'hidden', name: name, value: cur });
+    var btn = E('button', { type: 'button', role: 'combobox', id: id, 'aria-haspopup': 'listbox', 'aria-expanded': 'false', 'aria-controls': id + '-list', 'aria-labelledby': lbl, 'aria-required': required ? 'true' : null }, ['Select']);
+    var lb = E('div', { role: 'listbox', id: id + '-list', hidden: true });
+    if (searchable) {
+      var search = E('input', { type: 'text', 'aria-label': 'Search ' + label, 'class': 'search' });
+      search.addEventListener('input', function () {
+        var q = search.value.toLowerCase();
+        lb.querySelectorAll('[role=option]').forEach(function (o) { o.hidden = q && o.textContent.toLowerCase().indexOf(q) < 0; });
+      });
+      lb.appendChild(search);
+    }
+    options.forEach(function (o) {
+      var v = Array.isArray(o) ? o[0] : o, t = Array.isArray(o) ? o[1] : o;
+      var opt = E('div', { role: 'option', 'data-value': v, 'aria-selected': cur === v ? 'true' : 'false' }, [t]);
+      if (cur === v) btn.textContent = t;
+      lb.appendChild(opt);
+    });
+    btn.addEventListener('click', function () { lb.hidden = !lb.hidden; btn.setAttribute('aria-expanded', String(!lb.hidden)); });
+    lb.addEventListener('click', function (e) {
+      var o = e.target.closest('[role=option]');
+      if (!o) return;
+      lb.querySelectorAll('[role=option]').forEach(function (x) { x.setAttribute('aria-selected', 'false'); });
+      o.setAttribute('aria-selected', 'true');
+      hidden.value = o.getAttribute('data-value');
+      btn.textContent = o.textContent;
+      lb.hidden = true;
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    return E('div', { 'class': 'av-select' }, [E('span', { id: lbl, 'class': 'q' }, [label + (required ? ' *' : '')]), btn, lb, hidden]);
+  }
+  function text(name, label, required, type, extra) {
+    var id = 'in-' + name + '-' + (++uid);
+    var inp = E('input', Object.assign({ type: type || 'text', id: id, name: name, value: type === 'password' ? '' : val(name) }, extra || {}));
+    return E('div', {}, [E('label', { 'for': id }, [label + (required ? ' *' : '')]), inp]);
+  }
+  function nativeSelect(name, label, options, required, cur, i) {
+    var id = 'ns-' + name + '-' + (++uid);
+    var sel = E('select', { id: id, name: name }, [E('option', { value: '' }, ['Select'])].concat(options.map(function (o) {
+      return E('option', { value: o, selected: (cur === undefined ? val(name, i) : cur) === o }, [o]);
+    })));
+    return E('div', {}, [E('label', { 'for': id }, [label + (required ? ' *' : '')]), sel]);
+  }
+  function radios(name, label, options, required) {
+    var fs = E('fieldset', {}, [E('legend', {}, [label + (required ? ' *' : '')])]);
+    options.forEach(function (o, i) {
+      var id = 'r-' + name + '-' + i;
+      fs.appendChild(E('div', { 'class': 'inline' }, [E('input', { type: 'radio', id: id, name: name, value: o, checked: val(name) === o }), E('label', { 'for': id }, [o])]));
+    });
+    return fs;
+  }
+  function stepHead(m, n, title) {
+    m.appendChild(E('p', { 'data-progress': '' }, ['Step ' + n + ' of 4']));
+    m.appendChild(E('h2', { 'data-step-title': '' }, [title]));
+  }
+
+  var COUNTRIES = [['US', 'United States'], ['CA', 'Canada'], ['MX', 'Mexico'], ['GB', 'United Kingdom'], ['DE', 'Germany']];
+  var HEARD = ['Company website', 'Job board', 'Employee referral', 'Social media', 'Other'];
+  var LANGS = ['English', 'Spanish', 'French', 'German', 'Portuguese'];
+  var LEVELS = ['Basic', 'Conversational', 'Fluent', 'Native'];
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+  function langRow(i, lang, spoken, written, template) {
+    var row = E('div', { 'class': 'row' + (template ? ' template' : ''), style: template ? 'display:none' : null });
+    row.appendChild(nativeSelect('lang_name', 'Language', LANGS, false, lang));
+    row.appendChild(nativeSelect('lang_spoken', 'Spoken level', LEVELS, false, spoken));
+    row.appendChild(nativeSelect('lang_written', 'Written level', LEVELS, false, written));
+    row.appendChild(E('button', { type: 'button', 'class': 'btn light', onclick: function () { row.remove(); } }, ['Remove']));
+    return row;
+  }
+
+  // ---- step 1: personal information (and, signed out, the registration)
+  function personal(account) {
+    var m = single();
+    stepHead(m, 1, 'Personal Information');
+    var action = account ? base + '/Register' + jobQ : base + '/ApplicationForm' + jobQ + '&step=1';
+    var form = E('form', { method: 'post', action: action, id: 'av-form' });
+    errorsBox(form);
+    var privacy = E('input', { type: 'checkbox', id: 'privacy', name: 'privacy', value: 'on', checked: val('privacy') === 'on' });
+    form.appendChild(E('div', { 'class': 'inline' }, [privacy, E('label', { 'for': 'privacy' }, ['I have read and accept the privacy agreement *'])]));
+    form.appendChild(E('p', { 'class': 'note' }, ['The form opens once you accept the privacy agreement.']));
+    form.appendChild(E('h3', {}, ['About you']));
+    form.appendChild(text('first_name', 'First name', true));
+    form.appendChild(text('last_name', 'Last name', true));
+    form.appendChild(text('phone', 'Phone number', true));
+    form.appendChild(avSelect('phone_type', 'Phone device type', ['Mobile phone', 'Home phone', 'Work phone'], false));
+    form.appendChild(avSelect('country', 'Country', COUNTRIES, true));
+    form.appendChild(text('address1', 'Address', false));
+    form.appendChild(text('city', 'City', false));
+    form.appendChild(text('postal', 'Postal code', false));
+    form.appendChild(avSelect('heard', 'How did you hear about us?', HEARD, false));
+    // Date of birth: the day select mis-selects when a number is typed into it.
+    var day = E('select', { id: 'dob-day', name: 'dob_day', 'aria-label': 'Day of birth' }, [E('option', { value: '' }, ['Day'])]);
+    for (var d = 1; d <= 31; d++) day.appendChild(E('option', { value: String(d), selected: val('dob_day') === String(d) }, [String(d)]));
+    day.addEventListener('keydown', function (e) {
+      if (/^[0-9]$/.test(e.key)) { e.preventDefault(); day.selectedIndex = Math.min(31, Number(e.key) + 2); }
+    });
+    var month = E('select', { id: 'dob-month', name: 'dob_month', 'aria-label': 'Month of birth' }, [E('option', { value: '' }, ['Month'])].concat(MONTHS.map(function (x) { return E('option', { value: x, selected: val('dob_month') === x }, [x]); })));
+    var year = E('input', { type: 'text', id: 'dob-year', name: 'dob_year', 'aria-label': 'Year of birth', value: val('dob_year') });
+    form.appendChild(E('fieldset', {}, [E('legend', {}, ['Date of birth']), E('div', { 'class': 'dob' }, [day, month, year])]));
+
+    // Skills: chips; removing one shifts the others.
+    var chips = E('div', { id: 'chips' });
+    var skillsHidden = E('input', { type: 'hidden', name: 'skills', value: val('skills') });
+    var skills = val('skills') ? val('skills').split(',') : [];
+    function drawChips() {
+      chips.innerHTML = '';
+      skills.forEach(function (s, i) {
+        chips.appendChild(E('span', { 'class': 'chip' }, [s, E('button', { type: 'button', 'aria-label': 'Remove ' + s, onclick: function () { skills.splice(i, 1); drawChips(); } }, ['×'])]));
+      });
+      skillsHidden.value = skills.join(',');
+    }
+    drawChips();
+    var entry = E('input', { type: 'text', id: 'skill-entry', 'aria-label': 'Add a skill' });
+    form.appendChild(E('section', { id: 'skills-section' }, [E('h3', {}, ['Skills']), chips, entry,
+      E('button', { type: 'button', 'class': 'btn light', onclick: function () { var s = entry.value.trim(); if (s) { skills.push(s); entry.value = ''; drawChips(); } } }, ['Add skill']),
+      skillsHidden]));
+
+    // Languages: spoken and written levels; a hidden template row.
+    var langs = E('section', { id: 'languages' }, [E('h3', {}, ['Languages'])]);
+    var names = all('lang_name'), spoken = all('lang_spoken'), written = all('lang_written');
+    var rows = 0;
+    names.forEach(function (n, i) { if (n) { langs.appendChild(langRow(i, n, spoken[i], written[i])); rows++; } });
+    if (!rows) langs.appendChild(langRow(0, '', '', ''));
+    var tpl = langRow(-1, '', '', '', true);
+    langs.appendChild(tpl);
+    langs.appendChild(E('button', { type: 'button', 'class': 'btn light', onclick: function () {
+      var r = langRow(0, '', '', '');
+      langs.insertBefore(r, tpl);
+    } }, ['Add language']));
+    form.appendChild(langs);
+
+    if (account) {
+      form.appendChild(E('h3', {}, ['Create your account']));
+      form.appendChild(text('email', 'Email', true, 'email'));
+      form.appendChild(text('password', 'Password', true, 'password', { autocomplete: 'new-password' }));
+      form.appendChild(text('password_confirm', 'Confirm password', true, 'password', { autocomplete: 'new-password' }));
+      form.appendChild(E('p', {}, [E('button', { type: 'submit', 'class': 'btn' }, ['Create account and continue'])]));
+    } else {
+      form.appendChild(E('p', {}, [E('button', { type: 'submit', 'class': 'btn' }, ['Continue'])]));
+    }
+    m.appendChild(form);
+    // Greyed out until the privacy agreement is accepted.
+    function grey(on) {
+      form.querySelectorAll('input,select,textarea,button').forEach(function (el) {
+        if (el === privacy || el.type === 'hidden') return;
+        el.disabled = on;
+      });
+      tpl.querySelectorAll('select,button').forEach(function (el) { el.disabled = true; });
+    }
+    privacy.addEventListener('change', function () { grey(!privacy.checked); });
+    grey(!privacy.checked);
+  }
+
+  function expRow(i, emp, title, from, to, template) {
+    var row = E('div', { 'class': 'row' + (template ? ' template' : ''), style: template ? 'display:none' : null });
+    row.appendChild(E('h4', {}, ['Experience' + (template ? '' : ' ' + (i + 1))]));
+    [['exp_employer', 'Employer', emp], ['exp_title', 'Job title', title], ['exp_from', 'From (MM/YYYY)', from], ['exp_to', 'To (MM/YYYY)', to]].forEach(function (f) {
+      var id = 'x-' + f[0] + '-' + (++uid);
+      row.appendChild(E('label', { 'for': id }, [f[1]]));
+      row.appendChild(E('input', { type: 'text', id: id, name: f[0], value: f[2] || '' }));
+    });
+    row.appendChild(E('button', { type: 'button', 'class': 'btn light', onclick: function () { row.remove(); } }, ['Remove']));
+    return row;
+  }
+
+  function step2() {
+    var m = single();
+    stepHead(m, 2, 'Experience and Education');
+    var form = E('form', { method: 'post', action: base + '/ApplicationForm' + jobQ + '&step=2', id: 'av-form' });
+    errorsBox(form);
+    // The second résumé upload (the first was on the way in): required, and cleared by a
+    // failed validation without saying so.
+    var token = E('input', { type: 'hidden', name: 'resume_token', value: val('resume_token') });
+    var shown = E('span', { 'class': 'note' }, [val('resume_name') ? 'Uploaded: ' + val('resume_name') : '']);
+    var nameHidden = E('input', { type: 'hidden', name: 'resume_name', value: val('resume_name') });
+    var file = E('input', { type: 'file', id: 'resume', name: 'resume_file', accept: '.pdf,.docx' });
+    file.addEventListener('change', function () {
+      var f = file.files && file.files[0];
+      if (!f) return;
+      form.setAttribute('aria-busy', 'true');
+      var fd = new FormData();
+      fd.append('resume', f);
+      fetch(base + '/ApplicationForm/upload' + jobQ, { method: 'POST', body: fd }).then(function (r) {
+        if (!r.ok) throw new Error(String(r.status));
+        return r.json();
+      }).then(function (x) {
+        token.value = x.token; nameHidden.value = x.name; shown.textContent = 'Uploaded: ' + x.name;
+        form.removeAttribute('aria-busy');
+      }).catch(function () {
+        form.removeAttribute('aria-busy');
+        shown.textContent = 'The upload failed. Try again.';
+      });
+    });
+    form.appendChild(E('section', { id: 'resume-section' }, [E('h3', {}, ['Résumé']), E('label', { 'for': 'resume' }, ['Résumé *']), file, shown, token, nameHidden]));
+
+    var exp = E('section', { id: 'experience' }, [E('h3', {}, ['Work experience'])]);
+    var emps = all('exp_employer'), titles = all('exp_title'), froms = all('exp_from'), tos = all('exp_to');
+    var n = 0;
+    emps.forEach(function (e, i) { if (e || titles[i]) exp.appendChild(expRow(n++, e, titles[i], froms[i], tos[i])); });
+    var tpl = expRow(-1, '', '', '', '', true);
+    exp.appendChild(tpl);
+    exp.appendChild(E('button', { type: 'button', 'class': 'btn light', onclick: function () { exp.insertBefore(expRow(exp.querySelectorAll('.row:not(.template)').length, '', '', '', ''), tpl); } }, ['Add experience']));
+    form.appendChild(exp);
+
+    form.appendChild(E('h3', {}, ['Education']));
+    form.appendChild(text('edu_school', 'School', true));
+    form.appendChild(avSelect('edu_degree', 'Degree', ["Associate's", "Bachelor's", "Master's", 'Doctorate'], false));
+    form.appendChild(avSelect('edu_field', 'Field of study', ['Computer Science', 'Computer Science and Engineering', 'Computer Sciences', 'Computational Science', 'Information Science', 'Engineering'], true, true));
+    form.appendChild(E('p', {}, [
+      E('a', { 'class': 'btn light', href: base + '/ApplicationForm' + jobQ + '&step=1' }, ['Back']), ' ',
+      E('button', { type: 'submit', 'class': 'btn' }, ['Continue'])]));
+    m.appendChild(form);
+  }
+
+  function step3() {
+    var m = single();
+    stepHead(m, 3, 'Questions');
+    var form = E('form', { method: 'post', action: base + '/ApplicationForm' + jobQ + '&step=3', id: 'av-form' });
+    errorsBox(form);
+    var hint = E('p', { 'class': 'note', hidden: true }, ['Type the date as MM/DD/YYYY.']);
+    form.appendChild(E('div', {}, [
+      E('label', { 'for': 'start-date' }, ['Available start date *']),
+      E('div', { 'class': 'inline' }, [E('input', { type: 'text', id: 'start-date', name: 'start_date', placeholder: 'MM/DD/YYYY', value: val('start_date') }),
+        E('button', { type: 'button', 'class': 'btn light', 'aria-label': 'Open calendar', onclick: function () { hint.hidden = !hint.hidden; } }, ['📅'])]),
+      hint]));
+    form.appendChild(text('salary', 'Salary expectation', true, 'number'));
+    form.appendChild(nativeSelect('currency', 'Currency', ['US Dollar (USD)', 'USD - US Dollar', 'USN - US Dollar (Next day)', 'USS - US Dollar (Same day)', 'AUD - Australian Dollar', 'CAD - Canadian Dollar', 'EUR - Euro'], true));
+    form.appendChild(radios('worked_before', 'Have you worked for us before?', ['Yes', 'No'], true));
+    form.appendChild(radios('relocate', 'Are you willing to relocate?', ['Yes', 'No'], false));
+    form.appendChild(E('p', {}, [
+      E('a', { 'class': 'btn light', href: base + '/ApplicationForm' + jobQ + '&step=2' }, ['Back']), ' ',
+      E('button', { type: 'submit', 'class': 'btn' }, ['Continue'])]));
+    m.appendChild(form);
+  }
+
+  function review() {
+    var m = single();
+    stepHead(m, 4, 'Review your application');
+    if (NV.saved) m.appendChild(E('div', { role: 'status', 'class': 'banner' }, ['Your application has been saved.']));
+    var sum = NV.all || {};
+    [['1', 'Personal Information'], ['2', 'Experience and Education'], ['3', 'Questions']].forEach(function (s) {
+      m.appendChild(E('h3', {}, [s[1]]));
+      var dl = E('dl');
+      var v = sum[s[0]] || {};
+      Object.keys(v).forEach(function (k) {
+        if (k === 'resume_token') return;
+        var shown = (v[k] || []).filter(Boolean).join(', ');
+        if (!shown) return;
+        dl.appendChild(E('dt', {}, [k.replace(/_/g, ' ')]));
+        dl.appendChild(E('dd', {}, [shown]));
+      });
+      m.appendChild(dl);
+    });
+    // `Continue` saves the review; it is not the submit.
+    var save = E('form', { method: 'post', action: base + '/ApplicationForm' + jobQ + '&step=4', id: 'av-form' }, [
+      E('input', { type: 'hidden', name: 'reviewed', value: '1' }),
+      E('p', {}, [E('a', { 'class': 'btn light', href: base + '/ApplicationForm' + jobQ + '&step=3' }, ['Back']), ' ',
+        E('button', { type: 'submit', 'class': 'btn light' }, ['Continue'])])]);
+    m.appendChild(save);
+    var submit = E('form', { method: 'post', action: base + '/ApplicationForm/submit' + jobQ, id: 'av-submit' }, [
+      E('input', { type: 'hidden', name: 'action', value: 'submit' }),
+      E('p', {}, [E('button', { type: 'submit', 'class': 'btn' }, ['Submit Application'])])]);
+    m.appendChild(submit);
+  }
+
+  function signIn(m) {
+    var form = E('form', { method: 'post', action: base + '/Login' + jobQ, id: 'av-login' }, [
+      E('label', { 'for': 'li-email' }, ['Email']), E('input', { type: 'email', id: 'li-email', name: 'email' }),
+      E('label', { 'for': 'li-pass' }, ['Password']), E('input', { type: 'password', id: 'li-pass', name: 'password' }),
+      E('p', {}, [E('button', { type: 'submit', 'class': 'btn' }, ['Sign in'])])]);
+    errorsBox(form);
+    m.appendChild(form);
+  }
+
+  var pages = {
+    posting: function () {
+      var w = E('div', { 'class': 'wrap' });
+      var main = E('main', {}, [E('h1', {}, [job.role]), E('p', {}, [job.company + ' · ' + job.location])]);
+      (job.description || '').split('\n').forEach(function (l) { if (l.trim()) main.appendChild(E('p', {}, [l])); });
+      var ld = E('script', { type: 'application/ld+json' });
+      ld.textContent = JSON.stringify({ '@context': 'https://schema.org/', '@type': 'JobPosting', title: job.role, description: job.description,
+        identifier: { '@type': 'PropertyValue', name: job.company, value: job.req }, hiringOrganization: { '@type': 'Organization', name: job.company },
+        jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: job.location } }, datePosted: '2026-11-07' });
+      document.head.appendChild(ld);
+      // The Apply button never changes, applied or not.
+      var aside = E('aside', {}, [E('p', {}, ['Job ID: ' + job.id]), E('a', { 'class': 'btn', href: base + '/ApplicationMethods' + jobQ }, ['Apply']), E('p', {}, [E('a', { href: base + '/JobDetail/' + job.slug + '/' + job.id + '?share=1' }, ['Share this job'])])]);
+      w.appendChild(main);
+      w.appendChild(aside);
+      root.appendChild(w);
+    },
+    methods: function () {
+      var m = single();
+      m.appendChild(E('h1', {}, ['Apply for ' + job.role]));
+      m.appendChild(E('h2', {}, ['Already registered? Sign in']));
+      signIn(m);
+      m.appendChild(E('h2', {}, ['New here?']));
+      m.appendChild(E('p', {}, ['Create your candidate account as part of your application.']));
+      m.appendChild(E('a', { 'class': 'btn light', href: base + '/Register' + jobQ }, ['Register']));
+    },
+    login: function () {
+      var m = single();
+      m.appendChild(E('h1', {}, ['Sign in']));
+      signIn(m);
+      m.appendChild(E('p', {}, [E('a', { href: base + '/Register' + jobQ }, ['Register'])]));
+    },
+    register: function () { personal(true); },
+    step: function () {
+      if (NV.step === 1) personal(false);
+      else if (NV.step === 2) step2();
+      else if (NV.step === 3) step3();
+      else review();
+    },
+    talent: function () {
+      var m = single();
+      m.appendChild(E('h2', {}, ['Join our talent network?']));
+      m.appendChild(E('p', {}, ['Hear about future roles at ' + job.company + '. This is optional.']));
+      m.appendChild(E('form', { method: 'post', action: base + '/TalentNetwork/join' + jobQ }, [
+        E('button', { type: 'submit', 'class': 'btn light' }, ['Join']), ' ',
+        E('a', { 'class': 'btn', href: base + '/Confirmation' + jobQ }, ['No thanks'])]));
+    },
+    confirmation: function () {
+      var m = single();
+      m.appendChild(E('h2', {}, ['Thank you for applying']));
+      m.appendChild(E('p', { role: 'status' }, ['Your application for ' + job.role + ' was received. Reference: ' + (NV.number || '') + '.']));
+      m.appendChild(E('p', {}, [E('a', { href: base + '/MyApplications?offset=0&size=10' }, ['My applications'])]));
+    },
+    home: function () {
+      var m = single();
+      m.appendChild(E('h1', {}, ['Candidate home']));
+      m.appendChild(E('p', {}, ['Welcome back.']));
+      m.appendChild(E('a', { href: base + '/MyApplications?offset=0&size=10' }, ['My applications (' + ((NV.paging || {}).total || 0) + ')']));
+    },
+    list: function () {
+      var m = single();
+      m.appendChild(E('h1', {}, ['My applications']));
+      var t = E('table', {}, [E('thead', {}, [E('tr', {}, ['Job', 'Job ID', 'Applied', 'Status', ''].map(function (h) { return E('th', {}, [h]); }))])]);
+      var tb = E('tbody');
+      (NV.applied || []).forEach(function (r) {
+        var act = r.status === 'Submitted'
+          ? E('form', { method: 'post', action: base + '/MyApplications/withdraw?jobId=' + encodeURIComponent(r.req) }, [E('button', { type: 'submit', 'class': 'btn light' }, ['Withdraw'])])
+          : '';
+        tb.appendChild(E('tr', {}, [E('td', {}, [r.title]), E('td', {}, [r.req]), E('td', {}, [r.date]), E('td', {}, [r.status]), E('td', {}, [act])]));
+      });
+      t.appendChild(tb);
+      m.appendChild(t);
+      var p = NV.paging || { offset: 0, size: 10, total: 0 };
+      var count = (NV.applied || []).length;
+      m.appendChild(E('p', {}, ['Showing ' + (count ? p.offset + 1 : 0) + '–' + (p.offset + count) + ' of ' + p.total]));
+      if (p.offset > 0) m.appendChild(E('a', { href: base + '/MyApplications?offset=' + Math.max(0, p.offset - p.size) + '&size=' + p.size }, ['Previous']));
+      if (p.offset + count < p.total) m.appendChild(E('a', { href: base + '/MyApplications?offset=' + (p.offset + p.size) + '&size=' + p.size, style: 'margin-left:12px' }, ['Next']));
+    }
+  };
+  (pages[NV.page] || function () { single().appendChild(E('h1', {}, ['Page not found'])); })();
+})();
+</script>
+</body>
+</html>

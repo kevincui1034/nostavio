@@ -1,0 +1,477 @@
+/* Settings › BOARDS (round 3, owner G); the section look matches settings.module.css. */
+
+.section {
+  display: grid;
+  padding-top: 1.9rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  min-height: 1.6rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.summary {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.note {
+  margin: 0.75rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+/* ---------------------------------------------------------------- */
+/* The link field                                                    */
+/* ---------------------------------------------------------------- */
+
+.add {
+  display: grid;
+  gap: 0.45rem;
+  padding: 0.9rem 0 0.85rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.addLabel {
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+.addLine {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.addInput {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 38px;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.addInput::placeholder {
+  color: var(--ink-muted);
+}
+
+.addInput:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+}
+
+.addInput:focus {
+  outline: none;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(52, 91, 243, 0.14);
+}
+
+.addInput:disabled {
+  opacity: 0.65;
+}
+
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  height: 36px;
+  padding: 0 1rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.addButton:disabled {
+  cursor: default;
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.addButton:focus-visible,
+.link:focus-visible,
+.domain:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.adding {
+  flex: none;
+  min-width: 7.5rem;
+  justify-content: center;
+}
+
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.65rem;
+  min-height: 1.3rem;
+  margin: 0;
+  padding-left: 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.previewQuiet {
+  color: var(--ink-muted);
+}
+
+.previewDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+.previewCheck {
+  color: var(--ink);
+}
+
+.previewWords {
+  letter-spacing: 0.14em;
+}
+
+.preview[data-kind="board"] .previewWords {
+  color: var(--cobalt-deep);
+}
+
+.previewReason {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+.failLine,
+.rowError {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.failLine::before,
+.rowError::before {
+  content: "✕ ";
+}
+
+/* ---------------------------------------------------------------- */
+/* Rows                                                              */
+/* ---------------------------------------------------------------- */
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto 4.4rem 6.9rem 4.9rem;
+  align-items: center;
+  column-gap: 0.75rem;
+  min-height: 58px;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.row[data-fresh] {
+  animation: fresh 1600ms var(--ease-out);
+}
+
+@keyframes fresh {
+  from {
+    background: var(--cobalt-wash);
+  }
+}
+
+.icon {
+  flex: none;
+}
+
+.who {
+  display: grid;
+  min-width: 0;
+}
+
+.company {
+  overflow: hidden;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink);
+}
+
+.domainLine {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.domain {
+  justify-self: start;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  margin: 0 -0.3rem;
+  padding: 0.05rem 0.3rem;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  text-align: left;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
+}
+
+button.domain {
+  cursor: text;
+  transition: background-color 160ms ease;
+}
+
+button.domain:hover {
+  background: rgba(21, 45, 59, 0.05);
+  color: var(--ink);
+}
+
+.domainEdit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.domainInput {
+  width: 12rem;
+  max-width: 100%;
+  height: 24px;
+  padding: 0 0.4rem;
+  border: 0;
+  border-radius: 6px;
+  outline: none;
+  background: #ffffff;
+  box-shadow:
+    inset 0 0 0 1px rgba(52, 91, 243, 0.7),
+    0 0 0 3px rgba(52, 91, 243, 0.1);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink);
+}
+
+.domainBad {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.system {
+  justify-self: end;
+}
+
+.open,
+.swept {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.openNum {
+  color: var(--ink);
+}
+
+.act {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0 0.1rem;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 0.3em;
+}
+
+.link:hover {
+  color: var(--ink);
+  text-decoration-color: var(--ink);
+}
+
+.link[aria-disabled] {
+  cursor: default;
+  text-decoration-style: dotted;
+}
+
+.ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.askWord {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.ask .link {
+  color: var(--ink);
+}
+
+/* `FAILING · 3 SWEEPS` and the board's own reason, under the row. */
+.failing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.6rem;
+  grid-column: 2 / -1;
+  margin: 0.35rem 0 0;
+}
+
+.failDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--citron);
+  box-shadow: 0 0 0 1px rgba(21, 45, 59, 0.45);
+}
+
+.failWords {
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: var(--citron);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.failWhy {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.rowError {
+  grid-column: 2 / -1;
+}
+
+/* ---------------------------------------------------------------- */
+/* Empty, remote                                                     */
+/* ---------------------------------------------------------------- */
+
+.empty {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 0 0.4rem;
+}
+
+.emptyWord {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.emptyLine {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.remoteNote {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row[data-fresh] {
+    animation: none;
+  }
+}
+
+/* `Remove? Yes No` takes the place of the count and the sweep while it asks. */
+.row[data-asking] .open,
+.row[data-asking] .swept {
+  grid-row: 1;
+  visibility: hidden;
+}
+
+.row[data-asking] .open {
+  grid-column: 4;
+}
+
+.row[data-asking] .swept {
+  grid-column: 5;
+}
+
+.row[data-asking] .act {
+  grid-column: 4 / -1;
+  grid-row: 1;
+}

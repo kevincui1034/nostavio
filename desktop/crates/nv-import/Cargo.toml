@@ -1,0 +1,41 @@
+[package]
+name = "nv-import"
+description = "Round 5: rules-first readers (résumés, LinkedIn exports, trackers, notes folders) and the project finder and GitHub reader. Plain code, no AI, never the bank."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+nv-core.workspace = true
+thiserror.workspace = true
+# Areas A and B add what their readers need (a zip reader, CSV and XLSX, a PDF text reader, an
+# HTTP client for the GitHub API) here, each in their own lines.
+# Area A (readers). flate2: inflating zip entries (the LinkedIn export, XLSX, DOCX; the zip
+# directory itself is read by `zip.rs`, so every limit is ours). csv: tracker and LinkedIn CSV
+# records (quoting, line breaks in cells). pdf-extract: a PDF résumé's text, as nv-agent does.
+# serde_json: a notes bank's JSON block. regex: contact patterns and date shapes.
+flate2 = "1.1"
+csv = "1.4"
+pdf-extract.workspace = true
+serde_json.workspace = true
+regex.workspace = true
+# Area B (projects, GitHub, dependency table). toml, roxmltree, serde_yaml: the manifests'
+# own formats parsed properly (pyproject, Cargo, Pipfile, Gradle catalogs; Maven and .NET XML;
+# pubspec and conda YAML). reqwest + tokio: the GitHub client (its own small runtime on its own
+# thread). base64: a contents answer's encoded body. serde: the API's and the cache's records.
+toml = "1.2"
+roxmltree = "0.21"
+serde_yaml = "0.9"
+serde.workspace = true
+reqwest.workspace = true
+tokio.workspace = true
+base64.workspace = true
+
+[dev-dependencies]
+# Area A: the notes-folder tests' temporary folders.
+tempfile.workspace = true
+
+[lints]
+workspace = true

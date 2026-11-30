@@ -1,0 +1,178 @@
+/* The work strip: a rounded paper strip as wide as the column, directly above the composer.
+   Folded one line; unfolded a small table of the open work. Flat. */
+
+.strip {
+  margin: 0 0 0.55rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(251, 250, 245, 0.62);
+  color: var(--ink);
+  animation: stripIn 280ms var(--ease-out) both;
+}
+
+@keyframes stripIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 0.85rem 0 0.9rem;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: var(--ink);
+  text-align: left;
+}
+
+.head:hover {
+  background: rgba(52, 91, 243, 0.05);
+}
+
+.head:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 1px;
+}
+
+.headLine {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chev {
+  flex: none;
+  color: var(--ink-soft);
+  transition: transform 240ms var(--ease-out);
+}
+
+.strip:not([data-open]) .chev {
+  transform: rotate(180deg);
+}
+
+.body {
+  padding: 0 0.85rem 0.55rem 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.cols {
+  display: flex;
+  margin: 0;
+  padding: 0.55rem 0 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.colsEnd {
+  margin-left: auto;
+}
+
+.rows {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 14px auto minmax(0, 1fr) auto 3.2rem;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 32px;
+}
+
+.kind,
+.status,
+.time {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+}
+
+.kind {
+  color: var(--ink);
+}
+
+.line {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.status {
+  color: var(--ink-soft);
+}
+
+.row[data-status="waiting"] .status {
+  color: var(--ink);
+}
+
+.time {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.glyph,
+.spin {
+  flex: none;
+}
+
+.spin {
+  color: var(--cobalt);
+  animation: ambientStripSpin 900ms linear infinite;
+}
+
+.waitDisc {
+  fill: var(--ink);
+}
+
+.waitBang {
+  stroke: var(--citron);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@keyframes ambientStripSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .spin {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none !important;
+  }
+}
+
+/* A narrow column: the status word gives way to the time. */
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 14px auto minmax(0, 1fr) 3.2rem;
+  }
+
+  .status {
+    display: none;
+  }
+}

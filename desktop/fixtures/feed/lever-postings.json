@@ -1,0 +1,120 @@
+[
+  {
+    "additionalPlain": "The base range for this position in the United States is 118,000 - 142,000 USD plus equity.\n",
+    "additional": "<div>\n<p dir=\"ltr\">The base range for this position in the United States is 118,000 - 142,000 USD plus equity.</p></div>",
+    "categories": {
+      "commitment": "Full-time",
+      "department": "Engineering",
+      "location": "New York, NY",
+      "team": "Payments",
+      "allLocations": ["New York, NY"]
+    },
+    "createdAt": 1794565648197,
+    "updatedAt": 1795000000000,
+    "requisitionCode": "QM-118",
+    "descriptionPlain": "Quillmarsh moves money for independent bookshops.\n",
+    "description": "<div>Quillmarsh moves money for independent bookshops.</div>",
+    "id": "0f3c9a1e-1111-4a5b-9c2d-000000000001",
+    "lists": [
+      {
+        "text": "What you'll do",
+        "content": "<div>\n\n<li>Build the ledger service in Kotlin &amp; Postgres</li><li>Own reconciliation jobs</li></div>"
+      },
+      {
+        "text": "Who you are",
+        "content": "<li>4+ years of backend work</li><li>Comfortable with Kafka</li>"
+      }
+    ],
+    "text": "Backend Engineer, Payments",
+    "country": "US",
+    "workplaceType": "hybrid",
+    "opening": "<div>Quillmarsh moves money for independent bookshops.</div>",
+    "openingPlain": "Quillmarsh moves money for independent bookshops.",
+    "descriptionBody": "",
+    "descriptionBodyPlain": "",
+    "hostedUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-1111-4a5b-9c2d-000000000001",
+    "applyUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-1111-4a5b-9c2d-000000000001/apply",
+    "salaryRange": { "min": 118000, "currency": "USD", "interval": "per-year-salary", "max": 142000 },
+    "salaryDescription": "<div><span style=\"font-size: 10pt\">Base pay only.</span></div>",
+    "salaryDescriptionPlain": "Base pay only."
+  },
+  {
+    "additionalPlain": "",
+    "additional": "",
+    "categories": {
+      "commitment": "Contract",
+      "location": "Foster City, CA",
+      "team": "Field Operations",
+      "allLocations": ["Foster City, CA", "San Diego, CA", "Seattle, WA"]
+    },
+    "createdAt": 1793000000000,
+    "descriptionPlain": "",
+    "description": "<div><b>Field Technician</b> &ndash; keep the scanners in our partner shops working.&nbsp;This is an on-site position.</div>",
+    "id": "0f3c9a1e-2222-4a5b-9c2d-000000000002",
+    "lists": [],
+    "text": "Field Technician",
+    "country": "US",
+    "workplaceType": "onsite",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "",
+    "descriptionBodyPlain": "",
+    "hostedUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-2222-4a5b-9c2d-000000000002",
+    "applyUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-2222-4a5b-9c2d-000000000002/apply",
+    "salaryRange": { "currency": "USD", "interval": "per-hour-wage", "min": 31, "max": 38 }
+  },
+  {
+    "additionalPlain": "",
+    "additional": "<p>Salary: £58,000 &ndash; £66,000 per year.</p>",
+    "categories": {
+      "department": "Design",
+      "location": "London, United Kingdom",
+      "team": "Brand",
+      "allLocations": ["London, United Kingdom"]
+    },
+    "createdAt": 1792000000000,
+    "descriptionPlain": "Shape how readers meet Quillmarsh.",
+    "description": "<p>Shape how readers meet Quillmarsh.</p>",
+    "id": "0f3c9a1e-3333-4a5b-9c2d-000000000003",
+    "lists": [],
+    "text": "Brand Designer",
+    "country": "GB",
+    "workplaceType": "unspecified",
+    "opening": "",
+    "openingPlain": "",
+    "descriptionBody": "",
+    "descriptionBodyPlain": "",
+    "hostedUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-3333-4a5b-9c2d-000000000003",
+    "applyUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-3333-4a5b-9c2d-000000000003/apply"
+  },
+  {
+    "categories": {
+      "commitment": "Full-time Onsite or Remote",
+      "location": "Asia",
+      "allLocations": ["Asia", "Singapore"]
+    },
+    "createdAt": 1791000000000,
+    "description": "<p>Work from anywhere in the region.</p>",
+    "descriptionPlain": "Work from anywhere in the region.",
+    "id": "0f3c9a1e-4444-4a5b-9c2d-000000000004",
+    "lists": [],
+    "text": "Compliance Analyst",
+    "country": null,
+    "workplaceType": "remote",
+    "hostedUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-4444-4a5b-9c2d-000000000004",
+    "applyUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-4444-4a5b-9c2d-000000000004/apply",
+    "salaryRange": { "currency": "SGD", "interval": "per-year-salary", "min": 84000, "max": 96000 }
+  },
+  {
+    "categories": { "location": "Remote" },
+    "createdAt": 1790000000000,
+    "description": "<p>No title: skipped.</p>",
+    "id": "0f3c9a1e-5555-4a5b-9c2d-000000000005",
+    "hostedUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-5555-4a5b-9c2d-000000000005"
+  },
+  {
+    "categories": "Remote",
+    "id": 17,
+    "text": ["wrong", "shape"]
+  }
+]

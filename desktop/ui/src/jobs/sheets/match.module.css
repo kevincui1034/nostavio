@@ -1,0 +1,150 @@
+/* MATCH: the total, then one bar per term on a shared scale with a zero line. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+.total {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: -0.2rem 0 1.2rem;
+}
+
+.numeral {
+  font-family: var(--font-serif);
+  font-size: 3.4rem;
+  font-style: normal;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink);
+}
+
+.totalSide {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.fit i {
+  height: 14px;
+  width: 5px;
+}
+
+.of {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 5.6rem minmax(120px, 1fr) 4.6rem;
+  grid-template-areas:
+    "label track pts"
+    ". note note";
+  align-items: center;
+  column-gap: 0.9rem;
+  row-gap: 0.15rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.label {
+  grid-area: label;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.track {
+  grid-area: track;
+  position: relative;
+  height: 10px;
+}
+
+/* Zero: a hairline across the track (only when a part can go below it). */
+.track[data-zero]::before {
+  content: "";
+  position: absolute;
+  left: var(--zero, 20%);
+  top: -4px;
+  bottom: -4px;
+  width: 1px;
+  background: var(--line-strong);
+}
+
+.max {
+  position: absolute;
+  top: 3px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.bar {
+  position: absolute;
+  top: 1px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--ink);
+}
+
+.row[data-negative] .bar {
+  background: repeating-linear-gradient(135deg, var(--ink-soft) 0 3px, transparent 3px 5px);
+  box-shadow: inset 0 0 0 1px var(--ink-soft);
+}
+
+.rows > .row:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+/* The base: every posting gets it, so its bar is quieter. */
+.row[data-base] .bar {
+  background: var(--ink-soft);
+}
+
+.pts {
+  grid-area: pts;
+  justify-self: end;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.note {
+  grid-area: note;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.reasons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 1rem 0 0;
+}
+
+.reason {
+  display: inline-flex;
+  align-items: center;
+  height: 1.6rem;
+  padding: 0 0.7rem;
+  border-radius: 999px;
+  background: var(--cobalt-wash);
+  font-size: 0.78rem;
+  color: var(--cobalt-deep);
+}

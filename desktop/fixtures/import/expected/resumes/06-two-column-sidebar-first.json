@@ -1,0 +1,223 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "06-two-column-sidebar-first.txt"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "NOAH LINDQVIST",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "noah@lindqvist.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "+1 555 010 9021",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "Minneapolis, MN",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "github",
+      "value": "github.com/noahlq",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "selfIntro",
+      "value": "Data analyst who turns messy event data into decisions product teams act on.",
+      "from": "résumé, PROFILE"
+    },
+    {
+      "field": "languages",
+      "value": "English (native)",
+      "from": "résumé, LANGUAGES"
+    },
+    {
+      "field": "languages",
+      "value": "Swedish (conversational)",
+      "from": "résumé, LANGUAGES"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "education",
+      "name": "University of the North Lakes",
+      "role": "M.S.",
+      "summary": "Statistics",
+      "dates": "2016 – 2018",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "Prairie College",
+      "role": "B.A.",
+      "summary": "Mathematics",
+      "dates": "2012 – 2016",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Juniper Grocery Group",
+      "role": "Senior Data Analyst",
+      "summary": "",
+      "dates": "Apr 2021 – Present",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Built the dbt models behind the weekly basket report used by 40 store managers.",
+          "origin": {
+            "kind": "resume",
+            "file": "06-two-column-sidebar-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Cut the Snowflake bill by 22% by rewriting the five most expensive queries.",
+          "origin": {
+            "kind": "resume",
+            "file": "06-two-column-sidebar-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Snowflake",
+        "dbt"
+      ],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Copperline Insurance",
+      "role": "Data Analyst",
+      "summary": "",
+      "dates": "Jul 2018 – Mar 2021",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Ran 30 pricing A/B tests and wrote up each result for the actuarial team.",
+          "origin": {
+            "kind": "resume",
+            "file": "06-two-column-sidebar-first.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "Python",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "SQL",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "dbt",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé",
+        "Juniper Grocery Group"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Airflow",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Snowflake",
+      "category": "Database",
+      "seenIn": [
+        "résumé",
+        "Juniper Grocery Group"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Tableau",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Looker",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Statistics",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "A/B testing",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "resume",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

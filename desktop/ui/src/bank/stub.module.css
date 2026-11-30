@@ -1,0 +1,263 @@
+/* The résumé stub (area 3): a small boarding-pass sheet. Top rows · perforation · barcode and
+   the ink pill. */
+
+.wrap {
+  display: grid;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 25rem;
+  margin-top: 1.4rem;
+}
+
+.stub {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 22px auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fffefa 0, var(--paper) 120px);
+  box-shadow: var(--shadow-sheet);
+  color: var(--ink);
+}
+
+.top {
+  position: relative;
+  padding: 1.05rem 1.3rem 0.35rem;
+  overflow: clip;
+  border-radius: 17px 17px 0 0;
+}
+
+.eyebrow {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+}
+
+.count {
+  color: var(--ink-muted);
+}
+
+/* One import: the file (cut with an ellipsis) and what it added. */
+.file {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.file .value {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.added {
+  flex: none;
+  font-size: 0.56rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.row[data-older] dd {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.all {
+  margin: 0.15rem 0 0.1rem;
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--cobalt-deep);
+  text-decoration: underline;
+  text-decoration-color: rgba(35, 67, 201, 0.35);
+  text-underline-offset: 0.45em;
+}
+
+.all:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+.rows {
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 5.6rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row dt {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.row dd {
+  min-width: 0;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.value {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transform-origin: 50% 0;
+  animation: tick 420ms var(--ease-out) both;
+}
+
+@keyframes tick {
+  from {
+    opacity: 0;
+    transform: perspective(240px) rotateX(-88deg);
+  }
+}
+
+.empty {
+  color: var(--ink-muted);
+}
+
+/* Reading: the posting sheet's scan line sweeps the rows, again and again. */
+.scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: sweep 1800ms cubic-bezier(0.45, 0, 0.4, 1) infinite;
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  8%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+}
+
+.scanLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.75px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, var(--cobalt) 8%, var(--cobalt) 92%, transparent);
+}
+
+.scanLine::before {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 100%;
+  height: 26px;
+  background: linear-gradient(to top, rgba(52, 91, 243, 0.12), rgba(52, 91, 243, 0));
+}
+
+/* Perforation: dashed tear line with two notches cut into the edges. */
+.perf {
+  position: relative;
+}
+
+.perfLine {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 50%;
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: repeating-linear-gradient(90deg, var(--line-strong) 0 5px, transparent 5px 10px);
+}
+
+.notch {
+  position: absolute;
+  top: 0;
+  width: 11px;
+  height: 22px;
+  background: var(--sky);
+}
+
+.notch[data-side="left"] {
+  left: -1px;
+  border-radius: 0 11px 11px 0;
+  box-shadow:
+    inset -1px 0 0 var(--line),
+    inset 3px 0 4px -2px rgba(21, 45, 59, 0.18);
+}
+
+.notch[data-side="right"] {
+  right: -1px;
+  border-radius: 11px 0 0 11px;
+  box-shadow:
+    inset 1px 0 0 var(--line),
+    inset -3px 0 4px -2px rgba(21, 45, 59, 0.18);
+}
+
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.7rem 0.75rem 1.3rem;
+}
+
+.code {
+  display: block;
+  flex: 0 1 8.5rem;
+  min-width: 5rem;
+  height: 2.4rem;
+  fill: var(--ink);
+}
+
+.codeGhost {
+  opacity: 0.12;
+}
+
+.action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.fail {
+  padding-left: 0.2rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .value,
+  .scan {
+    animation: none;
+  }
+
+  .scan {
+    display: none;
+  }
+}

@@ -1,0 +1,161 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "cv.docx"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Grace Liu",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "grace.liu@mail.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "(555) 010-2468",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "San Mateo, CA",
+      "from": "résumé, contact block"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "job",
+      "name": "Peregrine Health Clinics",
+      "role": "Clinic Operations Manager",
+      "summary": "",
+      "dates": "Jan 2020 – Present",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Run day-to-day operations for six urgent-care clinics with 85 staff.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Opened two new clinics on time and under budget.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Peregrine Health Clinics",
+      "role": "Clinic Supervisor",
+      "summary": "",
+      "dates": "Apr 2017 – Dec 2019",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Built the shared scheduling rota that ended double-booked rooms.",
+          "origin": {
+            "kind": "resume",
+            "file": "cv.docx"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "Bay Shore University",
+      "role": "B.A.",
+      "summary": "Health Administration",
+      "dates": "2013 – 2017",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "Operations",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Budgeting",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Staff scheduling",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Epic",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Excel",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Process improvement",
+      "category": null,
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "resume",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

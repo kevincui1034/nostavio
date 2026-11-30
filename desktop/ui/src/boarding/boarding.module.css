@@ -1,0 +1,106 @@
+/* Boarding (forked from the website's boarding.module.css): the view under the top bar, on the
+   landing's sky; the overlay painted above the scene. Never scrolls. The root is the one place
+   allowed to clip (it is above the scene's perspective container, not between it and a leaf). */
+
+.root {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: clip;
+  overscroll-behavior: none;
+  color: var(--ink);
+  background: var(--sky-canvas);
+}
+
+.scene {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Painted above the scene; only real controls inside opt back in to pointer events. */
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* Round 5, YOUR WORK: the wide work sheet beside the step's copy     */
+/* ---------------------------------------------------------------- */
+
+/* Above the overlay; only the sheet takes the pointer. Left: the copy column (narrowed on this
+   step, overlay.module.css) and a gap; right: clear of the step track and its label. */
+.workLayer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.work {
+  --work-left: calc(var(--gutter) + min(26rem, 32vw) + 1.5rem);
+  position: absolute;
+  top: max(4.5rem, 9%);
+  bottom: max(1.5rem, 6%);
+  left: var(--work-left);
+  right: calc(3vw + 128px);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sheet);
+  color: var(--ink);
+  pointer-events: auto;
+  animation: workIn 420ms var(--ease-out) 120ms both;
+}
+
+@keyframes workIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+}
+
+.workHead {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 54px;
+  padding: 14px 18px 10px 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.workAside {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.next.next {
+  min-height: 42px;
+  padding-left: 18px;
+  font-size: 14.5px;
+}
+
+.next :global(span[data-icon]) {
+  width: 32px;
+  height: 32px;
+}
+
+.workBody {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 45, 59, 0.22) transparent;
+  border-radius: 0 0 17px 17px;
+}

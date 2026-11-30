@@ -1,0 +1,503 @@
+/* Bank › Forms (round 3, owner G). Lives inside the pile's paper (it clips itself). Rows follow
+   the Profile sheet's `name … value` grid. */
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.75rem;
+}
+
+.section {
+  display: grid;
+}
+
+.aside {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.failure {
+  margin-top: 0.55rem;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.row dt {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  overflow-wrap: anywhere;
+}
+
+.row dd {
+  min-width: 0;
+  margin: 0;
+}
+
+/* Rows whose control is wide (pills, chip lists): the label sits level with its first line. */
+.wide {
+  align-items: start;
+}
+
+.wide dt {
+  padding-top: 0.42rem;
+}
+
+.unset,
+.muted {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  min-width: 0;
+}
+
+.toggleName {
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+/* The one-line consequence under a rule (`A SINGLE FIELD GETS 175,000 USD`). */
+.preview {
+  margin: 0;
+  padding: 0.55rem 0 0.6rem calc(8.5rem + 1rem);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  font-variant-numeric: tabular-nums;
+  color: var(--cobalt-deep);
+}
+
+.preview:last-child {
+  border-bottom: 0;
+}
+
+/* FROM BEFORE */
+
+.legacy {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+  color: var(--ink-soft);
+}
+
+.legacyText {
+  overflow-wrap: anywhere;
+}
+
+/* Round 4: `Use it` and `Dismiss` beside the old answer. */
+.legacyActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.legacyError {
+  flex: 0 0 100%;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink);
+}
+
+.before {
+  border-style: dashed;
+}
+
+/* ---------------------------------------------------------------- */
+/* Pills                                                             */
+/* ---------------------------------------------------------------- */
+
+.pills {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 0.62rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(251, 250, 245, 0.7);
+  color: var(--ink-soft);
+  font-size: 0.76rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color 240ms var(--ease-out),
+    border-color 240ms var(--ease-out),
+    color 240ms var(--ease-out);
+}
+
+.pill:hover:not(:disabled):not([aria-pressed="true"]) {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.pill[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.pill:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+
+.pill:focus-visible,
+.orderButton:focus-visible,
+.addButton:focus-visible,
+.quiet:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Add field                                                         */
+/* ---------------------------------------------------------------- */
+
+.add {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.addInput {
+  flex: 1 1 9rem;
+  min-width: 0;
+  height: 30px;
+  padding: 0 0.7rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    background-color 200ms ease;
+}
+
+.addInput::placeholder {
+  color: var(--ink-muted);
+}
+
+.addInput:focus {
+  outline: none;
+  border-style: solid;
+  border-color: var(--cobalt);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(52, 91, 243, 0.12);
+}
+
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: none;
+  height: 30px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.addButton:disabled {
+  cursor: default;
+  border-color: var(--line-strong);
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+/* ---------------------------------------------------------------- */
+/* Ordered chips                                                     */
+/* ---------------------------------------------------------------- */
+
+.order {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.orderList,
+.chipSet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.orderChip,
+.setChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 30px;
+  padding: 0 0.2rem 0 0.35rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: grab;
+  transition:
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    opacity 200ms ease;
+}
+
+.setChip {
+  padding-left: 0.75rem;
+  cursor: default;
+}
+
+.orderChip[data-dragging] {
+  opacity: 0.45;
+}
+
+.orderChip[data-over] {
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(52, 91, 243, 0.12);
+}
+
+.orderChip[data-moved] {
+  animation: settle 420ms var(--ease-out);
+}
+
+@keyframes settle {
+  from {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: 0 6px 14px -8px rgba(21, 45, 59, 0.5);
+  }
+}
+
+.orderNum {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.orderText {
+  padding: 0 0.15rem 0 0.1rem;
+}
+
+.orderTools {
+  display: inline-flex;
+  align-items: center;
+}
+
+.orderButton,
+.quiet {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.orderButton:hover:not(:disabled),
+.quiet:hover {
+  background: rgba(21, 45, 59, 0.08);
+  color: var(--ink);
+}
+
+.orderButton:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+
+/* ---------------------------------------------------------------- */
+/* Country rows                                                      */
+/* ---------------------------------------------------------------- */
+
+.countries {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.countryList {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.countryRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.countryName {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------- */
+/* Blocks: languages, a new language or rating subject                */
+/* ---------------------------------------------------------------- */
+
+.block {
+  display: grid;
+  padding: 0.55rem 0 0.2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.block .row {
+  padding: 0.35rem 0;
+  border-bottom: 0;
+}
+
+.blockHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.blockName {
+  flex: 1 1 auto;
+}
+
+.adding {
+  padding-top: 0.75rem;
+}
+
+.adding .row dt {
+  color: var(--ink-muted);
+}
+
+/* ---------------------------------------------------------------- */
+/* Standing answers                                                  */
+/* ---------------------------------------------------------------- */
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr) auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.pairTopic {
+  color: var(--ink);
+}
+
+.pairAnswer {
+  font-weight: 600;
+}
+
+.pairAdd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.7fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0 0.2rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* Day field                                                         */
+/* ---------------------------------------------------------------- */
+
+.dayInput {
+  height: 34px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.04em;
+}
+
+.dayInput:focus {
+  outline: none;
+  border-color: var(--cobalt);
+  box-shadow: 0 0 0 3px rgba(52, 91, 243, 0.14);
+}
+
+@media (max-width: 1279px) {
+  .row {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .preview {
+    padding-left: calc(7.5rem + 0.75rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orderChip[data-moved] {
+    animation: none;
+  }
+}

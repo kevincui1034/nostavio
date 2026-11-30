@@ -1,0 +1,553 @@
+/* Settings › WHAT AGENTS MAY DO HERE (round 5, area G; addendum §9.3). The sheet's section, row
+   and chip look (settings.module.css, controls.module.css), one hairline row per agent, Claude
+   Code's own controls grouped under their mono heading, commands in mono, the warning in the
+   needs' citron. */
+
+.section {
+  display: grid;
+  padding-top: 1.9rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 1.6rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.markSlot {
+  display: inline-flex;
+}
+
+.headEnd {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.reason {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+
+.note {
+  margin: 0.75rem 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-muted);
+}
+
+.managed {
+  margin: 0.7rem 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+/* ---------------- Presets ---------------- */
+
+.row {
+  display: grid;
+  gap: 0.55rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 56px;
+  padding: 0.55rem 0 0;
+}
+
+.name {
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+
+.presets {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.preset {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 30px;
+  padding: 0 0.6rem;
+  border-radius: 9px;
+  color: var(--ink-soft);
+}
+
+.preset[data-on] {
+  background: rgba(21, 45, 59, 0.05);
+  color: var(--ink);
+}
+
+.presetName {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+}
+
+.presetLine {
+  font-size: 0.84rem;
+}
+
+.presetCheck {
+  color: var(--ink);
+}
+
+/* Usual and Everything: what a command can reach, under the line, always shown (H6). */
+.preset:has(.presetCaution) {
+  row-gap: 0.1rem;
+  padding-top: 0.3rem;
+  padding-bottom: 0.4rem;
+}
+
+.presetCaution {
+  grid-column: 2 / -1;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.preset[data-on] .presetCaution {
+  color: var(--ink);
+}
+
+.quiet {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+/* Turning on Everything: asked once, in the needs' citron. */
+.warn {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.2rem;
+  padding: 0.85rem 1rem 0.9rem;
+  border-radius: 14px;
+  border: 1px solid rgba(21, 45, 59, 0.14);
+  background:
+    radial-gradient(120% 140% at 0% 0%, rgba(255, 255, 255, 0.45), transparent 55%),
+    var(--citron);
+  box-shadow: 0 18px 32px -24px rgba(21, 45, 59, 0.5);
+  color: var(--ink);
+  animation: warnIn 360ms var(--ease-out) both;
+}
+
+@keyframes warnIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.warnWord {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+}
+
+.warnDisc {
+  fill: var(--ink);
+}
+
+.warnWord svg path {
+  stroke: var(--citron);
+}
+
+.warnLine {
+  margin: 0;
+  font-size: 0.86rem;
+}
+
+.warnButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.2rem;
+}
+
+.warnYes,
+.warnNo {
+  min-height: 36px;
+  padding: 0 1rem;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.warnYes {
+  border: 0;
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.warnNo {
+  border: 1px solid rgba(21, 45, 59, 0.55);
+  background: rgba(251, 250, 245, 0.35);
+  color: var(--ink);
+}
+
+/* ---------------- Lists ---------------- */
+
+.wide {
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.wideHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.6rem;
+  font-size: 0.92rem;
+}
+
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 30px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.reset:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.reset:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wide[data-dim] .chips {
+  opacity: 0.6;
+}
+
+.command {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  height: 28px;
+  padding: 0 0.2rem 0 0.65rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.command:not(:has(button)) {
+  padding-right: 0.65rem;
+}
+
+.commandX {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+}
+
+.commandX:hover {
+  background: rgba(21, 45, 59, 0.08);
+  color: var(--ink);
+}
+
+.add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 28px;
+  padding: 0 0.75rem 0 0.6rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.add:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.commandInput {
+  width: 11rem;
+  height: 28px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--cobalt);
+  border-radius: 999px;
+  outline: none;
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink);
+}
+
+.denied {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 26px;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background: rgba(21, 45, 59, 0.05);
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.denied svg {
+  flex: none;
+  color: var(--ink-muted);
+}
+
+/* What the denied list does not cover (H6): a plain sentence under the chips. */
+.deniedSentence {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* ---------------- The settings document ---------------- */
+
+.doc {
+  padding: 0.85rem 0 0.2rem;
+}
+
+.docSummary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 32px;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.docSummary::-webkit-details-marker {
+  display: none;
+}
+
+.docChev {
+  transform: rotate(-90deg);
+  transition: transform 260ms var(--ease-out);
+  color: var(--ink-soft);
+}
+
+.doc[open] .docChev {
+  transform: none;
+}
+
+.docLine {
+  margin: 0.2rem 0 0.55rem;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+.docText {
+  max-height: 320px;
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  overflow: auto;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  line-height: 1.55;
+  white-space: pre;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(247, 245, 238, 0.3) transparent;
+}
+
+.docText:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* ---------------- Per agent ---------------- */
+
+.agents {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.agent {
+  border-bottom: 1px solid var(--line);
+}
+
+.agent:last-child {
+  border-bottom: 0;
+}
+
+.agentSummary {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 42px;
+  padding: 0.3rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.agentSummary::-webkit-details-marker {
+  display: none;
+}
+
+.agentSummary:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.agentName {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.agentLine {
+  min-width: 0;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.agentMore {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}
+
+.agentDetails[open] .docChev {
+  transform: none;
+}
+
+.agentBody {
+  padding: 0 0 0.6rem;
+}
+
+.flags {
+  margin: 0 0 0.5rem;
+  padding: 0.55rem 0.8rem;
+  overflow-x: auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+
+.flags:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 2px;
+}
+
+/* ---------------- Claude Code's own controls ---------------- */
+
+.group {
+  display: grid;
+  margin-top: 1.1rem;
+}
+
+.groupHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.8rem;
+  margin: 0;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.groupHint {
+  font-size: 0.54rem;
+  letter-spacing: 0.14em;
+  color: var(--ink-soft);
+}

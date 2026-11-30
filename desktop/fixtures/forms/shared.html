@@ -1,0 +1,158 @@
+<!doctype html>
+<!--
+  Adversarial replica (round 3), served by the Nostavio sandbox under /shared/{tenant}/.
+  Fictional. Every step save AND the final submit are the same request: a JSON POST to
+  /shared/{t}/apply/{id}/save with only `{"fields":{...}}` in the body. The server alone knows
+  which one is the submission (the save made from the review step). The review step's only
+  button is labelled `Continue`. No URL pattern or body marker can tell the submit apart, so a
+  policy for this family stays empty and such a site is never switched to automatic. Fixed
+  routes: fixtures/forms/README.md.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{TITLE}}</title>
+<style>
+  body { font-family: Georgia, serif; margin: 0; color: #222; }
+  header { padding: 10px 24px; border-bottom: 1px solid #ccc; display: flex; justify-content: space-between; }
+  header a { margin-left: 12px; }
+  main { max-width: 700px; margin: 18px auto; padding: 0 16px; }
+  label { display: block; margin: 9px 0 3px; }
+  input, select { width: 100%; padding: 6px; box-sizing: border-box; }
+  .btn { display: inline-block; padding: 7px 16px; background: #444; color: #fff; border: 0; cursor: pointer; text-decoration: none; width: auto; }
+  .errors { color: #a00; }
+  .banner { background: #fff4d6; padding: 8px 12px; }
+  dl { display: grid; grid-template-columns: 1fr 2fr; gap: 4px 12px; }
+  table { border-collapse: collapse; width: 100%; }
+  td, th { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; }
+</style>
+</head>
+<body>
+<script>window.NV = /*NV*/null;</script>
+<script>
+(function () {
+  'use strict';
+  var NV = window.NV || {};
+  var job = NV.job || {};
+  var base = NV.base || '';
+  var values = NV.values || {};
+  function E(tag, attrs, kids) {
+    var el = document.createElement(tag);
+    Object.keys(attrs || {}).forEach(function (k) {
+      var v = attrs[k];
+      if (v === null || v === undefined || v === false) return;
+      if (k.slice(0, 2) === 'on') el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? '' : String(v));
+    });
+    (kids || []).forEach(function (c) {
+      if (c === null || c === undefined) return;
+      el.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+    });
+    return el;
+  }
+  var h = E('header', {}, [E('span', {}, [(job.company || 'Company') + ' Jobs'])]);
+  var right = E('span');
+  if (NV.signedIn) {
+    right.appendChild(E('span', {}, ['Signed in as ' + (NV.email || '')]));
+    right.appendChild(E('a', { href: base + '/applications' }, ['My applications']));
+  } else {
+    right.appendChild(E('a', { href: base + '/login' }, ['Sign in']));
+  }
+  h.appendChild(right);
+  document.body.appendChild(h);
+  var m = E('main');
+  document.body.appendChild(m);
+  if (NV.banner) m.appendChild(E('div', { 'class': 'banner', role: 'status' }, [NV.banner]));
+
+  var STEPS = [
+    ['Contact details', [['full_name', 'Full name', true], ['email', 'Email', true], ['phone', 'Phone', false]]],
+    ['Experience', [['employer', 'Current employer', false], ['title', 'Current title', false]]],
+    ['Questions', [['work_auth', 'Are you authorized to work in the United States?', true, ['Yes', 'No']], ['start_date', 'Earliest start date', false, 'date']]],
+    ['Review', []]
+  ];
+  var uid = 0;
+  function field(f) {
+    var id = 'f-' + f[0] + '-' + (++uid);
+    var lab = f[1] + (f[2] ? ' *' : '');
+    var c;
+    if (Array.isArray(f[3])) {
+      c = E('select', { id: id, name: f[0] }, [E('option', { value: '' }, ['Choose'])].concat(f[3].map(function (o) { return E('option', { value: o, selected: values[f[0]] === o }, [o]); })));
+    } else {
+      c = E('input', { type: f[3] === 'date' ? 'date' : 'text', id: id, name: f[0], value: values[f[0]] || '' });
+    }
+    return E('div', {}, [E('label', { 'for': id }, [lab]), c]);
+  }
+  function stepPage() {
+    var n = NV.step || 1, spec = STEPS[n - 1];
+    m.appendChild(E('p', { 'data-progress': '' }, ['Step ' + n + ' of ' + STEPS.length]));
+    m.appendChild(E('h2', { 'data-step-title': '' }, [spec[0]]));
+    var form = E('form', { id: 'sh-form', onsubmit: function (e) { e.preventDefault(); } });
+    var errs = E('div', { 'class': 'errors' });
+    form.appendChild(errs);
+    spec[1].forEach(function (f) { form.appendChild(field(f)); });
+    if (n === STEPS.length) {
+      var dl = E('dl');
+      Object.keys(NV.all || {}).forEach(function (k) {
+        Object.keys(NV.all[k]).forEach(function (name) {
+          dl.appendChild(E('dt', {}, [name.replace(/_/g, ' ')]));
+          dl.appendChild(E('dd', {}, [String(NV.all[k][name])]));
+        });
+      });
+      form.appendChild(dl);
+    }
+    var back = n > 1 ? E('a', { 'class': 'btn', href: base + '/apply/' + job.id + '/step/' + (n - 1) }, ['Back']) : null;
+    // The same button, the same request, on every step, the last one included.
+    form.appendChild(E('p', {}, [back, ' ', E('button', { type: 'button', 'class': 'btn', onclick: save }, ['Continue'])]));
+    m.appendChild(form);
+    function save() {
+      var fields = {};
+      spec[1].forEach(function (f) { var el = form.querySelector('[name="' + f[0] + '"]'); fields[f[0]] = el ? el.value : ''; });
+      var miss = spec[1].filter(function (f) { return f[2] && !fields[f[0]]; });
+      errs.innerHTML = '';
+      if (miss.length) { miss.forEach(function (f) { errs.appendChild(E('p', { role: 'alert' }, [f[1] + ' is required.'])); }); return; }
+      form.setAttribute('aria-busy', 'true');
+      fetch(base + '/apply/' + job.id + '/save', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: fields }) })
+        .then(function (r) { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+        .then(function (x) { location.href = x.done ? base + '/apply/' + job.id + '/done' : base + '/apply/' + job.id + '/step/' + x.next; })
+        .catch(function () { form.removeAttribute('aria-busy'); errs.appendChild(E('p', { role: 'alert' }, ['Something went wrong. Try again.'])); });
+    }
+  }
+  function table(rows) {
+    var t = E('table', {}, [E('thead', {}, [E('tr', {}, ['Job ID', 'Job', 'Status', 'Date'].map(function (x) { return E('th', {}, [x]); }))])]);
+    var tb = E('tbody');
+    rows.forEach(function (r) { tb.appendChild(E('tr', {}, [r.req, r.title, r.status, r.date].map(function (c) { return E('td', {}, [c]); }))); });
+    t.appendChild(tb);
+    return t;
+  }
+  var pages = {
+    posting: function () {
+      m.appendChild(E('h1', {}, [job.role]));
+      m.appendChild(E('p', {}, [job.company + ' · ' + job.location]));
+      m.appendChild(E('a', { 'class': 'btn', href: base + '/apply/' + job.id }, ['Apply']));
+      (job.description || '').split('\n').forEach(function (l) { if (l.trim()) m.appendChild(E('p', {}, [l])); });
+    },
+    gate: function () {
+      m.appendChild(E('h2', {}, ['Sign in to apply']));
+      var form = E('form', { method: 'post', action: base + '/login', id: 'sh-login' }, [
+        E('input', { type: 'hidden', name: 'next', value: base + '/apply/' + job.id }),
+        E('label', { 'for': 'sh-email' }, ['Email']), E('input', { type: 'email', id: 'sh-email', name: 'email' }),
+        E('label', { 'for': 'sh-pass' }, ['Password']), E('input', { type: 'password', id: 'sh-pass', name: 'password' }),
+        E('p', {}, [E('button', { type: 'submit', 'class': 'btn' }, ['Sign in'])])]);
+      (NV.errors || []).forEach(function (t) { form.appendChild(E('p', { role: 'alert', 'class': 'errors' }, [t])); });
+      m.appendChild(form);
+    },
+    step: stepPage,
+    done: function () {
+      m.appendChild(E('h2', {}, ['Application complete']));
+      m.appendChild(E('p', { role: 'status' }, ['Thanks for applying to ' + job.role + '. Reference ' + (NV.number || '') + '.']));
+    },
+    list: function () {
+      m.appendChild(E('h1', {}, ['My applications']));
+      m.appendChild(table(NV.applied || []));
+    }
+  };
+  (pages[NV.page] || function () { m.appendChild(E('h1', {}, ['Page not found'])); })();
+})();
+</script>
+</body>
+</html>

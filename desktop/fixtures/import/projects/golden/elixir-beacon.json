@@ -1,0 +1,34 @@
+{
+  "card": {
+    "commits": null,
+    "files": 5,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 4,
+        "language": "Elixir"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 27,
+    "manifests": [
+      "mix.exs"
+    ],
+    "readmeLine": "Lighthouse keeper rota, with a GraphQL API for the harbour office.",
+    "readmeTitle": "Beacon",
+    "remote": null,
+    "stack": [
+      "PostgreSQL",
+      "GraphQL"
+    ],
+    "yourShare": null
+  },
+  "name": "Beacon",
+  "skills": [
+    "PostgreSQL",
+    "GraphQL",
+    "Elixir"
+  ],
+  "summary": "Lighthouse keeper rota, with a GraphQL API for the harbour office."
+}

@@ -1,0 +1,31 @@
+{
+  "additionalPlain": "",
+  "additional": "",
+  "categories": {
+    "commitment": "Full-time",
+    "department": "Engineering",
+    "location": "New York, NY",
+    "team": "Payments",
+    "allLocations": ["New York, NY"]
+  },
+  "createdAt": 1794565648197,
+  "descriptionPlain": "Quillmarsh moves money for independent bookshops.\n",
+  "description": "<div>Quillmarsh moves money for independent bookshops.</div>",
+  "id": "0f3c9a1e-1111-4a5b-9c2d-000000000001",
+  "lists": [
+    {
+      "text": "What you'll do",
+      "content": "<div>\n\n<li>Build the ledger service in Kotlin &amp; Postgres</li></div>"
+    }
+  ],
+  "text": "Backend Engineer, Payments",
+  "country": "US",
+  "workplaceType": "hybrid",
+  "opening": "",
+  "openingPlain": "",
+  "descriptionBody": "",
+  "descriptionBodyPlain": "",
+  "hostedUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-1111-4a5b-9c2d-000000000001",
+  "applyUrl": "https://jobs.lever.co/quillmarsh/0f3c9a1e-1111-4a5b-9c2d-000000000001/apply",
+  "salaryRange": { "min": 118000, "currency": "USD", "interval": "per-year-salary", "max": 142000 }
+}

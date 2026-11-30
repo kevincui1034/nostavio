@@ -1,0 +1,267 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "09-pipes-one-line.txt"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Sam Okonkwo-Reyes",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "sam@okreyes.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "555-010-3141",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "Austin, TX",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "website",
+      "value": "okreyes.example",
+      "from": "résumé, contact block"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "job",
+      "name": "Mesquite Labs",
+      "role": "Full-Stack Developer",
+      "summary": "",
+      "dates": "Mar 2022 – Present",
+      "location": "Austin, TX",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Built the customer portal in Next.js and TypeScript on a FastAPI back end.",
+          "origin": {
+            "kind": "resume",
+            "file": "09-pipes-one-line.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Cut page load time from 4.1 s to 1.3 s by moving reports to background jobs.",
+          "origin": {
+            "kind": "resume",
+            "file": "09-pipes-one-line.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "TypeScript",
+        "Next.js",
+        "FastAPI"
+      ],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Bluebonnet Robotics",
+      "role": "Software Engineer Intern",
+      "summary": "",
+      "dates": "May 2021 – Aug 2021",
+      "location": "Austin, TX",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Wrote the ROS bridge that streams arm telemetry to the web dashboard.",
+          "origin": {
+            "kind": "resume",
+            "file": "09-pipes-one-line.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "project",
+      "name": "Ledgerly",
+      "role": "",
+      "summary": "shared household budgets",
+      "dates": "",
+      "location": "",
+      "link": "github.com/okreyes/ledgerly",
+      "bullets": [
+        {
+          "text": "Splits bills by rule and sends a monthly summary to each member.",
+          "origin": {
+            "kind": "resume",
+            "file": "09-pipes-one-line.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Next.js",
+        "Prisma",
+        "PostgreSQL"
+      ],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "project",
+      "name": "Trailhead Weather",
+      "role": "",
+      "summary": "offline-first PWA for hikers",
+      "dates": "",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Caches seven-day forecasts for saved trails.",
+          "origin": {
+            "kind": "resume",
+            "file": "09-pipes-one-line.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "Texas Hill Country University",
+      "role": "B.S.",
+      "summary": "Computer Science",
+      "dates": "2018 – 2022",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "TypeScript",
+      "category": "Languages",
+      "seenIn": [
+        "résumé",
+        "Mesquite Labs"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Python",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "SQL",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "React",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Next.js",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "résumé",
+        "Mesquite Labs",
+        "Ledgerly"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "FastAPI",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "résumé",
+        "Mesquite Labs"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Prisma",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "résumé",
+        "Ledgerly"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Docker",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "AWS",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "GitHub Actions",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "Database",
+      "seenIn": [
+        "Ledgerly"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "resume",
+    "score": 94,
+    "unplaced": [
+      "Full-Stack Developer"
+    ],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

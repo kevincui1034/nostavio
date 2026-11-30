@@ -1,0 +1,744 @@
+/* Overlay (forked from the website; sign-up spec §11) — screen space above the still scene, in the landing's type and
+ * finish (journey/overlay.module.css). The layer has pointer-events: none; only real controls
+ * opt back in.
+ *
+ * Screen zones: copy column at the left gutter, min(34rem, 38vw) wide (36vw on tablet),
+ * centred on the sheet's band (top 12% → bottom 10%); track inside the right 6% margin.
+ * Phones: copy between the header and 26% of the height; the track becomes a 2px line.
+ * Nothing here enters the sheet's focus box (desktop left 54% → right 6%; phones top 28%).
+ */
+
+/* ---------------------------------------------------------------- */
+/* Header — the landing header's metrics                             */
+/* ---------------------------------------------------------------- */
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 64px;
+  padding: 0 var(--gutter);
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  margin-left: -0.35rem;
+  padding: 0 0.35rem;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-decoration: none;
+  pointer-events: auto;
+}
+
+.wordmark svg {
+  transition: transform 600ms var(--ease-out);
+}
+
+.wordmark:hover svg {
+  transform: rotate(45deg);
+}
+
+/* The flight deck top bar's `* SAMPLE DATA` / `* PROTOTYPE` note. */
+.note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.asterisk {
+  color: var(--cobalt);
+}
+
+/* Phones: a 2px cobalt line under the header, filling in sevenths. */
+.progress {
+  display: none;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Copy column — one block per step, stacked in one place            */
+/* ---------------------------------------------------------------- */
+
+.main {
+  position: absolute;
+  inset: 0;
+}
+
+.column {
+  position: absolute;
+  top: 12%;
+  bottom: 10%;
+  left: var(--gutter);
+  width: min(34rem, 38vw);
+}
+
+/* Every block hangs from the same line (a little above the band's centre), so each line turns
+   over in the place of the one before it, like a split-flap. */
+.block,
+.leaving {
+  position: absolute;
+  top: calc(50% - 6.5rem);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* In: each line turns over into place, hinged on its top edge, from below (the landing's
+   stage copy, state-driven). It waits for the outgoing lines to be mostly gone. */
+.block > * {
+  transform-origin: 50% 0;
+  animation: lineIn 420ms var(--ease-out) both;
+  animation-delay: calc(260ms + var(--i) * 55ms);
+}
+
+/* Out: each line lifts and tips back about its bottom edge. The block's own animation ends
+   once its last line has gone (the component then unmounts it); it hides it regardless. */
+.leaving {
+  animation: gone 600ms linear both;
+}
+
+.leaving > * {
+  transform-origin: 50% 100%;
+  animation: lineOut 420ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+@keyframes lineIn {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(45%) rotateX(-70deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg);
+  }
+}
+
+@keyframes lineOut {
+  from {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg);
+  }
+  to {
+    opacity: 0;
+    transform: perspective(900px) translateY(-35%) rotateX(70deg);
+  }
+}
+
+@keyframes gone {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Shared mono eyebrow (the landing's stage eyebrow). */
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  color: var(--ink-soft);
+}
+
+.num {
+  color: var(--cobalt);
+}
+
+.line {
+  /* Room to stay on one line without reaching the focus box (left 54%). */
+  width: max-content;
+  max-width: calc(54vw - var(--gutter) - 2.5rem);
+  margin: 1.1rem 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(2.4rem, 4.8vw, 4.6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.chipRow {
+  margin: 1.5rem 0 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2rem;
+  padding: 0 0.9rem 0 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: rgba(251, 250, 245, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.chip::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+.demoRow {
+  margin: 1.2rem 0 0;
+}
+
+/* ---- Scouting line (06 and cleared): arc or check + scoutLine()'s mono text. ---- */
+
+.scoutRow {
+  margin: 1.1rem 0 0;
+}
+
+/* Cleared has no chip: the line keeps the chip's distance from the headline. */
+.line + .scoutRow {
+  margin-top: 1.5rem;
+}
+
+.scout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+  transform-origin: 50% 0;
+  animation: scoutIn 420ms var(--ease-out) both;
+}
+
+.scout[data-done] {
+  color: var(--ink);
+}
+
+/* Running → ready turns over in place, like a flap coming to rest. */
+@keyframes scoutIn {
+  from {
+    opacity: 0;
+    transform: perspective(600px) translateY(40%) rotateX(-70deg);
+  }
+}
+
+.scoutMark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  color: var(--cobalt);
+}
+
+.scout[data-done] .scoutMark {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(52, 91, 243, 0.35);
+}
+
+.arc {
+  animation: spin 900ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* The count rolls up like a split-flap when it changes. */
+.roll {
+  position: relative;
+  display: inline-grid;
+  clip-path: inset(-0.15em -0.2em);
+}
+
+.roll > span {
+  grid-area: 1 / 1;
+  text-align: right;
+}
+
+.rollIn {
+  animation: rollIn 420ms var(--ease-out) both;
+}
+
+.rollOut {
+  animation: rollOut 420ms var(--ease-out) both;
+}
+
+@keyframes rollIn {
+  from {
+    transform: translateY(80%) rotateX(-70deg);
+    opacity: 0;
+  }
+}
+
+@keyframes rollOut {
+  to {
+    transform: translateY(-80%) rotateX(70deg);
+    opacity: 0;
+  }
+}
+
+/* The landing's underlined mono side link. */
+.demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
+  pointer-events: auto;
+  transition: text-decoration-color 240ms var(--ease-out);
+}
+
+.demo:hover {
+  text-decoration-color: var(--ink);
+}
+
+.demo span {
+  display: inline-block;
+  transition: transform 300ms var(--ease-out);
+}
+
+.demo:hover span {
+  transform: translateX(3px);
+}
+
+/* The leaving block takes neither pointer nor focus (it is also inert). */
+.leaving,
+.leaving * {
+  pointer-events: none !important;
+}
+
+/* ---------------------------------------------------------------- */
+/* Track — the landing's track, seven nodes, as a progress indicator */
+/* (≥860px). The dart glides to the current node along the wire.     */
+/* Nodes are a touch smaller than the landing's so seven sit evenly  */
+/* on the same length with the dart clear of the next one.           */
+/* ---------------------------------------------------------------- */
+
+.track {
+  --len: clamp(180px, 34vh, 300px);
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 3vw;
+  width: 0;
+  height: var(--len);
+  transform: translateY(-50%);
+  animation: trackIn 500ms var(--ease-out) 200ms both;
+}
+
+@keyframes trackIn {
+  from {
+    opacity: 0;
+  }
+}
+
+.wire,
+.wireDone {
+  position: absolute;
+  left: -0.5px;
+  top: 0;
+  width: 1px;
+  height: 100%;
+}
+
+/* The hairline runs on a little past CLEARED, fading out, so the dart has wire under it at the end. */
+.wire {
+  height: calc(100% + 36px);
+  background: linear-gradient(var(--line-strong) calc(100% - 40px), transparent);
+}
+
+.wireDone {
+  background: var(--ink);
+  opacity: 0.6;
+  transform-origin: 50% 0;
+  transform: scaleY(var(--ride));
+  transition: transform 600ms var(--ease-out);
+}
+
+.nodes {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.node {
+  position: absolute;
+  left: 0;
+  top: calc(var(--at) * var(--len));
+  width: 0;
+  height: 0;
+}
+
+.dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  transform: translate(-50%, -50%);
+  transition:
+    width 300ms var(--ease-out),
+    height 300ms var(--ease-out),
+    background-color 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out);
+}
+
+.node[data-state="done"] .dot {
+  background: var(--ink);
+  box-shadow: none;
+}
+
+.node[data-state="current"] .dot {
+  width: 13px;
+  height: 13px;
+  background: var(--paper);
+  box-shadow:
+    inset 0 0 0 1.5px var(--cobalt),
+    0 0 0 3px rgba(52, 91, 243, 0.12);
+}
+
+.core {
+  position: relative;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+.core::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cobalt);
+  animation: corePulse 1.8s var(--ease-out) infinite;
+}
+
+@keyframes corePulse {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(3.2);
+    opacity: 0;
+  }
+}
+
+/* Labels stay in the accessibility tree; only the current one shows. */
+.nodeLabel {
+  position: absolute;
+  right: 14px;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  opacity: 0;
+  transform: translate(4px, -50%);
+  transition:
+    opacity 260ms var(--ease-out),
+    transform 360ms var(--ease-out);
+}
+
+.node[data-state="current"] .nodeLabel {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.dart {
+  position: absolute;
+  z-index: 1;
+  left: -7px;
+  /* centre 16px past the node it stands on, clear of the current ring's halo */
+  top: 9px;
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  transform: translateY(calc(var(--ride) * var(--len)));
+  transition: transform 600ms var(--ease-out);
+}
+
+/* A small gap in the wire around the dart. */
+.dart::before {
+  content: "";
+  position: absolute;
+  inset: -1px 2px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--sky) 55%, transparent);
+}
+
+/* The Dart's nose points up-right (heading ≈64°); turn it to fly straight down. */
+.dartIcon {
+  position: relative;
+  transform: rotate(116deg);
+  filter: drop-shadow(0 2px 1.5px rgba(21, 45, 59, 0.22));
+}
+
+/* ---------------------------------------------------------------- */
+/* Tablet 860–1099                                                   */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 1099px) {
+  .column {
+    width: min(34rem, 36vw);
+  }
+
+  .line {
+    max-width: calc(50vw - var(--gutter) - 2rem);
+  }
+
+  /* The 6% margin is too narrow here for a standing label beside the sheet. */
+  .node[data-state="current"] .nodeLabel {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Phones < 860                                                      */
+/* ---------------------------------------------------------------- */
+
+@media (max-width: 859px) {
+  .header {
+    padding: 0 16px;
+  }
+
+  .wide {
+    display: none;
+  }
+
+  .progress {
+    display: block;
+    position: absolute;
+    z-index: 3;
+    top: 64px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--cobalt);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--fill));
+    transition: transform 600ms var(--ease-out);
+    animation: grow 600ms var(--ease-out) 200ms backwards;
+  }
+
+  .track {
+    display: none;
+  }
+
+  /* Between the header and 26% of the height, above the sheet (top 28%). */
+  .column {
+    top: 66px;
+    bottom: 74%;
+    left: 16px;
+    right: 16px;
+    width: auto;
+  }
+
+  /* Eyebrow and line run full width; the chip and the demo link share the last row. */
+  .block,
+  .leaving {
+    top: clamp(0.5rem, 3.2svh, 1.6rem);
+    flex-flow: row wrap;
+    align-items: center;
+    column-gap: 1.1rem;
+  }
+
+  .eyebrow,
+  .line {
+    flex: 0 0 100%;
+  }
+
+  .line {
+    width: auto;
+    max-width: none;
+    margin-top: 0.55rem;
+    font-size: clamp(2rem, 8.5vw, 2.6rem);
+  }
+
+  /* `What do you want next?` and its kin: one line on a phone, never into the sheet. */
+  .line[data-long] {
+    font-size: clamp(1.75rem, 7.6vw, 2.3rem);
+  }
+
+  .scoutRow {
+    margin-top: 0.55rem;
+  }
+
+  .scout {
+    font-size: 0.6rem;
+    letter-spacing: 0.12em;
+  }
+
+  .chipRow,
+  .demoRow {
+    margin-top: 0.7rem;
+  }
+
+  .demo {
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* Short phones: tighter rhythm so the block still ends above 26% of the height. */
+@media (max-width: 859px) and (max-height: 640px) {
+  .chipRow,
+  .demoRow {
+    margin-top: 0.35rem;
+  }
+
+  .line,
+  .line[data-long] {
+    font-size: 1.75rem;
+  }
+
+  .scoutRow {
+    margin-top: 0.35rem;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Reduced motion: steps cut; no loops.                              */
+/* ---------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .leaving {
+    display: none;
+  }
+
+  .block > *,
+  .track,
+  .progress {
+    animation: none;
+  }
+
+  .core::after,
+  .arc {
+    animation: none;
+  }
+
+  .core::after {
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Window additions: ticked nodes (a step already satisfied) open    */
+/* their face again; the window's top bar replaces the header.       */
+/* ---------------------------------------------------------------- */
+
+.node[data-state="done"] .dot {
+  width: 11px;
+  height: 11px;
+  color: var(--ivory);
+}
+
+.tick {
+  display: block;
+}
+
+.nodeButton {
+  position: absolute;
+  left: -12px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.nodeButton .dot {
+  left: 50%;
+  top: 50%;
+}
+
+.nodeButton .nodeLabel {
+  right: 26px;
+  top: 50%;
+}
+
+.nodeButton:hover .nodeLabel,
+.nodeButton:focus-visible .nodeLabel {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+.nodeButton:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 1px;
+}
+
+/* The window's view is never a phone: the copy column hangs a little higher, clear of the
+   scene's plane, and the line keeps to the column. */
+.column {
+  top: 10%;
+}
+
+/* Round 5, YOUR WORK: the work sheet takes the right of the view (boarding.module.css), so the
+   copy keeps to a narrower column and a smaller line. */
+.main[data-step="work"] .column {
+  width: min(26rem, 32vw);
+}
+
+.main[data-step="work"] .line {
+  max-width: min(26rem, 32vw);
+  font-size: clamp(2.1rem, 3.5vw, 3.6rem);
+}

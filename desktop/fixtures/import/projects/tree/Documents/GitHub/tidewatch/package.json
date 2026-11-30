@@ -1,0 +1,19 @@
+{
+  "name": "tidewatch",
+  "private": true,
+  "description": "Tide tables for small harbours",
+  "dependencies": {
+    "next": "15.1.0",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "@prisma/client": "6.1.0",
+    "pg": "8.13.0",
+    "left-trim-fictional": "1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "5.7.2",
+    "tailwindcss": "3.4.17",
+    "vitest": "2.1.8",
+    "prisma": "6.1.0"
+  }
+}

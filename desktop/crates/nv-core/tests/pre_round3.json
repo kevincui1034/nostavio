@@ -1,0 +1,369 @@
+{
+  "application": {
+    "answers": [
+      {
+        "answer": "junomarsh_platform.pdf",
+        "confidence": "ok",
+        "fieldRef": null,
+        "libraryId": null,
+        "question": "Resume/CV",
+        "section": "documents",
+        "source": "draft",
+        "submitted": true,
+        "words": 1
+      },
+      {
+        "answer": "Yes",
+        "confidence": "ok",
+        "fieldRef": null,
+        "libraryId": null,
+        "question": "Are you legally authorized to work in the United States?",
+        "section": "eligibility",
+        "source": "profile",
+        "submitted": true,
+        "words": 1
+      },
+      {
+        "answer": "Two weeks after an offer",
+        "confidence": "ok",
+        "fieldRef": null,
+        "libraryId": null,
+        "question": "Earliest start date?",
+        "section": "logistics",
+        "source": "user",
+        "submitted": true,
+        "words": 5
+      }
+    ],
+    "budgetAck": false,
+    "company": "Saltmarsh Energy",
+    "coverLetter": null,
+    "coverage": {
+      "covered": [
+        "Python",
+        "Go",
+        "PostgreSQL",
+        "Kafka"
+      ],
+      "missing": [
+        "Snowflake",
+        "Airflow"
+      ],
+      "pct": 67
+    },
+    "created": "2026-11-19T06:30:00Z",
+    "gaps": [
+      "Snowflake",
+      "Airflow"
+    ],
+    "grantId": null,
+    "grantName": null,
+    "held": [],
+    "id": "app-saltmarsh",
+    "intentWritten": false,
+    "location": "Remote (US)",
+    "log": [
+      {
+        "at": "2026-11-19T06:30:00Z",
+        "bullets": [],
+        "op": "read",
+        "stage": "read",
+        "summary": "Posting read from the public board."
+      },
+      {
+        "at": "2026-11-19T06:30:40Z",
+        "bullets": [],
+        "op": "tailor",
+        "stage": "tailor",
+        "summary": "Assembled a new version from the bank; no AI."
+      },
+      {
+        "at": "2026-11-19T07:00:00Z",
+        "bullets": [],
+        "op": "submit",
+        "stage": "submit",
+        "summary": "Confirmed by the site: application SME-20931."
+      }
+    ],
+    "needs": [],
+    "overlay": {
+      "added": []
+    },
+    "posting": "greenhouse:saltmarsh:6100200",
+    "proof": {
+      "answers": [
+        {
+          "answer": "junomarsh_platform.pdf",
+          "confidence": "ok",
+          "fieldRef": null,
+          "libraryId": null,
+          "question": "Resume/CV",
+          "section": "documents",
+          "source": "draft",
+          "submitted": true,
+          "words": 1
+        },
+        {
+          "answer": "Yes",
+          "confidence": "ok",
+          "fieldRef": null,
+          "libraryId": null,
+          "question": "Are you legally authorized to work in the United States?",
+          "section": "eligibility",
+          "source": "profile",
+          "submitted": true,
+          "words": 1
+        },
+        {
+          "answer": "Two weeks after an offer",
+          "confidence": "ok",
+          "fieldRef": null,
+          "libraryId": null,
+          "question": "Earliest start date?",
+          "section": "logistics",
+          "source": "user",
+          "submitted": true,
+          "words": 5
+        }
+      ],
+      "confirmationId": "SME-20931",
+      "fingerprint": "3b7e1f0c9a2d4e6f8a1b3c5d7e9f0a2b4c6d8e0f1a3b5c7d9e1f3a5b7c9d1e3f",
+      "headline": "Thanks for applying to Saltmarsh Energy",
+      "host": "careers.saltmarsh.example",
+      "resumeFile": "junomarsh_platform.pdf",
+      "submittedAt": "2026-11-19T07:00:00Z"
+    },
+    "queuePosition": null,
+    "role": "Data Platform Engineer",
+    "stage": "submit",
+    "status": "submitted",
+    "stopReason": null,
+    "tailorStep": "assemble",
+    "takenOver": false,
+    "updated": "2026-11-19T07:00:00Z",
+    "url": "https://careers.saltmarsh.example/jobs/6100200",
+    "usage": {
+      "byStep": {
+        "coverHook": {
+          "cacheRead": 0,
+          "cacheWrite": 0,
+          "input": 2100,
+          "output": 300,
+          "turns": 1
+        },
+        "fill": {
+          "cacheRead": 35000,
+          "cacheWrite": 0,
+          "input": 18200,
+          "output": 2600,
+          "turns": 8
+        }
+      },
+      "cacheRead": 35000,
+      "cacheWrite": 0,
+      "costUsd": 0.17,
+      "input": 20300,
+      "output": 2900,
+      "turns": 9
+    },
+    "versionId": "v-platform"
+  },
+  "boardRef": {
+    "board": "fernway",
+    "company": "Fernway",
+    "portal": "greenhouse"
+  },
+  "identity": {
+    "centerpiece": "brightwater",
+    "coursework": [
+      "Distributed Systems",
+      "Operating Systems",
+      "Databases",
+      "Networks",
+      "Compilers"
+    ],
+    "education": [
+      {
+        "dates": "2017 – 2021",
+        "degree": "B.S. in Computer Science",
+        "location": "Tacoma, WA",
+        "school": "Puget Sound Polytechnic"
+      }
+    ],
+    "email": "juno@marsh.example",
+    "experiences": [
+      {
+        "company": "Brightwater Freight",
+        "dates": "Mar 2023 – Present",
+        "id": "brightwater",
+        "link": "brightwater.example",
+        "location": "Seattle, WA",
+        "title": "Software Engineer, Platform"
+      },
+      {
+        "company": "Quillmark",
+        "dates": "Jul 2021 – Feb 2023",
+        "id": "quillmark",
+        "link": "quillmark.example",
+        "location": "Remote",
+        "title": "Backend Engineer"
+      }
+    ],
+    "github": "code.example/juno-marsh",
+    "linkedin": "linkedin.example/in/juno-marsh",
+    "location": "Tacoma, WA",
+    "name": "Juno Marsh",
+    "phone": "555-0187",
+    "prefix": "junomarsh",
+    "selfIntro": "Platform engineer who likes fast deploys, quiet pagers and numbers that prove both.",
+    "website": "marsh.example"
+  },
+  "posting": {
+    "applyUrl": "https://careers.fernway.example/jobs/4012345/apply",
+    "comp": {
+      "currency": "USD",
+      "display": "$165K – $195K",
+      "high": 195000,
+      "low": 165000
+    },
+    "company": "Fernway",
+    "description": "Fernway is hiring a Senior Platform Engineer (Remote (US)).\n\nWhat you'll need:\n- 5+ years running production Kubernetes on AWS\n- Infrastructure as code with Terraform or Pulumi\n- Strong Go or Rust\n- Kafka and PostgreSQL at scale\n- Observability with OpenTelemetry, Prometheus or Datadog\n\nNice to have:\n- Envoy or another service mesh\n- gRPC service design\n- GitHub Actions and CI/CD ownership\n- Docker image hardening\n- REST APIs for internal platforms\n",
+    "fetchedAt": "2026-11-20T07:00:00Z",
+    "key": "greenhouse:fernway:4012345",
+    "location": "Remote (US)",
+    "posted": "2026-11-19T09:00:00Z",
+    "questions": [
+      {
+        "id": "resume",
+        "label": "Resume/CV",
+        "required": true,
+        "type": "file"
+      },
+      {
+        "id": "question_1001",
+        "label": "Are you legally authorized to work in the United States?",
+        "options": [
+          "Yes",
+          "No"
+        ],
+        "required": true,
+        "type": "select"
+      },
+      {
+        "id": "question_1002",
+        "label": "Earliest start date?",
+        "required": true,
+        "type": "text"
+      }
+    ],
+    "questionsKnown": true,
+    "role": "Senior Platform Engineer",
+    "url": "https://careers.fernway.example/jobs/4012345",
+    "workMode": "remote"
+  },
+  "profile": {
+    "clearance": "none",
+    "dateOfBirth": "",
+    "disability": "prefer not to say",
+    "gender": "prefer not to say",
+    "hearAbout": "Company careers page",
+    "over18": "yes",
+    "race": "prefer not to say",
+    "references": "available on request",
+    "relocate": "yes",
+    "salary": "",
+    "selfRatings": "",
+    "sponsorshipFuture": "no",
+    "sponsorshipNow": "no",
+    "startDate": "",
+    "veteran": "prefer not to say",
+    "workAuthorization": "Authorized to work in the United States",
+    "workMode": "any"
+  },
+  "settings": {
+    "answers": "semiManual",
+    "boards": [
+      {
+        "board": "fernway",
+        "company": "Fernway",
+        "portal": "greenhouse"
+      },
+      {
+        "board": "northcove",
+        "company": "Northcove Health",
+        "portal": "greenhouse"
+      },
+      {
+        "board": "saltmarsh",
+        "company": "Saltmarsh Energy",
+        "portal": "greenhouse"
+      },
+      {
+        "board": "halden",
+        "company": "Halden",
+        "portal": "lever"
+      },
+      {
+        "board": "pinecrest",
+        "company": "Pinecrest Logistics",
+        "portal": "lever"
+      },
+      {
+        "board": "loomstack",
+        "company": "Loomstack",
+        "portal": "ashby"
+      },
+      {
+        "board": "kestrelpay",
+        "company": "Kestrel Pay",
+        "portal": "ashby"
+      },
+      {
+        "board": "ombra",
+        "company": "Ombra Studio",
+        "portal": "ashby"
+      },
+      {
+        "board": "glasswing",
+        "company": "Glasswing Analytics",
+        "portal": "greenhouse"
+      }
+    ],
+    "browserAgent": "nostavioTools",
+    "gapFill": "mustHavesOnly",
+    "pacing": {
+      "minGapSecs": 600,
+      "perDay": 12,
+      "perEmployerPerDay": 2
+    },
+    "preferences": {
+      "authorizedIn": [
+        "United States"
+      ],
+      "currency": "USD",
+      "direction": "same",
+      "locations": [
+        "Seattle, WA",
+        "Tacoma, WA"
+      ],
+      "needsSponsorship": false,
+      "relocate": true,
+      "roles": [
+        "Platform Engineer",
+        "Backend Engineer"
+      ],
+      "salaryMin": 150000,
+      "workModes": [
+        "remote",
+        "hybrid"
+      ]
+    },
+    "reuseSlack": 1,
+    "skillMatching": "mySkills",
+    "smallModel": "haiku",
+    "statusUploadUrl": null,
+    "submission": "reviewEach",
+    "template": "jake",
+    "usageBudgetTokens": 150000
+  }
+}

@@ -1,0 +1,95 @@
+/* COMPANY: compact rows of the company's other roles. */
+
+.root {
+  display: flex;
+  flex-direction: column;
+}
+
+.rows {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li + li {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 52px;
+  padding: 0.45rem 0.6rem;
+  margin: 0 -0.6rem;
+  width: calc(100% + 1.2rem);
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  transition: background-color 220ms var(--ease-out);
+}
+
+.row:hover {
+  background: rgba(21, 45, 59, 0.04);
+}
+
+.row:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: -2px;
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+}
+
+.role,
+.where {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.role {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.where {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+
+.end {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.age {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-soft);
+}
+
+.none {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+.failing {
+  margin: -0.4rem 0 0.8rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  box-shadow: inset 3px 0 0 var(--citron);
+  font-size: 0.82rem;
+  color: var(--ink);
+}

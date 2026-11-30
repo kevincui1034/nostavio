@@ -1,0 +1,236 @@
+{
+  "source": {
+    "kind": "resume",
+    "file": "12-wrapped-numeric-promotion.txt"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Hannah Okafor",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "email",
+      "value": "hannah.okafor@mail.example",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "phone",
+      "value": "+44 7700 900123",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "location",
+      "value": "Leeds, United Kingdom",
+      "from": "résumé, contact block"
+    },
+    {
+      "field": "selfIntro",
+      "value": "Site reliability engineer who likes quiet pagers and boring deploys.",
+      "from": "résumé, S U M M A R Y"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "job",
+      "name": "Fenwick Digital",
+      "role": "Senior Site Reliability Engineer",
+      "summary": "",
+      "dates": "03/2022 - present",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Cut the monthly pager load from 60 alerts to 9 by deleting noisy checks and rewriting the rest as SLO burn alerts.",
+          "origin": {
+            "kind": "resume",
+            "file": "12-wrapped-numeric-promotion.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Ran the move of 140 services from VMs to Kubernetes over eleven months, with two minor incidents.",
+          "origin": {
+            "kind": "resume",
+            "file": "12-wrapped-numeric-promotion.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Kubernetes"
+      ],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "job",
+      "name": "Fenwick Digital",
+      "role": "Site Reliability Engineer",
+      "summary": "",
+      "dates": "06/2019 - 02/2022",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Built the Terraform modules every team now uses for new services.",
+          "origin": {
+            "kind": "resume",
+            "file": "12-wrapped-numeric-promotion.txt"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Wrote the incident review template and ran 30 reviews.",
+          "origin": {
+            "kind": "resume",
+            "file": "12-wrapped-numeric-promotion.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Terraform"
+      ],
+      "facts": null,
+      "confidence": 90
+    },
+    {
+      "kind": "job",
+      "name": "Aire Valley Council",
+      "role": "Systems Administrator",
+      "summary": "",
+      "dates": "09/2016 - 05/2019",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Kept 400 desktops and 60 servers patched within the monthly window.",
+          "origin": {
+            "kind": "resume",
+            "file": "12-wrapped-numeric-promotion.txt"
+          },
+          "proposed": false,
+          "themes": []
+        }
+      ],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    },
+    {
+      "kind": "education",
+      "name": "University of the Pennines",
+      "role": "BSc",
+      "summary": "Computer Science",
+      "dates": "2013 - 2016",
+      "location": "",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 100
+    }
+  ],
+  "skills": [
+    {
+      "name": "AWS",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "GCP",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Kubernetes",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé",
+        "Fenwick Digital"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Terraform",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé",
+        "Fenwick Digital"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Helm",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Prometheus",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Grafana",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Python",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Go",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Bash",
+      "category": "Languages",
+      "seenIn": [
+        "résumé"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [],
+  "answers": [],
+  "coverPoints": [],
+  "voice": null,
+  "notImported": [],
+  "reader": {
+    "reader": "resume",
+    "score": 100,
+    "unplaced": [],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 0
+}

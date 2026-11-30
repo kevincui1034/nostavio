@@ -1,0 +1,480 @@
+/* ---------------------------------------------------------------- */
+/* StatusChip                                                        */
+/* ---------------------------------------------------------------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 1.65rem;
+  padding: 0 0.7rem 0 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.chip[data-status="flying"] {
+  background: rgba(52, 91, 243, 0.1);
+  color: var(--cobalt-deep);
+}
+
+.chip[data-status="needs-you"] {
+  background: var(--citron);
+  color: var(--ink);
+}
+
+.chip[data-status="submitted"] {
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+.chip[data-status="stopped"] {
+  background: transparent;
+  border-color: var(--line-strong);
+  /* --ink-muted on sky falls under 4.5:1, so the word uses --ink-soft; the glyph stays muted. */
+  color: var(--ink-soft);
+}
+
+.chip[data-status="stopped"] .chipGlyph {
+  color: var(--ink-muted);
+}
+
+.chipGlyph {
+  flex: none;
+}
+
+.chipDot {
+  position: relative;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  margin: 0 1px;
+  border-radius: 50%;
+  background: var(--cobalt);
+}
+
+.chipDot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--cobalt);
+  animation: ambientChipPulse 1.8s var(--ease-out) infinite;
+}
+
+@keyframes ambientChipPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* ProgressGlyph                                                     */
+/* ---------------------------------------------------------------- */
+
+.glyph {
+  flex: none;
+  overflow: visible;
+  display: block;
+}
+
+.glyphRing {
+  stroke: var(--line-strong);
+  stroke-width: 1;
+}
+
+.glyphArc {
+  stroke: var(--cobalt);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 900ms var(--ease-out);
+}
+
+.glyphCore {
+  fill: var(--cobalt);
+}
+
+.glyphNeeds {
+  fill: var(--citron);
+  stroke: rgba(21, 45, 59, 0.35);
+  stroke-width: 0.75;
+}
+
+/* Needs you: the glyph sits in a box with its halo, an HTML disc under the SVG at the citron
+   circle's place (r 10 of the 26 viewBox, centred). */
+.glyphBox {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.glyphBox > .glyph {
+  position: relative;
+}
+
+.glyphHalo {
+  position: absolute;
+  inset: 11.5385%;
+  border-radius: 50%;
+  background: var(--citron);
+  animation: ambientHalo 2s var(--ease-out) infinite;
+}
+
+/* Transform and opacity on an HTML disc: a tick neither lays out nor repaints the tag or row
+   around it (an SVG circle, scaled or with a growing `r`, did both: 10 ms a frame on a busy chart). */
+@keyframes ambientHalo {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.glyphMark {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.glyphDone {
+  fill: var(--ink);
+}
+
+.glyphCheck {
+  stroke: var(--ivory);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 520ms var(--ease-out) 120ms both;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.glyphStopped {
+  stroke: var(--ink-muted);
+  stroke-width: 1.2;
+  stroke-dasharray: 2.2 2.6;
+}
+
+.glyphCross {
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* ---------------------------------------------------------------- */
+/* Dart                                                              */
+/* ---------------------------------------------------------------- */
+
+.dart {
+  display: block;
+  flex: none;
+  overflow: visible;
+}
+
+.dart path {
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.dartFar {
+  fill: var(--sky-deep);
+  stroke: var(--ink);
+  stroke-opacity: 0.55;
+  stroke-width: 0.9;
+}
+
+.dartKeel {
+  fill: var(--dart-keel, var(--cobalt));
+  stroke: var(--ink);
+  stroke-opacity: 0.4;
+  stroke-width: 0.8;
+}
+
+.dartTop {
+  fill: #ffffff;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.dartFold {
+  stroke: var(--ink);
+  stroke-opacity: 0.3;
+  stroke-width: 0.8;
+}
+
+/* ---------------------------------------------------------------- */
+/* Window additions: queued and check-it                             */
+/* ---------------------------------------------------------------- */
+
+.chip[data-status="queued"] {
+  background: transparent;
+  border-color: var(--line-strong);
+  color: var(--ink-soft);
+}
+
+.chip[data-check] {
+  background: var(--citron);
+  color: var(--ink);
+}
+
+.chipRing {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin: 0 1px;
+  border: 1.5px solid var(--ink-muted);
+  border-radius: 50%;
+}
+
+.glyphQueued {
+  stroke: var(--ink-muted);
+  stroke-width: 1.4;
+}
+
+/* ---------------------------------------------------------------- */
+/* Ink pill with the cobalt circle arrow (the hero's button)         */
+/* ---------------------------------------------------------------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 44px;
+  padding: 0 0.32rem 0 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 14px 28px -18px rgba(21, 45, 59, 0.7);
+  transition: background-color 220ms ease;
+}
+
+.pill:hover:not(:disabled) {
+  background: #0d2230;
+}
+
+.pill:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.pillArrow {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--cobalt);
+  color: var(--ivory);
+  transition: transform 400ms var(--ease-out);
+}
+
+.pill:hover:not(:disabled) .pillArrow,
+.pill:focus-visible .pillArrow {
+  transform: rotate(-45deg);
+}
+
+/* ---------------------------------------------------------------- */
+/* Mono eyebrow, FIG. annotation, glass card                         */
+/* ---------------------------------------------------------------- */
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.fig {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.figSub {
+  color: var(--ink-muted);
+}
+
+.figRule {
+  display: block;
+  width: 150px;
+  height: 1px;
+  margin-top: 0.45rem;
+  background: var(--line-strong);
+}
+
+.glass {
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
+}
+
+/* ---------------------------------------------------------------- */
+/* Small mono tag (sources, flags, ON THAT PC ONLY)                  */
+/* ---------------------------------------------------------------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 1.35rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink-soft);
+}
+
+.tag[data-tone="cobalt"] {
+  border-color: rgba(52, 91, 243, 0.28);
+  background: var(--cobalt-wash);
+  color: var(--cobalt-deep);
+}
+
+.tag[data-tone="citron"] {
+  border-color: rgba(21, 45, 59, 0.2);
+  background: var(--citron);
+  color: var(--ink);
+}
+
+.tag[data-tone="ink"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ivory);
+}
+
+/* Added from the posting: a citron ring, ink text (never muted ink on citron). */
+.tag[data-tone="added"] {
+  border: 1.5px solid var(--citron);
+  box-shadow: 0 0 0 1px rgba(21, 45, 59, 0.16);
+  color: var(--ink);
+}
+
+/* ---------------------------------------------------------------- */
+/* ON THAT PC ONLY, long calls                                       */
+/* ---------------------------------------------------------------- */
+
+.thatPc {
+  flex: none;
+}
+
+.long {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  color: var(--cobalt-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.longSpin {
+  flex: none;
+  animation: longSpin 900ms linear infinite;
+}
+
+@keyframes longSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .longSpin {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------- */
+/* Save marks                                                        */
+/* ---------------------------------------------------------------- */
+
+.saveMark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.3rem;
+  height: 1.35rem;
+  padding: 0 0.55rem 0 0.45rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  white-space: nowrap;
+  animation: saveMarkIn 360ms var(--ease-out) both;
+}
+
+.saveMark[data-state="saved"] {
+  background: var(--cobalt-wash);
+  color: var(--cobalt-deep);
+}
+
+.saveMark[data-state="failed"] {
+  padding-left: 0.55rem;
+  background: var(--citron);
+  color: var(--ink);
+}
+
+@keyframes saveMarkIn {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .saveMark {
+    animation: none;
+  }
+}
+
+/* Looping ambient motion (the pulse, the halo) advances on the shared 30 Hz clock
+   (theme/ambient.ts), never by itself at the display's rate. */
+@media (prefers-reduced-motion: no-preference) {
+  .chipDot::after,
+  .glyphHalo {
+    animation-play-state: paused;
+  }
+}

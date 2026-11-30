@@ -1,0 +1,33 @@
+{
+  "card": {
+    "commits": null,
+    "files": 5,
+    "firstChange": "2024-03-01T12:00:00Z",
+    "folder": null,
+    "languages": [
+      {
+        "files": 2,
+        "language": "HCL"
+      }
+    ],
+    "lastChange": "2024-03-01T12:00:00Z",
+    "lines": 14,
+    "manifests": [],
+    "readmeLine": "The cluster and cloud setup for the reef-survey services.",
+    "readmeTitle": "Reef infrastructure",
+    "remote": "ssh://git.example.org/reef/infra.git",
+    "stack": [
+      "Terraform",
+      "Kubernetes",
+      "Helm"
+    ],
+    "yourShare": null
+  },
+  "name": "Reef infrastructure",
+  "skills": [
+    "Terraform",
+    "Kubernetes",
+    "Helm"
+  ],
+  "summary": "The cluster and cloud setup for the reef-survey services."
+}

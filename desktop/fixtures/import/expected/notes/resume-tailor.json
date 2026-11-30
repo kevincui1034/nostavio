@@ -1,0 +1,1133 @@
+{
+  "source": {
+    "kind": "notesFolder",
+    "path": "<folder>",
+    "layout": "resumeTailor"
+  },
+  "identity": [
+    {
+      "field": "name",
+      "value": "Wren Halloway",
+      "from": "identity.md"
+    },
+    {
+      "field": "phone",
+      "value": "+1 555 010 7781",
+      "from": "identity.md"
+    },
+    {
+      "field": "email",
+      "value": "wren@halloway.example",
+      "from": "identity.md"
+    },
+    {
+      "field": "website",
+      "value": "wrenhalloway.example",
+      "from": "identity.md"
+    },
+    {
+      "field": "linkedin",
+      "value": "linkedin.com/in/wren-halloway",
+      "from": "identity.md"
+    },
+    {
+      "field": "github",
+      "value": "github.com/wrenhalloway",
+      "from": "identity.md"
+    },
+    {
+      "field": "location",
+      "value": "Halifax, NS",
+      "from": "identity.md"
+    },
+    {
+      "field": "address.line1",
+      "value": "41 Larchmere Lane",
+      "from": "identity.md"
+    },
+    {
+      "field": "address.city",
+      "value": "Halifax",
+      "from": "identity.md"
+    },
+    {
+      "field": "address.region",
+      "value": "NS",
+      "from": "identity.md"
+    },
+    {
+      "field": "address.postalCode",
+      "value": "B3K 0A1",
+      "from": "identity.md"
+    },
+    {
+      "field": "address.country",
+      "value": "Canada",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.dateOfBirth",
+      "value": "March 2, 1994",
+      "from": "identity.md"
+    },
+    {
+      "field": "coursework",
+      "value": "Distributed Systems",
+      "from": "identity.md"
+    },
+    {
+      "field": "coursework",
+      "value": "Databases",
+      "from": "identity.md"
+    },
+    {
+      "field": "coursework",
+      "value": "Compilers",
+      "from": "identity.md"
+    },
+    {
+      "field": "coursework",
+      "value": "Operating Systems",
+      "from": "identity.md"
+    },
+    {
+      "field": "languages",
+      "value": "English (spoken: Native, written: Native)",
+      "from": "identity.md"
+    },
+    {
+      "field": "languages",
+      "value": "French (spoken: Professional, written: Professional)",
+      "from": "identity.md"
+    },
+    {
+      "field": "languages",
+      "value": "Cantonese (spoken: Conversational, written: Basic)",
+      "from": "identity.md"
+    },
+    {
+      "field": "selfIntro",
+      "value": "I build dispatch and data systems that keep working when the network, the weather or the schedule does not.",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.citizenship",
+      "value": "Canada",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.hearAboutOrder",
+      "value": "Company website",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.hearAboutOrder",
+      "value": "LinkedIn",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.hearAboutOrder",
+      "value": "Indeed",
+      "from": "identity.md"
+    },
+    {
+      "field": "education.fieldOfStudy",
+      "value": "Computer Science",
+      "from": "identity.md"
+    },
+    {
+      "field": "education.fieldOfStudy",
+      "value": "Software Engineering",
+      "from": "identity.md"
+    },
+    {
+      "field": "education.fieldOfStudy",
+      "value": "Computer Engineering",
+      "from": "identity.md"
+    },
+    {
+      "field": "education.fieldOfStudy",
+      "value": "Information Technology",
+      "from": "identity.md"
+    },
+    {
+      "field": "education.fieldOfStudy",
+      "value": "Mathematics",
+      "from": "identity.md"
+    },
+    {
+      "field": "education.fieldOfStudy",
+      "value": "Engineering",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.locationOrder",
+      "value": "Halifax, NS",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.locationOrder",
+      "value": "Remote (Canada)",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.locationOrder",
+      "value": "Maritimes",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.locationOrder",
+      "value": "New Brunswick",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.locationOrder",
+      "value": "Prince Edward Island",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.ratingDefault",
+      "value": "second-highest",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.ratingTop",
+      "value": "Rust",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.ratingTop",
+      "value": "PostgreSQL",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.ratingTop",
+      "value": "Kafka",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.ratingTop",
+      "value": "distributed systems",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.workPermit",
+      "value": "Not Applicable",
+      "from": "identity.md"
+    },
+    {
+      "field": "profile.residencePermit",
+      "value": "Not Applicable",
+      "from": "identity.md"
+    }
+  ],
+  "entries": [
+    {
+      "kind": "education",
+      "name": "Tidewater University",
+      "role": "B.Sc.",
+      "summary": "Computer Science",
+      "dates": "Sep 2015 – May 2019",
+      "location": "Halifax, NS",
+      "link": "",
+      "bullets": [],
+      "skills": [],
+      "facts": null,
+      "confidence": 95
+    },
+    {
+      "kind": "job",
+      "name": "Harborline Freight",
+      "role": "Software Engineer II",
+      "summary": "Regional freight dispatch: matching loads to carriers across the Maritimes.",
+      "dates": "Jun 2021 – Present",
+      "location": "Halifax, NS",
+      "link": "harborline.example",
+      "bullets": [
+        {
+          "text": "Cut p99 **dispatch latency** from 900 ms to 210 ms by moving route scoring into a Rust worker",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": false,
+          "themes": [
+            "reliability"
+          ]
+        },
+        {
+          "text": "Ran the on-call rotation for 18 months and halved the pages per week with runbooks and alert budgets",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Replaced nightly CSV drops with a Kafka feed — carriers see load changes in under a minute, and billing & tracking read the same stream",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": false,
+          "themes": [
+            "data"
+          ]
+        },
+        {
+          "text": "**Security hardening.** Rotated every carrier API key into the vault and added scoped tokens per carrier.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        },
+        {
+          "text": "Moved carrier billing onto the dispatch feed (verify)",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        },
+        {
+          "text": "Wrote 14 runbooks; the median page now closes in 11 minutes.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        },
+        {
+          "text": "Paging policy: wake someone only for carrier-facing failures.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "distributed systems",
+        "on-call",
+        "data pipelines",
+        "Rust",
+        "Kafka",
+        "PostgreSQL",
+        "Kubernetes",
+        "Axum"
+      ],
+      "facts": null,
+      "confidence": 90
+    },
+    {
+      "kind": "job",
+      "name": "Kestrel Analytics",
+      "role": "Junior Developer",
+      "summary": "Analytics consultancy; I was on the internal tools team.",
+      "dates": "Sep 2019 – May 2021",
+      "location": "Remote",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Wrote the internal \"query cookbook\" used by 30 analysts, cutting support tickets by 40%",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": false,
+          "themes": [
+            "data"
+          ]
+        },
+        {
+          "text": "Built an Airflow plugin that retried failed client loads with backoff.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        },
+        {
+          "text": "Wrote the analysts' onboarding guide and kept it current for two years.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        },
+        {
+          "text": "Migrated three clients from cron scripts to Airflow DAGs.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        },
+        {
+          "text": "Pair-programmed with analysts every Friday for a year (verify)",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Python",
+        "pandas",
+        "Airflow",
+        "PostgreSQL"
+      ],
+      "facts": null,
+      "confidence": 90
+    },
+    {
+      "kind": "job",
+      "name": "Puffin Marine Survey",
+      "role": "Data Intern",
+      "summary": "A summer at a marine survey firm, turning sonar logs into something the analysts could query.",
+      "dates": "May 2018 – Aug 2018",
+      "location": "Dartmouth, NS",
+      "link": "puffinsurvey.example",
+      "bullets": [
+        {
+          "text": "Cleaned 12 years of sonar survey logs (2006–2018) into one **PostgreSQL** table",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": false,
+          "themes": [
+            "data"
+          ]
+        },
+        {
+          "text": "Wrote the import scripts for the sonar logs and documented every field.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Python",
+        "PostgreSQL"
+      ],
+      "facts": null,
+      "confidence": 90
+    },
+    {
+      "kind": "project",
+      "name": "Ledgerlite",
+      "role": "",
+      "summary": "A small app for splitting household bills.",
+      "dates": "2022",
+      "location": "",
+      "link": "",
+      "bullets": [
+        {
+          "text": "Shipped rule-based bill splitting (rules such as rent_split) for 40 households; closed issue #12 in a day",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Shared household budgets with rule-based bill splitting.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        },
+        {
+          "text": "**Recurring bills.** Rent, power and internet repeat monthly and split by each person's share.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Supabase",
+        "Prisma"
+      ],
+      "facts": null,
+      "confidence": 85
+    },
+    {
+      "kind": "project",
+      "name": "QuayNote iOS",
+      "role": "",
+      "summary": "A notebook for harbour masters: berth notes that sync between the office and the dock.",
+      "dates": "Jun 2025",
+      "location": "",
+      "link": "github.com/wrenhalloway/quaynote",
+      "bullets": [
+        {
+          "text": "Shipped QuayNote iOS to 2,000 harbour users through TestFlight",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": false,
+          "themes": []
+        },
+        {
+          "text": "Built offline sync over CloudKit in one weekend hackathon.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Swift",
+        "SwiftUI",
+        "CloudKit"
+      ],
+      "facts": null,
+      "confidence": 85
+    },
+    {
+      "kind": "project",
+      "name": "Tidewatch",
+      "role": "",
+      "summary": "Tide alerts for small harbours, pushed to phones when the water passes a mark the user sets.",
+      "dates": "Apr 2023 – Jan 2024",
+      "location": "",
+      "link": "https://github.com/wrenhalloway/tidewatch",
+      "bullets": [
+        {
+          "text": "Built Tidewatch, tide alerts for 300 small-harbour users on one $6 VM; alerts arrive within 30 s of a gauge reading",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": false,
+          "themes": [
+            "reliability"
+          ]
+        },
+        {
+          "text": "Runs on one small VM for 300 users.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        },
+        {
+          "text": "Alerts arrive within 30 seconds of a gauge reading.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        },
+        {
+          "text": "Started after a mooring line snapped at Eastern Passage.",
+          "origin": {
+            "kind": "user"
+          },
+          "proposed": true,
+          "themes": []
+        }
+      ],
+      "skills": [
+        "Rust",
+        "alerting",
+        "Axum",
+        "PostgreSQL",
+        "Fly.io",
+        "Expo"
+      ],
+      "facts": null,
+      "confidence": 85
+    }
+  ],
+  "skills": [
+    {
+      "name": "pgvector",
+      "category": "Database",
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Retrieval & ranking",
+      "category": null,
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "PostgreSQL",
+      "category": "Database",
+      "seenIn": [
+        "bank.md",
+        "Harborline Freight",
+        "Kestrel Analytics",
+        "Puffin Marine Survey",
+        "Tidewatch"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Kafka",
+      "category": "Database",
+      "seenIn": [
+        "bank.md",
+        "Harborline Freight"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "FastAPI",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "React",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "bank.md",
+        "Ledgerlite"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Python",
+      "category": "Languages",
+      "seenIn": [
+        "bank.md",
+        "Kestrel Analytics",
+        "Puffin Marine Survey"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "SQL",
+      "category": "Languages",
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "TypeScript",
+      "category": "Languages",
+      "seenIn": [
+        "bank.md",
+        "Ledgerlite"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Linux",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Grafana",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Redis",
+      "category": "Database",
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Axum",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "bank.md",
+        "Harborline Freight",
+        "Tidewatch"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Tokio",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Rust",
+      "category": "Languages",
+      "seenIn": [
+        "bank.md",
+        "Harborline Freight",
+        "Tidewatch"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Docker",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Terraform",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "GitHub Actions",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "bank.md"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "distributed systems",
+      "category": null,
+      "seenIn": [
+        "Harborline Freight"
+      ],
+      "proposed": true
+    },
+    {
+      "name": "on-call",
+      "category": null,
+      "seenIn": [
+        "Harborline Freight"
+      ],
+      "proposed": true
+    },
+    {
+      "name": "data pipelines",
+      "category": null,
+      "seenIn": [
+        "Harborline Freight"
+      ],
+      "proposed": true
+    },
+    {
+      "name": "Kubernetes",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "Harborline Freight"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "pandas",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "Kestrel Analytics"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Airflow",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "Kestrel Analytics"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Next.js",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "Ledgerlite"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Supabase",
+      "category": "Database",
+      "seenIn": [
+        "Ledgerlite"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Prisma",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "Ledgerlite"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Swift",
+      "category": "Languages",
+      "seenIn": [
+        "QuayNote iOS"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "SwiftUI",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "QuayNote iOS"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "CloudKit",
+      "category": null,
+      "seenIn": [
+        "QuayNote iOS"
+      ],
+      "proposed": true
+    },
+    {
+      "name": "alerting",
+      "category": null,
+      "seenIn": [
+        "Tidewatch"
+      ],
+      "proposed": true
+    },
+    {
+      "name": "Fly.io",
+      "category": "Tools/Platforms",
+      "seenIn": [
+        "Tidewatch"
+      ],
+      "proposed": false
+    },
+    {
+      "name": "Expo",
+      "category": "Frameworks/Libraries",
+      "seenIn": [
+        "Tidewatch"
+      ],
+      "proposed": false
+    }
+  ],
+  "applications": [
+    {
+      "company": "Quayside Bank",
+      "role": "Senior Backend Engineer",
+      "date": "2026-03-18",
+      "status": "interviewing",
+      "outcome": "interviewing",
+      "link": "",
+      "notes": "Second round booked; Location: Halifax, NS; Work mode: hybrid; Compensation: 105,000 CAD"
+    },
+    {
+      "company": "Brindle Labs",
+      "role": "Platform Engineer",
+      "date": "2026-03-14",
+      "status": "rejected",
+      "outcome": "rejected",
+      "link": "https://jobs.example/brindle/123",
+      "notes": "Referred by a friend; Location: Remote; Work mode: remote"
+    },
+    {
+      "company": "Tern Health",
+      "role": "Staff Engineer",
+      "date": "2026-02-02",
+      "status": "ghosted",
+      "outcome": "noReply",
+      "link": "",
+      "notes": "Location: Moncton, NB; Work mode: onsite"
+    },
+    {
+      "company": "Fenwick Digital",
+      "role": "Site Reliability Engineer",
+      "date": "2026-01-09",
+      "status": "applied",
+      "outcome": "waiting",
+      "link": "",
+      "notes": ""
+    },
+    {
+      "company": "Gannet Systems",
+      "role": "Software Engineer",
+      "date": "2025-12-01",
+      "status": "offer",
+      "outcome": "offer",
+      "link": "",
+      "notes": "Declined: the team moved to Toronto"
+    }
+  ],
+  "answers": [
+    {
+      "question": "Work authorization",
+      "answer": "Citizen of Canada",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Desired salary",
+      "answer": "95,000 CAD",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": "95,000 to 110,000 CAD"
+    },
+    {
+      "question": "Start date",
+      "answer": "Two weeks from offer",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Gender",
+      "answer": "Prefer not to say",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Race / ethnicity",
+      "answer": "Prefer not to say",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Veteran status",
+      "answer": "I am not a protected veteran",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Disability",
+      "answer": "I do not wish to answer",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Languages",
+      "answer": "English, French",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Are you bound by a non-compete agreement?",
+      "answer": "No",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Do you have a relative working at this company?",
+      "answer": "No",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    },
+    {
+      "question": "Have you been convicted of a criminal offence?",
+      "answer": "No",
+      "kind": "fact",
+      "from": "identity.md",
+      "range": ""
+    }
+  ],
+  "coverPoints": [
+    "I have run on-call for a freight dispatch system and cut its pages by half — the fix was boring, and it held.",
+    "I write things down: runbooks, **decision records**, onboarding notes."
+  ],
+  "voice": "# Voice\n\n## How Wren sounds\n\n- Plain words, short sentences.\n- Numbers over adjectives: say 210 ms, not \"much faster\".\n- First person in cover letters; no first person in bullets.\n\n## Hard bans\n\n- No em dashes inside a bullet.\n- No more than one bold phrase per bullet.\n\n## Banned phrases (never, in any document)\n\n- \"passionate\"\n- \"leverage\"\n- \"results-driven\"\n\n## Language facts (what can be claimed)\n\n- English and French at work; Cantonese only on forms.\n\n## Honesty (what never bends)\n\n- Never claim a number that cannot be pointed to.\n- A bullet marked (verify) never ships until it is checked.",
+  "notImported": [
+    {
+      "what": "identity.md: Draft prefix",
+      "why": "a file-name prefix for drafts, not a contact field"
+    },
+    {
+      "what": "identity.md: Facts to never state unless asked",
+      "why": "an instruction for the writer, not a fact"
+    },
+    {
+      "what": "identity.md: Harborline Freight: \"(official: Software Developer, Level 2)\"",
+      "why": "a note on the title; the role is read without it"
+    },
+    {
+      "what": "identity.md: the section \"Signing in to a portal (Workday, Greenhouse, Lever)\"",
+      "why": "instructions for the plugin, not data"
+    },
+    {
+      "what": "identity.md: the section \"Location preference (dropdowns and \"where do you want to work\")\": \"Anywhere else only for a role I would move for; ask me first.\"",
+      "why": "a location sentence with no place in bold"
+    },
+    {
+      "what": "identity.md: the section \"Centerpiece\"",
+      "why": "prose; the centerpiece is chosen in the bank"
+    },
+    {
+      "what": "identity.md: Application consent checkbox",
+      "why": "a consent only you can give; never imported"
+    },
+    {
+      "what": "bank.md: themes",
+      "why": "the matching themes are not imported (each bullet keeps its own)"
+    },
+    {
+      "what": "projects/_template.md",
+      "why": "a template, not a project"
+    },
+    {
+      "what": "projects/harborline.md: domains",
+      "why": "topics, not skills (they still rank your bullets)"
+    },
+    {
+      "what": "projects/harborline.md: repo",
+      "why": "not a link (a URL or a domain), so not imported"
+    },
+    {
+      "what": "projects/harborline.md: 3 working notes",
+      "why": "longer than a résumé bullet (one or two sentences, at most 320 characters) or details under another note; kept in your notes"
+    },
+    {
+      "what": "projects/kestrel.md: domains",
+      "why": "topics, not skills (they still rank your bullets)"
+    },
+    {
+      "what": "projects/kestrel.md: repo",
+      "why": "not a link (a URL or a domain), so not imported"
+    },
+    {
+      "what": "projects/ledgerlite.md: domains",
+      "why": "topics, not skills (they still rank your bullets)"
+    },
+    {
+      "what": "projects/ledgerlite.md: repo",
+      "why": "not a link (a URL or a domain), so not imported"
+    },
+    {
+      "what": "projects/ledgerlite.md: role \"Builder\"",
+      "why": "a project has no role on the résumé"
+    },
+    {
+      "what": "projects/puffin-intern.md: repo",
+      "why": "not a link (a URL or a domain), so not imported"
+    },
+    {
+      "what": "projects/quaynote-ios.md: role \"iOS developer\"",
+      "why": "a project has no role on the résumé"
+    },
+    {
+      "what": "projects/tidewatch.md: domains",
+      "why": "topics, not skills (they still rank your bullets)"
+    },
+    {
+      "what": "projects/tidewatch.md: live",
+      "why": "a second link; the entry keeps the first"
+    },
+    {
+      "what": "projects/tidewatch.md: role \"Solo developer\"",
+      "why": "a project has no role on the résumé"
+    },
+    {
+      "what": "bank.md: a bullet for \"volunteer-tutoring\"",
+      "why": "no project note or job has that key"
+    },
+    {
+      "what": "applications: 2 drafts",
+      "why": "drafted, never sent: not applications"
+    },
+    {
+      "what": "_index.md",
+      "why": "the plugin's own instructions and settings, not your data"
+    },
+    {
+      "what": "archive/",
+      "why": "archived notes; not read"
+    },
+    {
+      "what": "CLAUDE.md",
+      "why": "the plugin's own instructions and settings, not your data"
+    },
+    {
+      "what": "cover-letter-format.md",
+      "why": "the plugin's own instructions and settings, not your data"
+    },
+    {
+      "what": "cover-letter-template.tex",
+      "why": "a LaTeX template; the app keeps its own (Bank, TEMPLATE)"
+    },
+    {
+      "what": "dashboard.html",
+      "why": "a page the plugin draws; nothing to import"
+    },
+    {
+      "what": "drafts/",
+      "why": "drafts the plugin wrote; not applications"
+    },
+    {
+      "what": "format.md",
+      "why": "the plugin's own instructions and settings, not your data"
+    },
+    {
+      "what": "portal-playbook.md",
+      "why": "the plugin's own instructions and settings, not your data"
+    },
+    {
+      "what": "README.md",
+      "why": "the plugin's own instructions and settings, not your data"
+    },
+    {
+      "what": "scripts/",
+      "why": "the plugin's scripts; never run"
+    },
+    {
+      "what": "settings.md",
+      "why": "the plugin's own instructions and settings, not your data"
+    },
+    {
+      "what": "sources.md",
+      "why": "the plugin's own instructions and settings, not your data"
+    },
+    {
+      "what": "targets/",
+      "why": "postings you aimed at; Jobs finds its own"
+    },
+    {
+      "what": "template.tex",
+      "why": "a LaTeX template; the app keeps its own (Bank, TEMPLATE)"
+    },
+    {
+      "what": "templates/",
+      "why": "templates; the app keeps its own (Bank, TEMPLATE)"
+    }
+  ],
+  "reader": {
+    "reader": "notes",
+    "score": 98,
+    "unplaced": [
+      "Tutored first-year students in data structures, two evenings a week"
+    ],
+    "poor": false
+  },
+  "columns": null,
+  "draftsSkipped": 2
+}
