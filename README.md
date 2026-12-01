@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/readme-hero.webp" alt="Nostavio's Home view on fictional demo data: seven things that need the user (an application ready to send, a form question, a résumé version to approve), three applications in flight, and matched jobs to launch" width="960" />
+  <picture><source srcset="assets/readme-hero.webp" type="image/webp"><img src="assets/readme-hero.poster.jpg" alt="Nostavio's Home view on fictional demo data settles in with seven things that need the user; the pointer presses Review and submit on one application, its page opens ready to send, and back on Home a card shows where the user left off" width="960" /></picture>
 </p>
 
 ## Features
@@ -38,7 +38,7 @@ Nostavio reads the public job boards of the companies you choose (Greenhouse, Le
 
 </td>
 <td width="50%">
-  <img src="assets/readme-features/jobs.webp" alt="The Jobs view: a list of matched jobs with fit bars, a chart of fit against posting age, and filters for work mode, level, type, date posted, country, board and minimum pay" width="100%" />
+  <picture><source srcset="assets/readme-features/jobs.webp" type="image/webp"><img src="assets/readme-features/jobs.poster.jpg" alt="The Jobs view: the pointer scrolls the list of matched jobs, filters it to remote roles, opens a job to read the role and the skills it asks for, then goes back and clears the filter" width="100%" /></picture>
 </td>
 </tr>
 <tr>
@@ -50,7 +50,7 @@ The deck shows each application as it moves through Read, Tailor, Fill and Submi
 
 </td>
 <td width="50%">
-  <img src="assets/readme-features/deck.webp" alt="The deck: fourteen applications listed by status beside a round chart where each application is a paper plane on its way to the centre" width="100%" />
+  <picture><source srcset="assets/readme-features/deck.webp" type="image/webp"><img src="assets/readme-features/deck.poster.jpg" alt="The deck: the pointer drags the round chart of applications to turn it while one application moves to Needs you, then opens another as it is sent, sees its proof of submission, and returns to the chart" width="100%" /></picture>
 </td>
 </tr>
 <tr>
@@ -62,7 +62,7 @@ Each application gets a résumé built from the experience and skills in your ow
 
 </td>
 <td width="50%">
-  <img src="assets/readme-features/resume.webp" alt="An application's Résumé sheet: a tailored résumé for a fictional person, marked Assembled and Nothing invented, matching 6 of 6 keywords, with an Approve button" width="100%" />
+  <picture><source srcset="assets/readme-features/resume.webp" type="image/webp"><img src="assets/readme-features/resume.poster.jpg" alt="An application's Résumé sheet: the pointer drags the compare handle across a fictional person's tailored résumé to show the original, drags it back, then presses Approve and the application moves on to filling the form" width="100%" /></picture>
 </td>
 </tr>
 <tr>
@@ -74,7 +74,7 @@ Nostavio fills in the application form in Chrome on your PC from your profile an
 
 </td>
 <td width="50%">
-  <img src="assets/readme-features/answers.webp" alt="An application waiting on one question, When could you start?, with a suggested answer and a Remember this switch, beside the Answers sheet that lists each filled field and its source" width="100%" />
+  <picture><source srcset="assets/readme-features/answers.webp" type="image/webp"><img src="assets/readme-features/answers.poster.jpg" alt="An application waiting on one question, When could you start?: the pointer switches Remember this off and on, sends the suggested answer, and the answer appears in the Answers sheet as the application carries on" width="100%" /></picture>
 </td>
 </tr>
 <tr>
@@ -86,7 +86,7 @@ By default every application stops at Ready to send until you approve it, and th
 
 </td>
 <td width="50%">
-  <img src="assets/readme-features/approve.webp" alt="An application marked Ready to send with an Approve and submit button, its four steps, and a log that reads: posting read from the public board, reused an approved version with no AI, agent placed 3 fields code could not, waiting for you" width="100%" />
+  <picture><source srcset="assets/readme-features/approve.webp" type="image/webp"><img src="assets/readme-features/approve.poster.jpg" alt="An application marked Ready to send: the pointer passes over the log of what was done, presses Approve and submit, the application is sent, and its proof of submission with a confirmation number comes to the front" width="100%" /></picture>
 </td>
 </tr>
 <tr>
@@ -98,7 +98,7 @@ Once an application is sent, Nostavio keeps the confirmation number, the confirm
 
 </td>
 <td width="50%">
-  <img src="assets/readme-features/proof.webp" alt="A sent application's Proof sheet: a confirmation number, the time it was sent, the site it went to, the résumé file and number of answers, and a Captured page button" width="100%" />
+  <picture><source srcset="assets/readme-features/proof.webp" type="image/webp"><img src="assets/readme-features/proof.poster.jpg" alt="A sent application: the pointer opens the Proof sheet with its confirmation number, flips it over to the captured confirmation page and back, then returns to the log" width="100%" /></picture>
 </td>
 </tr>
 <tr>
@@ -110,7 +110,7 @@ Open a chat with Claude Code, Codex, Gemini CLI or OpenCode in a folder on your 
 
 </td>
 <td width="50%">
-  <img src="assets/readme-features/chat.webp" alt="The Chat view: a list of chats on different agents, and a card in which Claude Code asks to run a command, with Allow, Deny and Always allow buttons" width="100%" />
+  <picture><source srcset="assets/readme-features/chat.webp" type="image/webp"><img src="assets/readme-features/chat.poster.jpg" alt="The Chat view: a card in which Claude Code asks to run a command; the pointer presses Allow, the command runs, and the agent's reply streams in" width="100%" /></picture>
 </td>
 </tr>
 <tr>
@@ -122,7 +122,7 @@ Most of the work is done by ordinary code, to keep token use low. For each small
 
 </td>
 <td width="50%">
-  <img src="assets/readme-features/ai-use.webp" alt="Settings, AI use: today's AI calls and tokens, and a row for each task an agent can help with, each set to Follow, Ask, Automatic or Never" width="100%" />
+  <picture><source srcset="assets/readme-features/ai-use.webp" type="image/webp"><img src="assets/readme-features/ai-use.poster.jpg" alt="Settings, AI use: the pointer sets one task to Ask, one to Never and one to Automatic, each change is saved, then sets all three back to Follow" width="100%" /></picture>
 </td>
 </tr>
 </table>
