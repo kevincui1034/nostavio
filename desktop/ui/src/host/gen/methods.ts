@@ -13,6 +13,8 @@ export interface Methods {
   "settings.get": { params: Empty; result: Settings };
   "settings.set": { params: SettingsSetParams; result: Settings };
   "setup.chrome_profile": { params: Empty; result: ChromeStatus };
+  "setup.install_claude": { params: Empty; result: TermSession };
+  "setup.sign_in_claude": { params: Empty; result: TermSession };
   "apps.list": { params: AppsListParams; result: AppsPage };
   "apps.add_links": { params: AddLinksParams; result: AddResult };
   "apps.add_posting": { params: AddPostingParams; result: AddResult };
@@ -141,6 +143,8 @@ export const METHOD_NAMES = [
   "settings.get",
   "settings.set",
   "setup.chrome_profile",
+  "setup.install_claude",
+  "setup.sign_in_claude",
   "apps.list",
   "apps.add_links",
   "apps.add_posting",

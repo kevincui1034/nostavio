@@ -249,8 +249,25 @@ export function detectedAgents(list: readonly string[]): AgentInfo[] {
   return out;
 }
 
+/** Agents "installed" in this demo since it loaded (mock-setup.ts): detected whatever `agents=` says. */
+const installedSince = new WeakMap<MockCtx["db"], Set<AgentKind>>();
+
+export function markInstalled(ctx: MockCtx, kind: AgentKind): void {
+  const set = installedSince.get(ctx.db) ?? new Set<AgentKind>();
+  set.add(kind);
+  installedSince.set(ctx.db, set);
+}
+
+/** The `agents=` list with what was installed since: `none` gives way, a list of kinds grows. */
+export function withInstalled(list: readonly string[], installed: readonly AgentKind[]): string[] {
+  if (installed.length === 0) return [...list];
+  if (list.includes("none")) return [...list.filter((x) => x !== "none"), ...installed];
+  const named = list.some((x) => ["claude", "codex", "opencode", "gemini"].includes(x));
+  return named && !list.includes("one") ? [...list, ...installed] : [...list];
+}
+
 export function mockAgents(ctx: MockCtx): AgentInfo[] {
-  const flags = ctx.flagList("agents");
+  const flags = withInstalled(ctx.flagList("agents"), [...(installedSince.get(ctx.db) ?? [])]);
   const boarding = ctx.flag("boarding");
   const legacy = ["claude", "signin"].includes(boarding ?? "") || ctx.flag("state") === "first-run";
   const claude = ctx.db.status.claude;

@@ -525,10 +525,12 @@ impl AgentsService {
     }
 
     /// `agents.refresh`: look again now (when this host probes), publish `agents.updated`,
-    /// return the list.
+    /// return the list. Claude Code is looked for again too (its own probe, `services::system`,
+    /// which otherwise waits for its timer): `Check again` right after an install or a sign-in
+    /// must see it. `sys.updated` follows when its state changed.
     pub async fn refresh(&self, ctx: &Arc<HostCtx>) -> Result<Vec<AgentInfo>, ProtoError> {
         if self.probing.load(Ordering::SeqCst) {
-            self.refresh_now(ctx).await;
+            tokio::join!(self.refresh_now(ctx), ctx.services.system.refresh(ctx));
         }
         let list = self.infos(ctx);
         self.publish_if_changed(ctx, &list, true);

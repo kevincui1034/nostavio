@@ -1,98 +1,190 @@
-# Nostavio
+<h1 align="center">
+  <a href="https://nostavio.com"><img src="desktop/crates/nv-shell/icons/128x128.png" alt="Nostavio app icon" width="64" valign="middle" /></a> Nostavio
+</h1>
 
-Nostavio is a Windows app that applies for jobs from your own PC and shows its work. It finds
-openings on public job boards, tailors your résumé and cover letter to each posting, fills in the
-application form in a browser on your PC, and keeps track of what happened afterwards.
+<p align="center">
+  <a href="https://github.com/kevincui1034/nostavio"><img src="https://img.shields.io/github/stars/kevincui1034/nostavio?style=flat" alt="GitHub stars" /></a>
+  <a href="https://github.com/kevincui1034/nostavio/releases"><img src="https://img.shields.io/github/v/release/kevincui1034/nostavio?style=flat" alt="Latest release" /></a>
+  <a href="https://github.com/kevincui1034/nostavio/releases"><img src="https://img.shields.io/github/downloads/kevincui1034/nostavio/total?style=flat" alt="Total downloads across all releases" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-blue?style=flat" alt="Licence: AGPL-3.0" /></a>
+  <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=flat" alt="Platform: Windows" />
+</p>
 
-It is free and open source. It runs on your computer, on your own accounts:
+<h2 align="center">Applies for jobs from your own PC, and shows its work.</h2>
 
-- **Your data stays on your PC.** Résumés, answers, applications and notes live in a local folder
-  (`%LOCALAPPDATA%\Nostavio`). There is no Nostavio account to create to use the app.
-- **Your own AI agent.** Nostavio uses an agent command-line tool you already have installed and
-  signed in to (Claude Code, Codex, Gemini or OpenCode). Most of the work is done by ordinary code;
-  the agent is asked only for small tasks, to keep token use low.
-- **You stay in charge.** The app never signs in for you, creates accounts, types passwords or
-  solves CAPTCHAs: those steps are handed to you. Whether answers and applications wait for you or
-  go ahead on their own is a setting, and the first run on a new employer's portal is supervised.
+<p align="center">
+  Free and open source. Nostavio finds openings on public job boards, tailors your résumé and cover letter to each posting, fills in the application form in a browser on your PC, and keeps track of what happened afterwards. It runs on your own AI agent, and your data stays on your PC.
+</p>
 
-> **Status: early beta, Windows only.** Version 0.1. Things will change and break. A macOS port has
-> been started and is not finished.
+<h3 align="center"><a href="https://nostavio.com/download"><ins>Download for Windows</ins></a> &nbsp;·&nbsp; <a href="https://nostavio.com/demo"><ins>Try the demo in your browser</ins></a></h3>
+
+<p align="center">
+  <sub>Early beta, Windows only. Things will change and break. A macOS port has been started and is not finished.</sub>
+</p>
+
+<p align="center">
+  <img src="assets/readme-hero.webp" alt="Nostavio's Home view on fictional demo data: seven things that need the user (an application ready to send, a form question, a résumé version to approve), three applications in flight, and matched jobs to launch" width="960" />
+</p>
+
+## Features
+
+<table>
+<tr>
+<td width="50%" valign="middle">
+
+### Jobs that fit
+
+Nostavio reads the public job boards of the companies you choose (Greenhouse, Lever and Ashby) and ranks each opening against your skills and what you are looking for. Filter by work mode, level, pay and more, or paste a link to a posting you found yourself.
+
+</td>
+<td width="50%">
+  <img src="assets/readme-features/jobs.webp" alt="The Jobs view: a list of matched jobs with fit bars, a chart of fit against posting age, and filters for work mode, level, type, date posted, country, board and minimum pay" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+### One deck for every application
+
+The deck shows each application as it moves through Read, Tailor, Fill and Submit, and marks the ones that are waiting for you. Search the list, filter it by status or outcome, and export it as a CSV file.
+
+</td>
+<td width="50%">
+  <img src="assets/readme-features/deck.webp" alt="The deck: fourteen applications listed by status beside a round chart where each application is a paper plane on its way to the centre" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+### A résumé tailored to each posting
+
+Each application gets a résumé built from the experience and skills in your own file, arranged for the posting's keywords and rendered to PDF. A new version is shown beside your original, with the changes marked, for you to approve.
+
+</td>
+<td width="50%">
+  <img src="assets/readme-features/resume.webp" alt="An application's Résumé sheet: a tailored résumé for a fictional person, marked Assembled and Nothing invented, matching 6 of 6 keywords, with an Approve button" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+### Forms filled in, questions asked
+
+Nostavio fills in the application form in Chrome on your PC from your profile and saved answers, and shows where each answer came from. When a form asks something it cannot answer, it asks you, and can remember your answer for every application.
+
+</td>
+<td width="50%">
+  <img src="assets/readme-features/answers.webp" alt="An application waiting on one question, When could you start?, with a suggested answer and a Remember this switch, beside the Answers sheet that lists each filled field and its source" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+### You approve before it sends
+
+By default every application stops at Ready to send until you approve it, and the log shows what was done to get there. Nostavio never signs in for you, creates accounts, types passwords or solves CAPTCHAs: those steps are handed to you.
+
+</td>
+<td width="50%">
+  <img src="assets/readme-features/approve.webp" alt="An application marked Ready to send with an Approve and submit button, its four steps, and a log that reads: posting read from the public board, reused an approved version with no AI, agent placed 3 fields code could not, waiting for you" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+### Proof, then follow-up
+
+Once an application is sent, Nostavio keeps the confirmation number, the confirmation page it captured, and a record of what was sent. Record interviews, offers and rejections, and set a day to follow up.
+
+</td>
+<td width="50%">
+  <img src="assets/readme-features/proof.webp" alt="A sent application's Proof sheet: a confirmation number, the time it was sent, the site it went to, the résumé file and number of answers, and a Captured page button" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+### Chat with your agent
+
+Open a chat with Claude Code, Codex, Gemini CLI or OpenCode in a folder on your PC, or continue it in a terminal. You choose how much an agent may do there without asking, and a request that needs your permission waits for you.
+
+</td>
+<td width="50%">
+  <img src="assets/readme-features/chat.webp" alt="The Chat view: a list of chats on different agents, and a card in which Claude Code asks to run a command, with Allow, Deny and Always allow buttons" width="100%" />
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+### You decide when AI is used
+
+Most of the work is done by ordinary code, to keep token use low. For each small task an agent can help with, such as reading a résumé the rules cannot or placing an unusual form field, you choose whether it asks first, runs by itself or never runs, and you see the calls and tokens used today.
+
+</td>
+<td width="50%">
+  <img src="assets/readme-features/ai-use.webp" alt="Settings, AI use: today's AI calls and tokens, and a row for each task an agent can help with, each set to Follow, Ask, Automatic or Never" width="100%" />
+</td>
+</tr>
+</table>
+
+**Also in the box:**
+
+- **Bring your work in**: import résumés (PDF or DOCX), a LinkedIn export, a spreadsheet of past applications or a folder of notes, and connect code projects from a folder or GitHub. You review what was found before anything is added.
+- **Take over the tab**: when a form needs a sign-in, a CAPTCHA or a step only you can finish, you take control of the application's browser tab and hand it back when you are done.
+- **Company sites**: on employer portals that need an account, you sign in yourself, and what a site may do by itself can be switched on only after one run you watched.
+- **Application portals**: instructions for Greenhouse, Lever, Ashby, Workday, iCIMS, SmartRecruiters, Workable, Avature and Oracle Recruiting, and a careful generic mode for other sites. Each one says how far it has been tested: see [`desktop/skill/portals`](desktop/skill/portals).
+- **Cover letters**: assembled from paragraphs you have approved, when a form asks for one.
+- **Pacing**: limits on how many applications go out per day and per employer.
+- **Web view (optional)**: off by default. Turn it on and sign in on the [Nostavio website](https://nostavio.com) to check your applications from a browser. Your PC then reports the company, the role and the stage of each application, never your answers or your résumé. The app works fully without it.
+- **A second PC**: pair another PC over Tailscale and follow your applications from its window.
+- **Terminals**: PowerShell sessions on your PC, inside the window.
+
+---
+
+## Supported agents
+
+Nostavio has no AI model of its own and never sees an API key. It uses an agent command-line tool you already have installed and signed in to.
+
+<p>
+  <a href="https://claude.com/claude-code"><kbd>Claude Code</kbd></a> &nbsp;
+  <a href="https://github.com/openai/codex"><kbd>Codex</kbd></a> &nbsp;
+  <a href="https://github.com/google-gemini/gemini-cli"><kbd>Gemini CLI</kbd></a> &nbsp;
+  <a href="https://opencode.ai"><kbd>OpenCode</kbd></a>
+</p>
+
+Settings shows which agents were found on your PC and what each one is ready for.
+
+---
 
 ## Install
 
-Download the latest `Nostavio_<version>_x64-setup.exe` from
-[Releases](https://github.com/kevincui1034/nostavio/releases) and run it. It installs for the
-current user and needs no administrator rights.
+**[Download Nostavio for Windows](https://nostavio.com/download)** and run the installer (`Nostavio_<version>_x64-setup.exe`). Nostavio itself installs for the current user and needs no administrator rights. Every version is also on the [releases page](https://github.com/kevincui1034/nostavio/releases).
 
-The installer is not code-signed yet, so Windows SmartScreen will warn about an unknown publisher
-(More info › Run anyway). If you would rather not trust a download, build it yourself from this
-repository.
+Setup brings what the app needs to run:
 
-The app updates itself: when a new release is published here, it offers the update the next time it
-opens. Updates are signed, and the app refuses one that is not signed with the release key.
+- **WebView2 runtime**: installed by setup when it is missing (it is already on most Windows 10 and 11 PCs).
+- **Google Chrome**: Nostavio fills in forms in Chrome. If Chrome is not on the PC, setup asks whether to install it and, if you say yes, downloads it straight from Google. Google's installer may show a Windows permission prompt.
+- **An AI agent**: this is your own account, so setup cannot do it for you. On first run, **Install Claude Code** runs Anthropic's official installer inside the app and then takes you to sign in. Claude Code needs a paid Claude plan or a Console account. Codex and the other agents are found automatically if you already have them.
 
-## What is in this repository
+After that, the first run asks for your résumé or past work and the roles you want.
 
-Everything the desktop app is made of, under [`desktop/`](desktop/):
+- **Windows SmartScreen**: the installer is not code-signed yet, so Windows warns about an unknown publisher (More info › Run anyway). If you would rather not trust a download, [build it yourself](CONTRIBUTING.md#build-from-source).
+- **Updates**: when a new version is released, the app offers it the next time it opens. Updates are signed, and the app refuses one that is not signed with the release key.
+- **Your data stays on your PC**: résumés, answers, applications and notes live in a local folder (`%LOCALAPPDATA%\Nostavio`). There is no Nostavio account to create to use the app.
 
-| Path | What |
-|---|---|
-| `desktop/crates/nv-host` | `nostavio-host`, the background program that does the work |
-| `desktop/crates/nv-shell` | `nostavio`, the window (Tauri 2) |
-| `desktop/ui` | the window's interface (React 19, TypeScript) |
-| `desktop/crates/nv-core` | types and the rules engine |
-| `desktop/crates/nv-store` | the local SQLite database |
-| `desktop/crates/nv-feed` | Greenhouse, Lever and Ashby job board clients |
-| `desktop/crates/nv-import` | readers for résumés, projects and past applications |
-| `desktop/crates/nv-render` | résumé and cover letter to PDF |
-| `desktop/crates/nv-agent` | running the agent tools, and the chat |
-| `desktop/crates/nv-browser` | the browser: form filling and the submit gate |
-| `desktop/crates/nv-proto` | the protocol between the window and the host |
-| `desktop/skill` | the instructions the agent follows on application portals |
-| `desktop/fixtures` | fictional test data and local replicas of application forms |
+---
 
-The developer notes are in [`desktop/README.md`](desktop/README.md) (long, and written as a working
-log) and [`desktop/ui/README.md`](desktop/ui/README.md).
+## Community & support
 
-**Web view (optional).** Off by default. It lets you check your applications from a browser by
-signing in on the Nostavio website; when you turn it on, your PC reports the status of your
-applications there. The app works fully without it.
+- **Bugs and ideas**: open an [issue](https://github.com/kevincui1034/nostavio/issues).
+- **Security**: please do not report security problems in a public issue. See [SECURITY.md](SECURITY.md).
+- **Website**: [nostavio.com](https://nostavio.com), with a [demo that runs in your browser](https://nostavio.com/demo) on fictional data.
 
-## Build from source
+---
 
-You need Windows 10 or 11, [Rust](https://rustup.rs) (stable, MSVC; `desktop/rust-toolchain.toml`
-selects the toolchain), Node.js 22 and Git. Tests that drive a browser use Chrome and skip
-themselves when it is not installed.
+## Developing
 
-```sh
-cd desktop
-(cd ui && npm install && npm run build)   # the window embeds ui/dist, so build the UI first
-cargo build --workspace                   # target/debug/nostavio.exe and nostavio-host.exe
-cargo test --workspace
-```
-
-Try it without touching anything real:
-
-```sh
-target/debug/nostavio --demo              # the window on fictional data, no host
-```
-
-A plain `target/debug/nostavio` is the real app: it uses your real data folder, real job boards
-and your own agent account. To exercise the whole pipeline safely, use the sandbox (local replica
-forms, a separate data folder) described under "Run" in [`desktop/README.md`](desktop/README.md).
-
-The installer is built with `desktop\tools\package-windows.ps1`; see "Packaging" in the developer
-notes.
-
-## Contributing
-
-Bug reports and ideas are welcome: open an
-[issue](https://github.com/kevincui1034/nostavio/issues). If you would like to send a pull request,
-please open an issue first so the change can be discussed.
-
-## Security
-
-Please do not report security problems in a public issue. See [SECURITY.md](SECURITY.md).
+Want to build Nostavio yourself or send a change? See [CONTRIBUTING.md](CONTRIBUTING.md). Everything the app is made of is under [`desktop/`](desktop/).
 
 ## Licence
 

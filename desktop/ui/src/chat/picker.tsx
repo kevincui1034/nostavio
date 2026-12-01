@@ -5,16 +5,20 @@
 // typed name, when the list is short), then the folder (recent folders as chips, `Choose a
 // folder` on this PC; on another PC the recent folders only), then `Start`. The last agent, model
 // and folder are preselected (picker rules: agents.logic.ts). With one agent it still opens, that
-// agent chosen and the focus on the folder; with none it says what to install and `Check again`.
+// agent chosen and the focus on the folder; with none it says what to install and `Check again`
+// (`Install Claude Code` runs Anthropic's installer in a host terminal on a Windows host, its
+// line shown first: setup/agent-setup.ts).
 // Esc or a click outside closes it; focus stays inside while open and returns to what opened it.
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { pickFile, openTerminal, openUrl, saveSettings, termInput } from "../host/actions";
+import { pickFile, openUrl, saveSettings } from "../host/actions";
 import { newChat, refreshAgents, setChatAgent, useAgentPerms, useAgents } from "../host/actions-chat";
 import type { AgentInfo, AgentKind, Chat } from "../host/gen";
 import { getState, useConn, useSettings } from "../host/store";
 import { asHostError } from "../host/transport";
-import { navigate } from "../shell/router";
+import { startSignIn, useClaudeInstall } from "../setup/agent-setup";
+import { InstallNote } from "../setup/install-note";
+import { navigate, type Route } from "../shell/router";
 import { Icon, InkPill, cx } from "../theme/parts";
 import {
   AGENT_INSTALL,
@@ -22,7 +26,6 @@ import {
   AGENT_NAME,
   GEMINI_TERMS,
   SIGNED_IN_WORD,
-  SIGN_IN_COMMAND,
   capsLine,
   firstFocus,
   infoOf,
@@ -79,6 +82,9 @@ export function Picker({ mode, chats, onClose }: { mode: PickerMode; chats: read
   const [checking, setChecking] = useState(false);
   const [note, setNote] = useState<string | null>(null);
   const sheetRef = useRef<HTMLElement>(null);
+  // Where a set-up terminal opened from here leads back to: the chat tab (the chat being switched).
+  const back: Route = { view: "chat", chatId: mode.kind === "switch" ? mode.chatId : null };
+  const claude = useClaudeInstall(back, () => onClose(false));
 
   // The agents arrived after the sheet opened: preselect then.
   if (agents && pick === null) {
@@ -155,13 +161,7 @@ export function Picker({ mode, chats, onClose }: { mode: PickerMode; chats: read
   };
 
   const signIn = (kind: AgentKind) => {
-    openTerminal(100, 30, `${AGENT_NAME[kind]} sign-in`)
-      .then(async (s) => {
-        await termInput(s.id, SIGN_IN_COMMAND[kind]);
-        onClose(false);
-        navigate({ view: "terminals", sessionId: s.id });
-      })
-      .catch((e: unknown) => setNote(asHostError(e).message));
+    startSignIn(kind, remote, back, () => onClose(false)).catch((e: unknown) => setNote(asHostError(e).message));
   };
 
   const start = async () => {
@@ -250,14 +250,25 @@ export function Picker({ mode, chats, onClose }: { mode: PickerMode; chats: read
             <p className={styles.state}>{mode.kind === "switch" ? "NO OTHER AGENT FOUND" : "NO AGENT FOUND"}</p>
             <p className={styles.line}>{remote ? "Install one on that PC, then check again." : "Install one of these, then check again."}</p>
             <ul className={styles.installs}>
-              {AGENT_KINDS.filter((k) => mode.kind !== "switch" || k !== mode.current).map((k) => (
-                <li key={k}>
-                  <button type="button" className={styles.install} onClick={() => void openUrl(AGENT_INSTALL[k]).catch(() => {})}>
-                    {AGENT_NAME[k]}
-                    <Icon name="arrowUpRight" size={12} />
-                  </button>
-                </li>
-              ))}
+              {AGENT_KINDS.filter((k) => mode.kind !== "switch" || k !== mode.current).map((k) =>
+                k === "claude" && (claude.note || claude.installing) ? (
+                  <li key={k} className={styles.installHere}>
+                    <button type="button" className={styles.install} onClick={claude.press} disabled={claude.busy} aria-busy={claude.busy || undefined}>
+                      {claude.installing ? "Watch the installer" : `Install ${AGENT_NAME[k]}`}
+                      <Icon name="terminal" size={12} />
+                    </button>
+                    {claude.note && <InstallNote command={claude.note} />}
+                    {claude.error && <p className={styles.line}>{claude.error}</p>}
+                  </li>
+                ) : (
+                  <li key={k}>
+                    <button type="button" className={styles.install} onClick={() => void openUrl(AGENT_INSTALL[k]).catch(() => {})}>
+                      {AGENT_NAME[k]}
+                      <Icon name="arrowUpRight" size={12} />
+                    </button>
+                  </li>
+                ),
+              )}
             </ul>
             <button type="button" className={styles.again} data-check onClick={check} disabled={checking} aria-busy={checking || undefined}>
               {checking ? "Checking" : "Check again"}

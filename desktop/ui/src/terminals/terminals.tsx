@@ -4,17 +4,21 @@
 //
 // States: loading, no sessions (`No terminals`), host offline (`HOST NOT RUNNING`),
 // reconnecting (the screen stays; `RECONNECTING` in the tab row), attach failed (the reason
-// once, `Try again`), ended (`ENDED · EXIT 0` over the last screen, read-only).
+// once, `Try again`), ended (`ENDED · EXIT 0` over the last screen, read-only). A terminal the
+// window opened to install an agent or sign in to it has a strip under its screen
+// (setup-strip.tsx): what is happening, what comes next, and the way back.
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { closeTerminalTab, openTerminalTab, refreshTerminals } from "../host/actions";
 import type { TermSession } from "../host/gen";
 import { useConn, useTerminals } from "../host/store";
 import { asHostError } from "../host/transport";
+import { useSetupTerm } from "../setup/agent-setup";
 import { navigate } from "../shell/router";
 import { Stage } from "../shell/stage";
 import { Icon, InkPill, cx } from "../theme/parts";
 import type { TerminalsViewProps } from "./contracts";
+import { SetupStrip } from "./setup-strip";
 import styles from "./terminals.module.css";
 
 // xterm.js loads with the view, not with the window (its own chunk): the deck never pays for
@@ -57,6 +61,7 @@ function ScreenPane({ screens, session, label }: { screens: Screens; session: Te
   const box = useRef<HTMLDivElement>(null);
   const screen = screens.screenFor(session.id, session.alive);
   const snap = useSyncExternalStore(screen.subscribe, screen.getSnapshot, screen.getSnapshot);
+  const setup = useSetupTerm(session.id);
 
   useEffect(() => {
     const el = box.current;
@@ -74,7 +79,7 @@ function ScreenPane({ screens, session, label }: { screens: Screens; session: Te
   // The code from `term.closed` if this page heard it, else the one the host recorded.
   const exit = snap.exitCode ?? session.exitCode;
   return (
-    <div className={styles.pane} role="tabpanel" aria-label={label}>
+    <div className={styles.pane} role="tabpanel" aria-label={label} data-strip={setup ? "" : undefined}>
       <div ref={box} className={styles.screenBox} data-ended={ended || undefined} />
       {ended && (
         <p className={styles.ended}>
@@ -90,6 +95,7 @@ function ScreenPane({ screens, session, label }: { screens: Screens; session: Te
           </button>
         </div>
       )}
+      {setup && <SetupStrip term={setup} session={session} exitCode={exit ?? null} />}
     </div>
   );
 }

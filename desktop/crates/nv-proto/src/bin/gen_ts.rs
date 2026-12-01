@@ -198,6 +198,8 @@ fn fixture(ws: &DemoWorkspace) -> DemoFixture {
         },
         gh_signed_in: false,
         web_view: WebViewStatus::default(),
+        // The demo PC is a Windows PC: the window offers the in-app install (the mock plays it).
+        claude_install_command: Some(CLAUDE_INSTALL_COMMAND.into()),
     };
     let roles = RolesPage {
         total: ws.ranked.len() as u32,
@@ -368,6 +370,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         SettingsGet,
         SettingsSet,
         SetupChromeProfile,
+        SetupInstallClaude,
+        SetupSignInClaude,
         AppsList,
         AppsAddLinks,
         AppsAddPosting,

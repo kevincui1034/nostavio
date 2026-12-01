@@ -264,6 +264,10 @@ try {
     }
     $flags += "--remap-path-prefix=$cargoHome=cargo-home"
     $flags += "--remap-path-prefix=$desktop=desktop"
+    # Link the C runtime into both programs, so a PC without the Visual C++ runtime
+    # (VCRUNTIME140.dll is not part of Windows) can run them: setup then has nothing to install
+    # but WebView2. Checked in step 4.
+    if (-not ($flags | Where-Object { $_ -match 'crt-static' })) { $flags += "-Ctarget-feature=+crt-static" }
     $env:CARGO_ENCODED_RUSTFLAGS = $flags -join $sep
     Remove-Item Env:\RUSTFLAGS -ErrorAction SilentlyContinue
 
@@ -330,6 +334,13 @@ try {
     $windowExe = Join-Path $targetDir "release\nostavio.exe"
     foreach ($exe in @($windowExe, $staged)) {
         $text = [System.Text.Encoding]::GetEncoding(28591).GetString([System.IO.File]::ReadAllBytes($exe))
+        # Neither program may need a runtime that Windows does not ship (the names of the DLLs a
+        # program imports are stored in it as plain text).
+        foreach ($dll in @("VCRUNTIME140", "MSVCP140")) {
+            if ($text.IndexOf($dll, [StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                throw "$(Split-Path -Leaf $exe) needs the Visual C++ runtime ($dll): it would not start on a PC without it"
+            }
+        }
         $hits = 0
         $at = $text.IndexOf($userProfile, [StringComparison]::OrdinalIgnoreCase)
         while ($at -ge 0) { $hits++; $at = $text.IndexOf($userProfile, $at + 1, [StringComparison]::OrdinalIgnoreCase) }

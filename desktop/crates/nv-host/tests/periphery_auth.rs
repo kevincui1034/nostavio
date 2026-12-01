@@ -23,6 +23,9 @@ const EXPECTED: &[(&str, Access)] = &[
     ("pair.confirm", Access::LocalOnly),
     ("devices.revoke", Access::LocalOnly),
     ("setup.chrome_profile", Access::LocalOnly),
+    // Installing Claude Code and opening its sign-in start a program on the host PC.
+    ("setup.install_claude", Access::LocalOnly),
+    ("setup.sign_in_claude", Access::LocalOnly),
     ("bank.import_resume", Access::LocalOnly),
     ("bank.rebuild_template", Access::LocalOnly),
     ("repos.connect", Access::PairedNoHostPath),

@@ -3962,7 +3962,7 @@ dependencies = [
 
 [[package]]
 name = "nv-agent"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bytes",
  "flate2",
@@ -3990,7 +3990,7 @@ dependencies = [
 
 [[package]]
 name = "nv-browser"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.23.1",
  "futures",
@@ -4007,7 +4007,7 @@ dependencies = [
 
 [[package]]
 name = "nv-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hex",
  "nv-core",
@@ -4023,7 +4023,7 @@ dependencies = [
 
 [[package]]
 name = "nv-feed"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "futures",
  "html2text",
@@ -4042,7 +4042,7 @@ dependencies = [
 
 [[package]]
 name = "nv-host"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -4080,7 +4080,7 @@ dependencies = [
 
 [[package]]
 name = "nv-import"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.23.1",
  "csv",
@@ -4101,7 +4101,7 @@ dependencies = [
 
 [[package]]
 name = "nv-proto"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "base64 0.23.1",
  "ed25519-dalek",
@@ -4119,7 +4119,7 @@ dependencies = [
 
 [[package]]
 name = "nv-render"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "hex",
  "lopdf 0.47.0",
@@ -4138,7 +4138,7 @@ dependencies = [
 
 [[package]]
 name = "nv-shell"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "directories",
@@ -4164,7 +4164,7 @@ dependencies = [
 
 [[package]]
 name = "nv-store"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "nv-core",
  "nv-store",

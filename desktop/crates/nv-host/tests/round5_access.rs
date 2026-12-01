@@ -204,7 +204,8 @@ fn connection_kinds_default_so_nothing_changes() {
     }
     // The methods that would launder a bare connection into an approval, written out (Web
     // view's: linking this PC to an account, reading its code, undoing it, the token by hand;
-    // the security round's answer to a GitHub name a re-check showed).
+    // the security round's answer to a GitHub name a re-check showed; installing Claude Code,
+    // which takes the user's own click in the window).
     assert_eq!(
         nv_host::rpc::BRIDGE_ONLY_EXTRA,
         [
@@ -218,6 +219,7 @@ fn connection_kinds_default_so_nothing_changes() {
             "website.unlink",
             "website.set_token",
             "website.github_offer",
+            "setup.install_claude",
         ]
     );
     for m in nv_host::rpc::BRIDGE_ONLY_EXTRA {

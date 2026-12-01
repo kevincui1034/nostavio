@@ -1,7 +1,9 @@
 //! General terminals with portable-pty (ConPTY on Windows). PowerShell 7 (`pwsh`) when present,
 //! else Windows PowerShell; `cmd` on request. On a Mac (the macOS port, unverified there): the
 //! user's login shell (`$SHELL`, else `/bin/zsh`) started as a login shell ([`unix_shell`]).
-//! The working folder defaults to the user's home.
+//! The working folder defaults to the user's home. The host itself can start a session on a
+//! program of its own choosing in place of a shell ([`Terminals::run`], first run's installer:
+//! `services::setup`); no client can.
 //!
 //! Sessions belong to the host: they survive the window closing and clients disconnecting.
 //! Output is read by one thread per session, numbered by byte offset, kept in a bounded
@@ -458,14 +460,58 @@ impl Terminals {
             .map(|t| t.trim().to_string())
             .filter(|t| !t.is_empty())
             .unwrap_or_else(|| default_title.to_string());
+        let args = login_args(&program)
+            .iter()
+            .map(|a| (*a).to_string())
+            .collect();
+        self.start(ctx, program, args, cwd, title, cols, rows).await
+    }
+
+    /// A terminal the host starts on a program of its own choosing instead of an interactive
+    /// shell (first run's installer): `program` with exactly `args`, in the user's home folder.
+    /// The session ends when the program does, and is listed, attached and closed like any
+    /// other. Never reachable from the wire: `term.open` only offers the shells
+    /// ([`resolve_shell`]).
+    pub async fn run(
+        &self,
+        ctx: &Arc<HostCtx>,
+        program: PathBuf,
+        args: Vec<String>,
+        title: &str,
+    ) -> Result<TermSession, ProtoError> {
+        let (cols, rows) = size(0, 0)?;
+        self.start(
+            ctx,
+            program,
+            args,
+            home_dir(),
+            title.to_string(),
+            cols,
+            rows,
+        )
+        .await
+    }
+
+    #[allow(clippy::too_many_arguments)] // one session's whole description
+    async fn start(
+        &self,
+        ctx: &Arc<HostCtx>,
+        program: PathBuf,
+        args: Vec<String>,
+        cwd: Option<PathBuf>,
+        title: String,
+        cols: u16,
+        rows: u16,
+    ) -> Result<TermSession, ProtoError> {
         let id: Arc<str> = Arc::from(format!("term-{}", uuid::Uuid::new_v4().simple()));
         let now = ctx.now();
 
         let spawn_id = id.clone();
-        let spawned =
-            tokio::task::spawn_blocking(move || spawn_pty(&program, cwd.as_deref(), cols, rows))
-                .await
-                .map_err(|_| ProtoError::internal("terminal spawn task failed"))??;
+        let spawned = tokio::task::spawn_blocking(move || {
+            spawn_pty(&program, &args, cwd.as_deref(), cols, rows)
+        })
+        .await
+        .map_err(|_| ProtoError::internal("terminal spawn task failed"))??;
         let Spawned {
             master,
             reader,
@@ -753,6 +799,12 @@ impl Terminals {
     pub fn pid_of(&self, session_id: &str) -> Option<u32> {
         self.get(session_id).and_then(|s| s.pid)
     }
+
+    /// A session this host is running right now, as `term.list` shows it; `None` once it has
+    /// ended or was closed.
+    pub fn running(&self, session_id: &str) -> Option<TermSession> {
+        self.get(session_id).filter(|s| s.alive()).map(|s| s.info())
+    }
 }
 
 struct Spawned {
@@ -766,6 +818,7 @@ struct Spawned {
 
 fn spawn_pty(
     program: &Path,
+    args: &[String],
     cwd: Option<&Path>,
     cols: u16,
     rows: u16,
@@ -780,7 +833,7 @@ fn spawn_pty(
         })
         .map_err(|_| ProtoError::internal("cannot open a pseudo terminal"))?;
     let mut cmd = CommandBuilder::new(program);
-    for a in login_args(program) {
+    for a in args {
         cmd.arg(a);
     }
     if let Some(c) = cwd {

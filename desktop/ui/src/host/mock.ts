@@ -26,6 +26,7 @@ import { TRACKING_FLAGS, handlers as trackingHandlers } from "./mock-tracking";
 import { UPDATE_FLAGS, applyUpdateFlags, handlers as updateHandlers } from "./mock-updates";
 import { HOME_FLAGS, applyHomeFlags, homeLatency } from "./mock-home";
 import { WEBVIEW_FLAGS, applyWebViewFlags, refuseSiteChange, handlers as webViewHandlers } from "./mock-webview";
+import { SETUP_FLAGS, applySetupFlags, handlers as setupHandlers, type MockTerms } from "./mock-setup";
 import type { Handlers, MockCtx } from "./mock-types";
 import { BROWSER_AGENT_HOST_ONLY } from "../settings/model";
 import { RICH_SCROLLBACK } from "../terminals/demo-screen";
@@ -119,6 +120,8 @@ export const MOCK_FLAGS: Record<string, string> = {
   ...HOME_FLAGS,
   // Web view (host/mock-webview.ts).
   ...WEBVIEW_FLAGS,
+  // Install Claude Code and its sign-in (host/mock-setup.ts).
+  ...SETUP_FLAGS,
 };
 
 const later = (ms: number) => new Promise<void>((r) => window.setTimeout(r, ms));
@@ -480,6 +483,7 @@ export function mockTransport(): Transport {
   applyUpdateFlags(db, start);
   // Web view's state and the website's address (host/mock-webview.ts).
   applyWebViewFlags(db, flag, start);
+  applySetupFlags(db, flag);
   let pairCodes = 0;
 
   const sandbox = state === "sandbox";
@@ -655,6 +659,32 @@ export function mockTransport(): Transport {
     screens.get(id)?.({ kind: "data", bytes: bytesOf(text) });
   };
   const prompt = (id: string) => (id === "term-2" ? "PS C:\\Users\\demo\\code\\tidewatch> " : "PS C:\\Users\\demo> ");
+  // A terminal a mock module starts itself (mock-setup.ts), and what it asked to hear at its end.
+  const endHooks = new Map<string, () => void>();
+  const ended = (id: string) => {
+    const hook = endHooks.get(id);
+    endHooks.delete(id);
+    hook?.();
+  };
+  const hostTerms: MockTerms = {
+    open: (title, text) => {
+      const session: TermSession = { id: newId("term"), title, cols: 100, rows: 30, created: nowIso(), alive: true, exitCode: null };
+      db.terminals.push(session);
+      output.set(session.id, text);
+      return clone(session);
+    },
+    write,
+    end: (id, exitCode) => {
+      const session = db.terminals.find((t) => t.id === id);
+      if (!session?.alive) return;
+      session.alive = false;
+      session.exitCode = exitCode;
+      emit({ type: "term.closed", data: { sessionId: id, exitCode } });
+      ended(id);
+    },
+    alive: (id) => db.terminals.find((t) => t.id === id)?.alive === true,
+    onEnd: (id, fn) => void endHooks.set(id, fn),
+  };
 
   /* ---------------- pairing ---------------- */
 
@@ -688,6 +718,8 @@ export function mockTransport(): Transport {
     ...chatHandlers(ctx),
     // Web view: mock-webview.ts.
     ...webViewHandlers(ctx),
+    // Install Claude Code and its sign-in: mock-setup.ts.
+    ...setupHandlers(ctx, hostTerms),
     hello: () => {
       throw new HostError("forbidden", "hello belongs to the connection");
     },
@@ -1150,6 +1182,7 @@ export function mockTransport(): Transport {
             session.alive = false;
             session.exitCode = 0;
             emit({ type: "term.closed", data: { sessionId, exitCode: 0 } });
+            ended(sessionId);
             return {};
           }
           if (line) write(sessionId, line === "ls" || line === "dir" ? "code  notes  resume.pdf\r\n" : `${line}: demo terminal\r\n`);
@@ -1176,6 +1209,7 @@ export function mockTransport(): Transport {
       const session = db.terminals.find((t) => t.id === sessionId);
       if (session) session.alive = false;
       emit({ type: "term.closed", data: { sessionId, exitCode: 0 } });
+      ended(sessionId);
       // Area 5: like the host, a closed session is forgotten.
       db.terminals = db.terminals.filter((t) => t.id !== sessionId);
       return {};

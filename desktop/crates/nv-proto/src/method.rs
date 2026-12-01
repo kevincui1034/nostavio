@@ -81,6 +81,16 @@ methods! {
     SettingsSet = "settings.set": SettingsSetParams => Settings;
     /// Create the dedicated Chrome profile and open it for the user's sign-ins.
     SetupChromeProfile = "setup.chrome_profile": Empty => ChromeStatus;
+    /// Run Anthropic's installer for Claude Code (`CLAUDE_INSTALL_COMMAND`, nothing from the
+    /// caller) in a host terminal the user watches; answers that terminal. One at a time: while
+    /// it runs, the same terminal is answered again. When it ends the host looks for agents
+    /// again (`agents.updated`, `sys.updated`). The window on the host PC only, never a paired
+    /// device or a bare local-token connection; Windows hosts only.
+    SetupInstallClaude = "setup.install_claude": Empty => TermSession;
+    /// Open a host terminal on the Claude Code the host found, where the user signs in (Claude
+    /// Code opens the browser page itself; nothing of the sign-in passes through Nostavio).
+    /// When that terminal ends the host looks for agents again. Host PC only.
+    SetupSignInClaude = "setup.sign_in_claude": Empty => TermSession;
 
     // ---- applications
     AppsList = "apps.list": AppsListParams => AppsPage;

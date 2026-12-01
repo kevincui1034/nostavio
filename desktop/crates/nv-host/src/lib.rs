@@ -211,6 +211,9 @@ pub struct Outside {
     /// Sandbox only (`--sandbox-agent`, debug builds): a real agent CLI runs every AI use (it
     /// reaches its own model API; Claude Code also sets `claude_cli`).
     pub sandbox_agent: bool,
+    /// `Install Claude Code` may run Anthropic's installer (a download from claude.ai) and
+    /// `Sign in` may start the user's Claude Code (`services::setup`).
+    pub claude_setup: bool,
 }
 
 impl Outside {
@@ -313,6 +316,9 @@ fn deps(
         // the other agent CLIs' `--version` and status checks (`services::agents`).
         outside.claude_cli = true;
         services.agents.enable_probing();
+        // And only this host installs Claude Code or opens its sign-in for the user.
+        outside.claude_setup = true;
+        services.setup.allow_claude_setup();
     }
     if let Some(t) = inject.tuning.take() {
         services.system.set_tuning(t);

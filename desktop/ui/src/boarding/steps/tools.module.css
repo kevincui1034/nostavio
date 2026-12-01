@@ -103,6 +103,19 @@
   outline-offset: 2px;
 }
 
+/* What `Install Claude Code` will run: its own row under the buttons. The pass is a fixed
+   size, so while the note shows the blocks sit a little closer (and the face leaves out the
+   agent's line and the slot's note). */
+.installNote {
+  flex-basis: 100%;
+  gap: 3px;
+}
+
+.face[data-install-note] .tool {
+  margin-top: 8px;
+  padding-top: 10px;
+}
+
 .busy {
   display: inline-flex;
   align-items: center;

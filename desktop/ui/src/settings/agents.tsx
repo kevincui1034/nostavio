@@ -1,7 +1,9 @@
 // Settings › AGENTS (round 5 addendum §9, area G): each agent CLI detected on the host PC with its
 // version and sign-in state, its default model (chips; `Settings.chat.defaultModels`), the
 // default agent a new chat starts on (`Settings.chat.defaultAgent`), `Check again`
-// (`agents.refresh`), and each agent's capabilities for Nostavio tasks.
+// (`agents.refresh`), and each agent's capabilities for Nostavio tasks. No agent found: each
+// one's instructions, and `Install Claude Code`, which on a Windows host runs Anthropic's
+// installer in a host terminal (its line shown first; setup/agent-setup.ts).
 // Saves at once (`SAVED`); a failure keeps the old value and says why. Mounted after the
 // `CLAUDE CODE` block. Settings pages: the agents page; each agent's default model chips are
 // Advanced (a model override), the rest is Basic.
@@ -16,6 +18,8 @@ import { hrefOf, navigate } from "../shell/router";
 import { FAILED_MS, SAVED_MS } from "../theme/marks";
 import { Icon, SaveMark } from "../theme/parts";
 import { AGENT_INSTALL, AGENT_KINDS, AGENT_NAME, SIGNED_IN_WORD, modelChips } from "../chat/agents.logic";
+import { useClaudeInstall } from "../setup/agent-setup";
+import { InstallNote } from "../setup/install-note";
 import { defaultAgentOf, defaultModelOf, withDefaultAgent, withDefaultModel } from "./agents.logic";
 import { AgentCheck } from "./agents-check";
 import { agentRowId, needsConfinementCheck } from "./agents-check.logic";
@@ -36,6 +40,7 @@ export function AgentsSection() {
   const [checkError, setCheckError] = useState<string | null>(null);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  const claude = useClaudeInstall({ view: "settings", page: "agents" });
 
   const s = settings.status === "ready" ? settings.value : null;
   const chat = s?.chat ?? null;
@@ -107,14 +112,29 @@ export function AgentsSection() {
         <div className={styles.none}>
           <p className={styles.note}>NO AGENT FOUND · INSTALL ONE, THEN CHECK AGAIN</p>
           <ul className={styles.installs}>
-            {AGENT_KINDS.map((k) => (
-              <li key={k}>
-                <button type="button" className={styles.install} onClick={() => void openUrl(AGENT_INSTALL[k]).catch(() => {})}>
-                  {AGENT_NAME[k]}
-                  <Icon name="arrowUpRight" size={12} />
-                </button>
-              </li>
-            ))}
+            {AGENT_KINDS.map((k) =>
+              k === "claude" && (claude.note || claude.installing) ? (
+                <li key={k} className={styles.installHere}>
+                  <button type="button" className={styles.install} onClick={claude.press} disabled={claude.busy} aria-busy={claude.busy || undefined}>
+                    {claude.installing ? "Watch the installer" : `Install ${AGENT_NAME[k]}`}
+                    <Icon name="terminal" size={12} />
+                  </button>
+                  {claude.note && <InstallNote command={claude.note} />}
+                  {claude.error && (
+                    <p className={styles.reason} role="alert">
+                      {claude.error}
+                    </p>
+                  )}
+                </li>
+              ) : (
+                <li key={k}>
+                  <button type="button" className={styles.install} onClick={() => void openUrl(AGENT_INSTALL[k]).catch(() => {})}>
+                    {AGENT_NAME[k]}
+                    <Icon name="arrowUpRight" size={12} />
+                  </button>
+                </li>
+              ),
+            )}
           </ul>
         </div>
       )}

@@ -427,8 +427,9 @@ pub fn posix_terminal_line(words: &[String]) -> Option<String> {
 }
 
 /// The line typed into the terminal for `program` and `args`: PowerShell's `& '...' ...; exit`
-/// on Windows (as always), [`posix_terminal_line`] on Unix.
-fn terminal_line(program: &Path, args: &[String]) -> Result<String, ProtoError> {
+/// on Windows (as always), [`posix_terminal_line`] on Unix. Also the line of first run's
+/// `Sign in` (`services::setup`).
+pub(crate) fn terminal_line(program: &Path, args: &[String]) -> Result<String, ProtoError> {
     if cfg!(unix) {
         let mut words = vec![program.to_string_lossy().into_owned()];
         words.extend(args.iter().cloned());

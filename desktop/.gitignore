@@ -1,4 +1,6 @@
 target*/
+# A fixture folder named like a build folder: it is test data and must be in the repository.
+!fixtures/import/notes/resume-tailor/targets/
 *.db
 *.db-journal
 *.db-wal

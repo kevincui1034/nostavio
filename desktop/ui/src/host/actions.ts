@@ -420,6 +420,26 @@ export async function setupChrome(): Promise<ChromeStatus | undefined> {
   return chrome;
 }
 
+/** A terminal the host opened goes into the store's terminals at once (the Terminals tab shows it). */
+function keepTerminal(s: TermSession): TermSession {
+  setState((st) => (st.terminals.status === "ready" ? { terminals: { status: "ready", value: [...st.terminals.value.filter((x) => x.id !== s.id), s] } } : {}));
+  return s;
+}
+
+/**
+ * `Install Claude Code`: the host runs Anthropic's installer (the line in
+ * `HostStatus.claudeInstallCommand`, never one the window sends) in a terminal of its own and
+ * answers that terminal. This PC only; a running install is answered again.
+ */
+export async function installClaude(): Promise<TermSession> {
+  return keepTerminal(await t().call("setup.install_claude", {}));
+}
+
+/** `Sign in` for Claude Code on this PC: a host terminal that runs the Claude Code it found. */
+export async function signInClaude(): Promise<TermSession> {
+  return keepTerminal(await t().call("setup.sign_in_claude", {}));
+}
+
 export function refreshStatus(): Promise<HostStatus> {
   return t().call("sys.status", {}).then((s) => {
     setState({ status: { status: "ready", value: s } });

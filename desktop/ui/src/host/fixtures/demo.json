@@ -55,7 +55,8 @@
       "lastSentAt": null,
       "problem": null,
       "githubOffer": null
-    }
+    },
+    "claudeInstallCommand": "irm https://claude.ai/install.ps1 | iex"
   },
   "settings": {
     "skillMatching": "mySkills",

@@ -98,6 +98,7 @@ pub fn sys_status(ctx: &Arc<HostCtx>) -> Result<HostStatus, ProtoError> {
         // Round 5: never in the sandbox or the demo (nothing there reaches GitHub).
         gh_signed_in: !ctx.demo && !ctx.sandbox && crate::services::import::gh_signed_in(),
         web_view: ctx.services.web_view.status(ctx),
+        claude_install_command: ctx.services.setup.install_command().map(str::to_string),
     };
     // The live listeners (the device listener comes and goes with pairing). Every
     // `sys.status` answer and every `sys.updated` is built here, so all of them carry them.

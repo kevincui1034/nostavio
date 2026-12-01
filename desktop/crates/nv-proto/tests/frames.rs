@@ -61,6 +61,7 @@ fn host_status() -> HostStatus {
             expires_at: Some(Timestamp::from_unix(1_795_165_800)),
             ..WebViewStatus::default()
         },
+        claude_install_command: Some(CLAUDE_INSTALL_COMMAND.into()),
     }
 }
 
@@ -347,6 +348,7 @@ fn frames_from_before_the_new_fields_still_parse() {
     obj.remove("statusUpload");
     obj.remove("catalog");
     obj.remove("webView");
+    obj.remove("claudeInstallCommand");
     obj["chrome"]
         .as_object_mut()
         .unwrap()
@@ -358,6 +360,7 @@ fn frames_from_before_the_new_fields_still_parse() {
         .remove("chromeCapable");
     let old: HostStatus = serde_json::from_value(status).unwrap();
     assert!(old.listen_addrs.is_empty() && old.tailscale_addr.is_none());
+    assert_eq!(old.claude_install_command, None, "no in-app install");
     assert!(!old.sandbox);
     assert_eq!(old.status_upload, StatusUploadState::Off);
     assert_eq!(old.web_view, WebViewStatus::default());
@@ -417,6 +420,16 @@ fn new_methods_are_named() {
     assert_eq!(methods::SkillsDismiss::NAME, "skills.dismiss");
     assert_eq!(methods::VersionsPdf::NAME, "versions.pdf");
     assert_eq!(methods::SetupChromeProfile::NAME, "setup.chrome_profile");
+    assert_eq!(methods::SetupInstallClaude::NAME, "setup.install_claude");
+    assert_eq!(methods::SetupSignInClaude::NAME, "setup.sign_in_claude");
+    // The installer's line is the documented one, with nothing added, and it is what the
+    // status tells the window.
+    assert_eq!(
+        CLAUDE_INSTALL_COMMAND,
+        "irm https://claude.ai/install.ps1 | iex"
+    );
+    let v = serde_json::to_value(host_status()).unwrap();
+    assert_eq!(v["claudeInstallCommand"], CLAUDE_INSTALL_COMMAND);
     assert_eq!(methods::GrantsList::NAME, "grants.list");
     let pdf = Frame::ok::<methods::VersionsPdf>(
         3,

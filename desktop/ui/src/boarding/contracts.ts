@@ -26,12 +26,14 @@
 //
 // Reads: useStatus (chrome, resumeImported), useAgents, useBank, useSettings (preferences), useConn
 // (on another PC Chrome set-up says `ON THAT PC ONLY`; the import screen uploads files),
-// useLong(LONG.chrome). Actions: openUrl (Install), openTerminal + termInput (Sign in),
-// refreshStatus (Check again), setupChrome (long), saveSettings (WHAT YOU WANT and GO write
-// settings.preferences), refreshRoles.
+// useLong(LONG.chrome). Actions: openUrl (Install, where it is a link), setup/agent-setup.ts
+// (`Install Claude Code` in a host terminal, `Sign in`), refreshStatus (Check again),
+// setupChrome (long), saveSettings (WHAT YOU WANT and GO write settings.preferences),
+// refreshRoles.
 // Mock flags: `boarding=tools|work|want|go` (the round 4 values still work: claude and signin
 // open on TOOLS, chrome on TOOLS, resume and check on YOUR WORK, next and where on WHAT YOU
-// WANT, terms on GO), `state=first-run`, `longfail=chrome`, `slow`, `state=remote`.
+// WANT, terms on GO), `state=first-run`, `longfail=chrome`, `slow`, `state=remote`,
+// `install=fail|slow|off`, `signin=slow` (TOOLS with `boarding=claude`).
 //
 // Round 4 (port-fixes D9, D12), kept: each part's entries live in the flow (drafts.ts, held by
 // draft-store.ts) until `Find my roles`, so back, forward and leaving lose nothing; Enter in a

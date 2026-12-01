@@ -3,6 +3,51 @@
 Rust workspace for the Windows host (`nostavio-host`) and window (`nostavio`: Tauri 2 around the
 React UI in `ui/`, see `ui/README.md`). This file is how to build, run, test and screenshot.
 
+## Installing Claude Code from the window
+
+On a PC with no agent, `Install Claude Code` (first run's TOOLS, Settings › Agents, the chat
+picker) runs Anthropic's installer in a host terminal the user watches, then leads to the
+sign-in. Codex CLI, OpenCode and Gemini CLI stay links to their own instructions. Nothing is
+installed without that press, and the installer that ships Nostavio itself installs no agent.
+
+| Where | Name (wire) | What |
+|---|---|---|
+| const | `nv_proto::CLAUDE_INSTALL_COMMAND` | `irm https://claude.ai/install.ps1 \| iex`: the Windows command from Anthropic's Claude Code setup instructions (<https://code.claude.com/docs/en/setup>), unchanged. No administrator rights, no Node. The only thing the host ever runs for an install |
+| `HostStatus` | `claudeInstallCommand` (`string?`) | that line on a host that offers the install (Windows, a real host); `null` on macOS and Linux, in the demo, the sandbox and a test host, where the button opens the instructions. The window shows the line under the button BEFORE it is pressed, with `RUNS ANTHROPIC'S OFFICIAL INSTALLER`, `NEEDS A PAID CLAUDE PLAN OR A CONSOLE ACCOUNT` and `Instructions` (`ui/src/setup/install-note.tsx`) |
+| method | `setup.install_claude` (`Empty` -> `TermSession`) | Windows PowerShell (`powershell.exe`, else PowerShell 7) started on a pseudo terminal as `-NoLogo -NoProfile -Command <the constant>` (`services::setup::installer_args`), titled `Install Claude Code`, in the user's home folder. It takes no parameters: nothing a client sends reaches the command line. The terminal ends when the installer does, with its exit code, and stays listed with what it printed. While one runs, a second call answers the same terminal |
+| method | `setup.sign_in_claude` (`Empty` -> `TermSession`) | a host terminal that runs the Claude Code the host found, by its full path (`& '<path>' ; exit`, as `Open in terminal` types its line): a program installed a minute ago is not on the host's PATH, and Anthropic's instructions do not promise it is on PATH at all. Claude Code opens the browser page and keeps the sign-in; no key, password or token passes through Nostavio |
+| after | `agents.updated`, `sys.updated` | when either terminal ends the host looks for agents again (`services::setup::look_again_when_closed`). `agents.refresh` (`Check again`, `Find agents`) now probes Claude Code too instead of waiting for its timer, so a fresh install or sign-in shows at once. The native install lands in `~\.local\bin`, which detection scans directly |
+
+- **Access** (`rpc::ACCESS`): both are `LocalOnly`, so a paired device is refused
+  (`setup.install_claude is only available on the host PC`). `setup.install_claude` is also in
+  `rpc::BRIDGE_ONLY_EXTRA`: a program that only read the local token is not the user's press in
+  the window. (A paired device and such a program can open terminals of their own, as before;
+  these two calls add nothing to what either may do.)
+- **Which hosts**: only the host that looks for the user's real Claude Code does either
+  (`Setup::allow_claude_setup`, reported as `Outside::claude_setup`); the demo, the sandbox and
+  every test host answer `unavailable` and open no terminal. Tests assert
+  `Outside::is_offline`, so none of them can reach the installer.
+- **Terminals**: `Terminals::run` starts a host-chosen program on a pseudo terminal in place of
+  an interactive shell; `term.open` still offers the shells only.
+- **The window** (`ui/src/setup/`): the press goes to the Terminals tab at that terminal. A
+  strip under its screen says what is happening (`INSTALLING CLAUDE CODE`, `CLAUDE CODE IS
+  INSTALLED · Next, sign in to it.` with `Sign in`, `THE INSTALLER STOPPED`, `SIGN IN TO CLAUDE
+  CODE`) and leads back to where it was opened from (`Back to setup`); going back from a sign-in
+  looks for the agents again first. While the installer runs the button reads `Watch the
+  installer`. On another PC's host the button opens the instructions (only that PC's own window
+  installs) and `Sign in` types the agent's command into a terminal there, as before. The
+  chat's gate band keeps `Install` as a link.
+- **Tests**: `nv-host/tests/setup_agent.rs` (a paired device over its own listener and a bare
+  local-token connection are refused and nothing starts; a test host runs neither; on real
+  ConPTY terminals with stand-ins, never the real installer or the real Claude Code: output,
+  exit code, one install at a time, the look afterwards, and a harmless piped line through the
+  installer's own PowerShell arguments), `services::setup::tests`, `periphery_auth`,
+  `round5_access`; `ui/src/setup/agent-setup.logic.test.ts`. The stand-ins go in through
+  `Setup::use_stand_in`, which exists in debug builds only and is not on the wire.
+- **Not covered by a test**: the real installer and the real sign-in. No test, and no demo,
+  downloads or starts either.
+- **Demo**: `?demo&boarding=claude#/boarding` (flags `install=`, `signin=` in `ui/README.md`).
+
 ## Web view (the link to the website)
 
 Spec: `plans/nostavio-web-view-link.md` (§2 is the frozen contract with the website; the host's
@@ -1055,6 +1100,15 @@ stops it with `PACKAGING FAILED: ...` and exit code 1. The first run downloads N
 `target\.tauri\` (`bundle > useLocalToolsDir`). `.github/workflows/desktop-release.yml` runs the
 same script on a `v*` tag (draft release).
 
+- **What setup brings.** The app needs three things that are not part of Windows, and setup
+  covers each: the **WebView2 runtime** (Microsoft's bootstrapper, downloaded and run when it is
+  missing); the **C runtime**, linked into both programs by the script (`+crt-static`), so
+  nothing is installed for it and step 4 fails if either program still names `VCRUNTIME140` or
+  `MSVCP140`; and **Google Chrome**, which an interactive setup offers to install when it is
+  missing (`nsis/hooks.nsh`, `NV_OfferChrome`: it asks first, downloads Google's own installer
+  with usage statistics off, runs it only when Windows says it is signed by Google LLC, and
+  never fails setup over it). Silent, passive and update runs skip the Chrome step. An AI agent
+  tool is the user's own account, so setup leaves it to the app's first screen.
 - **One version.** The version lives in `desktop/Cargo.toml` (`[workspace.package] version`)
   only: `tauri.conf.json` has none, so Tauri takes nv-shell's Cargo version for the window
   (`package_info`, the Windows file version) and the installer (its name, `DisplayVersion`).

@@ -1,0 +1,3 @@
+# Test fixtures are read byte for byte (parsers, form replicas and expected results are compared
+# exactly), so git must not convert their line endings on checkout.
+fixtures/** -text

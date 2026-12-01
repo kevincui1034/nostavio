@@ -70,6 +70,8 @@ pub const BRIDGE_ONLY: &[&str] = &[
 /// decision alone (`settings.set` also refuses `siteUrl` and the status address from anyone
 /// but the real window: `reads::settings_set`). Security round (H7): `website.github_offer`,
 /// the answer to a GitHub name a re-check showed (looking it up is the user's choice).
+/// `setup.install_claude`: it installs a program on this PC, so it takes the user's own click
+/// in the real window.
 pub const BRIDGE_ONLY_EXTRA: &[&str] = &[
     "batch.approve",
     "pair.start",
@@ -81,6 +83,7 @@ pub const BRIDGE_ONLY_EXTRA: &[&str] = &[
     "website.unlink",
     "website.set_token",
     "website.github_offer",
+    "setup.install_claude",
 ];
 
 /// Every wire method and who may call it.
@@ -95,6 +98,10 @@ pub const ACCESS: &[(&str, Access)] = &[
     ("settings.get", Access::Paired),
     ("settings.set", Access::Paired),
     ("setup.chrome_profile", Access::LocalOnly),
+    // Installing Claude Code and opening its sign-in start a program on this PC: the host PC's
+    // window only (the install never from a bare local-token connection: `BRIDGE_ONLY_EXTRA`).
+    ("setup.install_claude", Access::LocalOnly),
+    ("setup.sign_in_claude", Access::LocalOnly),
     // applications
     ("apps.list", Access::Paired),
     ("apps.add_links", Access::Paired),
@@ -484,6 +491,12 @@ pub async fn dispatch_as(
         }
         "setup.chrome_profile" => {
             call::<m::SetupChromeProfile, _, _>(params, |_| s.setup.chrome_profile(ctx)).await
+        }
+        "setup.install_claude" => {
+            call::<m::SetupInstallClaude, _, _>(params, |_| s.setup.install_claude(ctx)).await
+        }
+        "setup.sign_in_claude" => {
+            call::<m::SetupSignInClaude, _, _>(params, |_| s.setup.sign_in_claude(ctx)).await
         }
 
         // ---- applications

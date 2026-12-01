@@ -1,22 +1,27 @@
 // Why the chat cannot send right now, with the fix (round 5, area G; addendum §9): the host is
 // down; the chat's agent is not found (`Install`, the agent's own install page) or signed out
-// (`Sign in`: a terminal on the host with the agent's sign-in command typed, as Boarding and
-// Settings do for Claude Code); `Check again`. A chat whose agent is gone is read-only: the
-// host's reason and `Switch agent…`.
+// (`Sign in`: a terminal on the host for the agent's own sign-in, as first run opens it:
+// setup/agent-setup.ts); `Check again`. A chat whose agent is gone is read-only: the host's
+// reason and `Switch agent…`.
 
 import { useState } from "react";
-import { openTerminal, openUrl, refreshStatus, termInput } from "../host/actions";
+import { openUrl, refreshStatus } from "../host/actions";
 import { refreshAgents } from "../host/actions-chat";
+import type { AgentKind } from "../host/gen";
+import { useConn } from "../host/store";
 import { asHostError } from "../host/transport";
-import { navigate } from "../shell/router";
+import { startSignIn } from "../setup/agent-setup";
+import { useRoute } from "../shell/router";
 import { Icon, cx } from "../theme/parts";
-import { AGENT_INSTALL, AGENT_NAME, SIGN_IN_COMMAND } from "./agents.logic";
+import { AGENT_INSTALL } from "./agents.logic";
 import type { Gate } from "./gate";
 import styles from "./gate-band.module.css";
 
 export function GateBand({ gate, className, onSwitch }: { gate: Gate; className?: string; onSwitch?: () => void }) {
   const [busy, setBusy] = useState<"check" | "sign" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const { host } = useConn();
+  const route = useRoute();
   if (gate.kind !== "host" && gate.kind !== "agent" && gate.kind !== "readOnly") return null;
 
   const check = () => {
@@ -31,18 +36,14 @@ export function GateBand({ gate, className, onSwitch }: { gate: Gate; className?
       },
     );
   };
-  const signIn = (agent: keyof typeof SIGN_IN_COMMAND) => {
+  const signIn = (agent: AgentKind) => {
     setBusy("sign");
     setError(null);
-    openTerminal(100, 30, `${AGENT_NAME[agent]} sign-in`)
-      .then(async (s) => {
-        await termInput(s.id, SIGN_IN_COMMAND[agent]);
-        navigate({ view: "terminals", sessionId: s.id });
-      })
-      .catch((e: unknown) => {
-        setBusy(null);
-        setError(asHostError(e).message);
-      });
+    // The terminal leads back to this chat.
+    startSignIn(agent, host.kind === "remote", route).catch((e: unknown) => {
+      setBusy(null);
+      setError(asHostError(e).message);
+    });
   };
 
   return (

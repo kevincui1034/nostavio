@@ -1627,7 +1627,13 @@ ghSignedIn: boolean,
  * Web view (`nostavio-web-view-link.md` §4): this PC's link to the user's account on the
  * Nostavio website. Never carries the PC's website token or its hash.
  */
-webView: WebViewStatus, };
+webView: WebViewStatus, 
+/**
+ * What `Install Claude Code` runs on this host ([`CLAUDE_INSTALL_COMMAND`]), where the
+ * host offers it: Windows, outside the demo and the sandbox. `None`: the window links to
+ * Anthropic's instructions instead. The window shows this line before the user starts it.
+ */
+claudeInstallCommand: string | null, };
 
 /**
  * Where a company's icon stands.

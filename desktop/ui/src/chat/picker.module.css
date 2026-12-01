@@ -434,8 +434,24 @@
   text-align: left;
 }
 
-.install:hover {
+.install:hover:not(:disabled) {
   color: var(--cobalt-deep);
+}
+
+.install:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* `Install Claude Code` where the host runs the installer: the row, then what it will run. */
+.installHere {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0 0.3rem 0.8rem 0.1rem;
+}
+
+.installHere .install {
+  padding: 0;
 }
 
 .again {

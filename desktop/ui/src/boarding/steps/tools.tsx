@@ -1,16 +1,20 @@
-// TOOLS asks for a text-capable agent and a Chrome profile. Sign-in opens a host terminal
-// with the agent's command typed.
+// TOOLS asks for a text-capable agent and a Chrome profile. No agent: `Install Claude Code`
+// runs Anthropic's installer in a host terminal (on a Windows host, from its own window; the
+// line it runs is shown first, with the instructions as the other way), `Install Codex` opens
+// its instructions. Found but signed out: `Sign in` opens a host terminal on the agent. Both go
+// to the Terminals tab, which leads back here (setup/agent-setup.ts).
 // Chrome: found, the profile of its own; `Install`, or `Set up` (long: `SETTING UP 3s`; on another
 // PC that PC's alone). `Check again` re-reads both. `Continue` once both are ready.
 
 import { useState } from "react";
 import { AGENT_INSTALL } from "../../chat/agents.logic";
-import { LONG, openTerminal, openUrl, refreshStatus, setupChrome, termInput } from "../../host/actions";
+import { LONG, openUrl, refreshStatus, setupChrome } from "../../host/actions";
 import { refreshAgents } from "../../host/actions-chat";
 import { useLong } from "../../host/store";
 import { asHostError } from "../../host/transport";
-import { navigate } from "../../shell/router";
 import { automationAgentName } from "../../settings/automation.logic";
+import { startSignIn, useClaudeInstall } from "../../setup/agent-setup";
+import { InstallNote } from "../../setup/install-note";
 import { Icon, cx, ThatPcOnly } from "../../theme/parts";
 import type { Boarding } from "../use-boarding";
 import { readyTaskAgent } from "../flow";
@@ -46,6 +50,7 @@ export function ToolsFace({ b }: { b: Boarding }) {
   const chromeFound = Boolean(chrome?.found);
   const chromeReady = Boolean(chrome?.profileReady);
   const ready = b.done.tools;
+  const claude = useClaudeInstall({ view: "boarding" });
 
   const check = async () => {
     setChecking(true);
@@ -58,23 +63,23 @@ export function ToolsFace({ b }: { b: Boarding }) {
       setChecking(false);
     }
   };
+  /** A host terminal for the agent's sign-in, and on to it; a refusal stays here as one line. */
   const signIn = async () => {
     if (!agent) return;
     setOpening(true);
     setError(null);
     try {
-      const session = await openTerminal(100, 30, `${name} sign-in`);
-      // Typed, not run: the person presses Enter in the terminal.
-      await termInput(session.id, agent.kind);
-      navigate({ view: "terminals", sessionId: session.id });
+      await startSignIn(agent.kind, b.remote, { view: "boarding" });
     } catch (e) {
       setError(asHostError(e).message);
+    } finally {
       setOpening(false);
     }
   };
 
   const agentLine = agent
     ? `${agent.version ?? "FOUND"} · ${agent.signedIn === "yes" ? "SIGNED IN" : agent.signedIn === "no" ? "SIGNED OUT" : "SIGN-IN NOT CHECKED"}`
+    : claude.installing ? "INSTALLING CLAUDE CODE"
     : agents === null ? "COULD NOT CHECK AGENTS" : "NO TEXT-CAPABLE AGENT FOUND";
   const chromeLine = !chromeFound
     ? "NOT FOUND"
@@ -82,9 +87,14 @@ export function ToolsFace({ b }: { b: Boarding }) {
 
   // The first tool that is not ready takes the face's first focus.
   const firstAgent = !agentReady;
+  // One line of trouble at a time, in the slot above the foot.
+  const message = error ?? claude.error ?? (run.failed && !settingUp ? run.failed : null);
+  // What `Install Claude Code` will run, under its button. The pass has no spare height, so
+  // while it shows it takes the place of the agent's line and of the slot's note.
+  const installNote = !agent && agents !== null && !message ? claude.note : null;
 
   return (
-    <div className={cx(parts.face, styles.face)}>
+    <div className={cx(parts.face, styles.face)} data-install-note={installNote ? "" : undefined}>
       <FaceHead label="TOOLS" aside={ready ? <Ready /> : undefined} />
 
       <section className={styles.tool} aria-label={name}>
@@ -92,7 +102,7 @@ export function ToolsFace({ b }: { b: Boarding }) {
           <p className={styles.name}>{name}</p>
           <State ok={agentReady}>{agentReady ? "READY" : agent ? "SIGN IN" : "MISSING"}</State>
         </div>
-        <p className={styles.line}>{agentLine}</p>
+        {!installNote && <p className={styles.line}>{agentLine}</p>}
         {runnable && runnable.tasks.formFill.state !== "ready" && (
           <p className={styles.line}>
             {formAgent ? `FORM FIELDS NEED ${automationAgentName(formAgent.kind).toUpperCase()} FOR NOW` : `FORM FIELDS ARE UNAVAILABLE WITH ${name.toUpperCase()}`}
@@ -101,13 +111,17 @@ export function ToolsFace({ b }: { b: Boarding }) {
         {!agentReady && (
           <div className={styles.acts}>
             {!agent ? (
-              (["claude", "codex"] as const).map((kind, i) => (
-                <button key={kind} type="button" className={styles.act} data-first={i === 0 || undefined}
-                  onClick={() => void openUrl(AGENT_INSTALL[kind]).catch(() => {})}>
-                  Install {automationAgentName(kind)}
+              <>
+                <button type="button" className={styles.act} data-first="" disabled={claude.busy} aria-busy={claude.busy || undefined} onClick={claude.press}>
+                  {claude.installing ? "Watch the installer" : `Install ${automationAgentName("claude")}`}
+                  <Icon name={claude.installing || claude.offer.kind === "run" ? "terminal" : "arrowUpRight"} size={14} />
+                </button>
+                <button type="button" className={styles.act} onClick={() => void openUrl(AGENT_INSTALL.codex).catch(() => {})}>
+                  Install {automationAgentName("codex")}
                   <Icon name="arrowUpRight" size={14} />
                 </button>
-              ))
+                {installNote && <InstallNote command={installNote} className={styles.installNote} />}
+              </>
             ) : (
               <button
                 type="button"
@@ -161,9 +175,7 @@ export function ToolsFace({ b }: { b: Boarding }) {
         )}
       </section>
 
-      <div className={styles.slot}>
-        {error ? <Message>{error}</Message> : run.failed && !settingUp ? <Message>{run.failed}</Message> : <p className={styles.note}>NOSTAVIO NEVER SEES A KEY</p>}
-      </div>
+      {!installNote && <div className={styles.slot}>{message ? <Message>{message}</Message> : <p className={styles.note}>NOSTAVIO NEVER SEES A KEY</p>}</div>}
 
       <div className={styles.foot}>
         <button type="button" className={parts.ink} data-disc="" data-first={ready || undefined} disabled={!ready} onClick={b.resume}>

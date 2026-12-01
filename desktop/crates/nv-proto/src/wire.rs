@@ -153,6 +153,13 @@ pub struct ClaudeStatus {
     pub chrome_capable: Option<bool>,
 }
 
+/// The line `setup.install_claude` runs in a Windows PowerShell terminal on the host: the
+/// Windows install command from Anthropic's Claude Code setup instructions
+/// (<https://code.claude.com/docs/en/setup>), unchanged. It needs no administrator rights. The
+/// host runs this constant and nothing a client sends; the window shows it before the user
+/// starts it (`HostStatus::claude_install_command`).
+pub const CLAUDE_INSTALL_COMMAND: &str = "irm https://claude.ai/install.ps1 | iex";
+
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 #[cfg_attr(feature = "ts", derive(ts_rs::TS))]
 #[serde(rename_all = "camelCase")]
@@ -223,6 +230,11 @@ pub struct HostStatus {
     /// Nostavio website. Never carries the PC's website token or its hash.
     #[serde(default)]
     pub web_view: WebViewStatus,
+    /// What `Install Claude Code` runs on this host ([`CLAUDE_INSTALL_COMMAND`]), where the
+    /// host offers it: Windows, outside the demo and the sandbox. `None`: the window links to
+    /// Anthropic's instructions instead. The window shows this line before the user starts it.
+    #[serde(default)]
+    pub claude_install_command: Option<String>,
 }
 
 /// Web view's state: `off` (the default: nothing is sent, no request is made), `linking` (a

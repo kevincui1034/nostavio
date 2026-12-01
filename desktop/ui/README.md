@@ -107,6 +107,12 @@ Query string (`?demo&state=sandbox&needs=budget,consent#/deck`) or, in the windo
 | | | chat: `src/host/mock-chat.ts` (G) |
 | `chat` | `empty`, `fail`, `locked`, `slow`, `missing`, `long`, `agentgone`, `hidden`, `links` (comma list) | no chats · every turn fails · the Tidewatch chat is open in a terminal · text streams at a quarter of the speed · the Tidewatch chat's folder is gone (a send is refused: `FOLDER NOT FOUND`) · the Tidewatch chat holds 100 turns (400 items) · the Tidewatch chat runs on Gemini CLI, which is no longer detected (read-only, `Switch agent…`) · security round: Ledgerline's waiting card hides a right-to-left override, a zero-width space and joiner (`⟨U+202E⟩`, `HIDDEN CHARACTERS SHOWN AS ⟨U+…⟩`; `#/chat/chat-ledgerline`) · the Tidewatch chat ends with links whose words name other sites (`This link goes to …`, `Open it`, `Cancel`; `#/chat/chat-tidewatch`) |
 | `agents` | `none`, `one`, any of `claude`, `codex`, `opencode`, `gemini`, `signedout` (comma list) | which agent CLIs are detected (default: all four) · `none`: no agent (the picker says what to install) · `one`: Claude Code only · a list: those only · `signedout`: Codex CLI is signed out |
+| **Installing an agent** | | `Install Claude Code` and its sign-in (`src/host/mock-setup.ts`). Open `?demo&boarding=claude#/boarding` (first run, no agent found); `?demo&agents=none&boarding=claude#/settings/agents`; or `New chat` on `?demo&agents=none&boarding=claude#/chat` |
+| `install` | (absent) | the button shows what it will run first (`RUNS ANTHROPIC'S OFFICIAL INSTALLER`, the host's line, `NEEDS A PAID CLAUDE PLAN OR A CONSOLE ACCOUNT`, `Instructions`). Pressed, a terminal plays a fictional installer for about 3 s and ends (`ENDED · EXIT 0`); Claude Code is then found, signed out (`agents.updated`), and the strip under the terminal reads `CLAUDE CODE IS INSTALLED` with `Sign in` and `Back to setup`. `Sign in` opens a terminal that "signs in" 2.6 s later; `Back to …` looks for the agents again and returns. Nothing is downloaded, started or contacted |
+| | `fail` | the installer ends with `EXIT 1` and nothing is found (`THE INSTALLER STOPPED`) |
+| | `slow` | the installer runs for 30 s: `INSTALLING CLAUDE CODE`, and back on the page it was started from the button reads `Watch the installer` |
+| | `off` | the host offers no install of its own (`claudeInstallCommand: null`, as on macOS and Linux): the button opens the instructions, as it does with `state=remote` (only that PC's own window installs) |
+| `signin` | `slow` | the sign-in terminal never completes by itself (`SIGN IN TO CLAUDE CODE` stays) |
 | `perf` | (present, with `demo`) | the chat's measurement hooks (`window.__chatPerf`, `__chatFeed`) in a production build (`vite preview`); always on under `npm run dev` |
 | `perms` | `managed`, `ask`, `everything` | a company's managed Claude Code policy was found · the preset in force starts as `Ask` / `Everything` (Codex CLI's test run is declined under `Ask`) |
 | **Updates** | | this window's own updates, Settings › About › `UPDATES` (`src/host/mock-updates.ts`; open `#/settings/about`) |
@@ -295,6 +301,8 @@ src/
                                   front-sheet, sheets/, needs/, pile/, model.ts, contracts.ts
   home/                           Home, the landing: its blocks, their pure logic, the per-host
                                   memory of the last place (contracts.ts lists the files)
+  setup/                          setting an agent up: `Install Claude Code` in a host terminal,
+                                  `Sign in`, what is shown before either (contracts.ts)
   bank/  boarding/  devices/  settings/  terminals/  takeover/
 xterm-freeze.ts                   the Vite plugin that lets xterm load under freezePrototype
 ```
