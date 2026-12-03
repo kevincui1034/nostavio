@@ -88,7 +88,7 @@ The installer is built with `desktop\tools\package-windows.ps1`; see "Packaging"
 
 ## Licence
 
-Nostavio is published under the [GNU Affero General Public License, version 3](LICENSE).
+Nostavio is published under the [MIT License](LICENSE).
 Third-party material keeps its own licence: the résumé template in `desktop/templates` is based on
 Jake Gutierrez's résumé template (MIT), and the bundled fonts carry their licence files beside them
 (SIL Open Font License, GUST Font License).

@@ -6,7 +6,7 @@
   <a href="https://github.com/kevincui1034/nostavio"><img src="https://img.shields.io/github/stars/kevincui1034/nostavio?style=flat" alt="GitHub stars" /></a>
   <a href="https://github.com/kevincui1034/nostavio/releases"><img src="https://img.shields.io/github/v/release/kevincui1034/nostavio?style=flat" alt="Latest release" /></a>
   <a href="https://github.com/kevincui1034/nostavio/releases"><img src="https://img.shields.io/github/downloads/kevincui1034/nostavio/total?style=flat" alt="Total downloads across all releases" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-AGPL--3.0-blue?style=flat" alt="Licence: AGPL-3.0" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-blue?style=flat" alt="Licence: MIT" /></a>
   <img src="https://img.shields.io/badge/platform-Windows-0078D4?style=flat" alt="Platform: Windows" />
 </p>
 
@@ -190,10 +190,8 @@ Want to build Nostavio yourself or send a change? See [CONTRIBUTING.md](CONTRIBU
 
 Copyright © 2026 the Nostavio authors.
 
-Nostavio is free software: you can redistribute it and/or modify it under the terms of the
-[GNU Affero General Public License, version 3](LICENSE) as published by the Free Software
-Foundation. It is distributed in the hope that it will be useful, but **without any warranty**;
-see the licence for details.
+Nostavio is free and open source under the [MIT License](LICENSE). It is provided as is,
+**without any warranty**; see the licence for details.
 
 Third-party material keeps its own licence: the résumé template in `desktop/templates` is based on
 Jake Gutierrez's résumé template (MIT), and the bundled fonts carry their licence files beside them
