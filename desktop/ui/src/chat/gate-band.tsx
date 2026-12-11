@@ -5,7 +5,8 @@
 // reason and `Switch agent…`.
 
 import { useState } from "react";
-import { openUrl, refreshStatus } from "../host/actions";
+import { refreshStatus } from "../host/actions";
+import { openLink } from "../host/links";
 import { refreshAgents } from "../host/actions-chat";
 import type { AgentKind } from "../host/gen";
 import { useConn } from "../host/store";
@@ -68,7 +69,7 @@ export function GateBand({ gate, className, onSwitch }: { gate: Gate; className?
       {gate.kind === "agent" && (
         <span className={styles.fixes}>
           {gate.fix === "install" ? (
-            <button type="button" className={styles.fix} onClick={() => void openUrl(AGENT_INSTALL[gate.agent]).catch(() => {})}>
+            <button type="button" className={styles.fix} onClick={() => void openLink(AGENT_INSTALL[gate.agent])}>
               Install
               <Icon name="arrowUpRight" size={13} />
             </button>

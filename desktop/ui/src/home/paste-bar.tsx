@@ -14,10 +14,9 @@ import { asHostError } from "../host/transport";
 import { navigate } from "../shell/router";
 import { prefersReducedMotion } from "../theme/motion";
 import { Icon } from "../theme/parts";
+import { messageMs } from "../theme/marks";
 import styles from "./paste-bar.module.css";
 
-const MESSAGE_MS = 2400;
-const DETAIL_MS = 7000;
 
 type Message = { text: string; details?: RejectedLink[]; openId?: string };
 
@@ -48,7 +47,12 @@ export function PasteBar() {
   const say = (next: Message | null) => {
     window.clearTimeout(timer.current);
     setMessage(next);
-    if (next) hideIn(next.details?.length || next.openId ? DETAIL_MS : MESSAGE_MS);
+    if (next) settle(next);
+  };
+  /** Start (again) the time `m` stays; refused links stay until replaced or the field is edited. */
+  const settle = (m: Message) => {
+    const ms = messageMs(m);
+    if (ms !== null) hideIn(ms);
   };
 
   const shake = () => {
@@ -113,7 +117,11 @@ export function PasteBar() {
           inputMode="url"
           enterKeyHint="go"
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(e) => {
+            setValue(e.target.value);
+            // The refused links are being fixed: their message has done its work.
+            if (message?.details?.length) say(null);
+          }}
           onPaste={onPaste}
           placeholder="Paste a job link"
           aria-label="Job link, or several"
@@ -127,16 +135,20 @@ export function PasteBar() {
           <Icon name="arrow" size={15} />
         </button>
       </div>
-      <p className={styles.message} role="status" data-on={message ? "" : undefined}>
+      <p
+        className={styles.message}
+        role="status"
+        data-on={message ? "" : undefined}
+        onPointerEnter={() => window.clearTimeout(timer.current)}
+        onPointerLeave={() => message && settle(message)}
+        onFocus={() => window.clearTimeout(timer.current)}
+        onBlur={() => message && settle(message)}
+      >
         {message?.details?.length ? (
           <span
             className={styles.why}
             tabIndex={0}
             aria-describedby={detailsId}
-            onFocus={() => window.clearTimeout(timer.current)}
-            onBlur={() => hideIn(MESSAGE_MS)}
-            onPointerEnter={() => window.clearTimeout(timer.current)}
-            onPointerLeave={() => hideIn(MESSAGE_MS)}
           >
             {message.text}
             <span className={styles.whyMark} aria-hidden="true">

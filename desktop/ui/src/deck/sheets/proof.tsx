@@ -2,7 +2,7 @@
 // Live data through the adapter; times in local time with the zone. Owned by area 2 (Dossier).
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import { openUrl } from "../../host/actions";
+import { openLink } from "../../host/links";
 import { clockSeconds, dateParts, day, zone } from "../../host/time";
 import { Dart, Icon, cx } from "../../theme/parts";
 import type { SheetProps } from "../contracts";
@@ -163,7 +163,7 @@ function Receipt({ proof, id, url, active }: { proof: Proof; id: string | null; 
                 href={url}
                 onClick={(event) => {
                   event.preventDefault();
-                  void openUrl(url).catch(() => {});
+                  void openLink(url);
                 }}
               >
                 Open posting

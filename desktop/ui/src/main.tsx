@@ -10,6 +10,7 @@ import { watchFound } from "./import/session";
 import { startUpdates } from "./host/updates";
 import type { Transport } from "./host/transport";
 import { startAmbientClock } from "./theme/ambient";
+import { ErrorBoundary } from "./shell/error-boundary";
 
 // The takeover window opens on its own route (it travels in the boot script, not the URL).
 if (boot.route && !window.location.hash) {
@@ -34,7 +35,10 @@ const root = document.getElementById("root");
 if (root) {
   createRoot(root).render(
     <StrictMode>
-      <App />
+      {/* The last resort: anything the views' own boundaries (shell.tsx) did not catch. */}
+      <ErrorBoundary scope="window">
+        <App />
+      </ErrorBoundary>
     </StrictMode>,
   );
 }

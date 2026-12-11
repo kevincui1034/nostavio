@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "main",
-  "description": "The main window only: `save_file`, the native Save dialog for the applications export (a .csv) and the rules export (a .json), a path the user picks; `pick_files` (round 5), the native open dialog for several files of the kinds the page names from a fixed list (the import screen's résumés, exports and trackers; any file for a chat; one rules .json, returned with its text); the shell's four update commands (`update_state`, `update_check`, `update_download`, `update_install`: check, download with progress, install this window's own installed copy; the updater plugin's own commands are not granted). The dialogs and the updater run in Rust; no dialog, filesystem or updater permission reaches the page. The takeover windows never get them.",
+  "description": "The main window only: `save_file`, the native Save dialog for the applications export (a .csv) and the rules export (a .json), a path the user picks; `pick_files` (round 5), the native open dialog for several files of the kinds the page names from a fixed list (the import screen's résumés, exports and trackers; any file for a chat; one rules .json, returned with its text); the shell's five update commands (`update_state`, `update_check`, `update_download`, `update_cancel`, `update_install`: check, download with progress, stop a download, install this window's own installed copy; the updater plugin's own commands are not granted). The dialogs and the updater run in Rust; no dialog, filesystem or updater permission reaches the page. The takeover windows never get them.",
   "local": true,
   "windows": ["main"],
   "permissions": [
@@ -10,6 +10,7 @@
     "allow-update-state",
     "allow-update-check",
     "allow-update-download",
+    "allow-update-cancel",
     "allow-update-install"
   ]
 }

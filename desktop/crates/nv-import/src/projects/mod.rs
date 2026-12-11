@@ -224,6 +224,17 @@ fn list(dir: &Path, seen: &mut u32, max: u32) -> Option<Listing> {
 /// root listed in `ScanRules::folders` (a picked folder) may itself be a project; a usual place
 /// (Documents, Desktop...) never is.
 pub fn scan(roots: &[PathBuf], rules: &EffectiveRules, limits: &Limits) -> FindReport {
+    scan_until(roots, rules, limits, &crate::Stop::new())
+}
+
+/// [`scan`], stopping between folders when `stop` is requested: the projects found so far are
+/// returned, and [`FindReport::stopped`] says where it stopped.
+pub fn scan_until(
+    roots: &[PathBuf],
+    rules: &EffectiveRules,
+    limits: &Limits,
+    stop: &crate::Stop,
+) -> FindReport {
     let depth = usize::from(rules.scan.depth.min(ScanRules::MAX_DEPTH));
     let picked: Vec<String> = rules
         .scan
@@ -242,6 +253,14 @@ pub fn scan(roots: &[PathBuf], rules: &EffectiveRules, limits: &Limits) -> FindR
         let root_may_be_project = picked.contains(&folder_key(root));
         let mut stack: Vec<(PathBuf, usize)> = vec![(root.clone(), 0)];
         while let Some((dir, level)) = stack.pop() {
+            if let Some(why) = stop.why() {
+                report.stopped = Some(format!(
+                    "{}; {} and what follows were not looked at",
+                    why.words(),
+                    dir.display()
+                ));
+                break 'roots;
+            }
             let Some(listing) = list(&dir, &mut seen, limits.max_scan_files) else {
                 if seen > limits.max_scan_files {
                     report.stopped = Some(format!(
@@ -517,9 +536,40 @@ pub fn read_folders(
     limits: &Limits,
     now: Timestamp,
 ) -> ImportBatch {
+    read_folders_until(folders, rules, me, limits, now, &crate::Stop::new()).0
+}
+
+/// The `not_imported` line for `left` projects a stopped scan found but did not read.
+pub fn unread_line(left: usize, why: crate::StopWhy) -> Skipped {
+    Skipped {
+        what: if left == 1 {
+            "1 project that was found".to_string()
+        } else {
+            format!("{left} projects that were found")
+        },
+        why: format!("not read: the scan {}", why.words()),
+    }
+}
+
+/// [`read_folders`], stopping between projects when `stop` is requested: the batch holds the
+/// projects read so far, and the number beside it counts the ones left unread (the caller says
+/// so with [`unread_line`]; several callers reading in parallel add their counts up first).
+pub fn read_folders_until(
+    folders: &[PathBuf],
+    rules: &EffectiveRules,
+    me: Option<&GitIdentity>,
+    limits: &Limits,
+    now: Timestamp,
+    stop: &crate::Stop,
+) -> (ImportBatch, usize) {
     let mut entries = Vec::new();
     let mut not_imported = Vec::new();
-    for f in folders {
+    let mut unread = 0;
+    for (i, f) in folders.iter().enumerate() {
+        if stop.why().is_some() {
+            unread = folders.len() - i;
+            break;
+        }
         match read_project(f, rules, me, limits) {
             Ok(r) => {
                 if r.partial {
@@ -541,7 +591,7 @@ pub fn read_folders(
     }
     let skills = skills_of_entries(&entries);
     let score = if not_imported.is_empty() { 100 } else { 80 };
-    ImportBatch {
+    let batch = ImportBatch {
         source: ImportSource::Projects,
         entries,
         skills,
@@ -553,7 +603,8 @@ pub fn read_folders(
             poor: false,
         },
         ..ImportBatch::default()
-    }
+    };
+    (batch, unread)
 }
 
 /// The current time, for the entries' `Present` (the frozen entry points take no `now`).

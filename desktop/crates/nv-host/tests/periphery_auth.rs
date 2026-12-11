@@ -45,6 +45,7 @@ const EXPECTED: &[(&str, Access)] = &[
     ("import.read", Access::PairedUploadOnly),
     ("import.read_with_ai", Access::PairedUploadOnly),
     ("import.find_projects", Access::LocalOnly),
+    ("import.stop_find", Access::LocalOnly),
     ("rules.set", Access::PairedNoScan),
     ("rules.reset", Access::PairedNoScan),
     ("rules.import", Access::PairedNoScan),

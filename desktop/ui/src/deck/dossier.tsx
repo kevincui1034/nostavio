@@ -8,7 +8,8 @@
 // `Already applied there.` and offers no Retry.
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
-import { openUrl, retryApp, stopApp, takeOver } from "../host/actions";
+import { retryApp, stopApp, takeOver } from "../host/actions";
+import { openLink } from "../host/links";
 import { useInterruptedMark } from "../host/interrupted-marks";
 import { clock, clockSeconds, day, duration } from "../host/time";
 import { MARK_TAG } from "../settings/interrupted.logic";
@@ -283,7 +284,7 @@ function Actions({ app, tabGone = false }: { app: Application; tabGone?: boolean
             href={app.url}
             onClick={(event) => {
               event.preventDefault();
-              void openUrl(app.url).catch(() => {});
+              void openLink(app.url);
             }}
           >
             <span>Open posting</span>

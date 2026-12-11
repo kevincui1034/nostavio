@@ -11,7 +11,7 @@
 
 import { useEffect, useRef, type KeyboardEvent } from "react";
 import { useApps, useConn } from "../host/store";
-import { closeUpdateCard, downloadAndInstall, installUpdate, retryUpdate, updateAnyway, updateLater, useUpdates } from "../host/updates";
+import { cancelUpdate, closeUpdateCard, downloadAndInstall, installUpdate, retryUpdate, updateAnyway, updateLater, useUpdates } from "../host/updates";
 import { waitingHere, warningWords } from "../settings/interrupted.logic";
 import { cardDisplay, cardOffer, runningHere, type UpdateAction } from "../settings/updates.logic";
 import { Icon, cx } from "../theme/parts";
@@ -20,6 +20,7 @@ import styles from "./update-card.module.css";
 
 const RUN: Partial<Record<UpdateAction, () => void>> = {
   download: () => void downloadAndInstall("card"),
+  cancel: () => void cancelUpdate(),
   install: () => void installUpdate("card"),
   retry: () => void retryUpdate(),
   anyway: () => void updateAnyway(),

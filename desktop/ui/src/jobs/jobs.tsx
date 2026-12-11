@@ -15,6 +15,7 @@ import { jobsSeen } from "../host/actions";
 import type { FacetCount, JobCard } from "../host/gen";
 import { requestIcons } from "../host/icons";
 import { useRanking } from "../host/ranking";
+import { noticeFailure } from "../host/notice";
 import { useCatalog, useConn } from "../host/store";
 import { useNow } from "../host/time";
 import { canGoBack, navigate } from "../shell/router";
@@ -127,16 +128,17 @@ export function JobsView({ jobKey }: JobsViewProps) {
   // Leaving the page: the NEW tally starts again next time.
   useEffect(() => () => void jobsSeen().catch(() => {}), []);
 
-  // `s` saves and `h` hides the list's active row.
+  // `s` saves and `h` hides the list's active row; a refusal is said (the detail's own buttons
+  // say theirs in place, actions-bar.tsx).
   const onListKey = (event: KeyboardEvent<HTMLDivElement>, active: number) => {
     const card = active >= 0 ? cache.rowAt(active) : null;
     if (!card || event.altKey || event.ctrlKey || event.metaKey) return;
     if (event.key === "s") {
       event.preventDefault();
-      void cache.mark([card.key], card.saved ? "unsave" : "save").catch(() => {});
+      void cache.mark([card.key], card.saved ? "unsave" : "save").catch(noticeFailure(card.saved ? "That job is still saved" : "That job was not saved"));
     } else if (event.key === "h") {
       event.preventDefault();
-      void cache.mark([card.key], card.state === "hidden" ? "unhide" : "hide").catch(() => {});
+      void cache.mark([card.key], card.state === "hidden" ? "unhide" : "hide").catch(noticeFailure(card.state === "hidden" ? "That job is still hidden" : "That job was not hidden"));
     }
   };
 

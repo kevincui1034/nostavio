@@ -88,6 +88,66 @@ pub struct Limits {
     pub max_scan_files: u32,
 }
 
+/// Why a scan was asked to stop.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StopWhy {
+    /// The user pressed `Stop`.
+    Asked,
+    /// The scan ran for as long as it may.
+    TimeLimit,
+}
+
+/// A request to stop a scan that is running on another thread (the project finder). The scan
+/// looks at it between folders and between projects, returns what it has so far and says what
+/// it left out; a scan nobody stops never sees it set. Cheap to clone: every clone is the same
+/// request.
+#[derive(Debug, Clone, Default)]
+pub struct Stop(std::sync::Arc<std::sync::atomic::AtomicU8>);
+
+impl Stop {
+    pub fn new() -> Stop {
+        Stop::default()
+    }
+
+    /// Ask the scan to stop. The first reason given is kept.
+    pub fn request(&self, why: StopWhy) {
+        let code = match why {
+            StopWhy::Asked => 1,
+            StopWhy::TimeLimit => 2,
+        };
+        let _ = self.0.compare_exchange(
+            0,
+            code,
+            std::sync::atomic::Ordering::SeqCst,
+            std::sync::atomic::Ordering::SeqCst,
+        );
+    }
+
+    /// Whether `other` is this same request (a clone of it).
+    pub fn same(&self, other: &Stop) -> bool {
+        std::sync::Arc::ptr_eq(&self.0, &other.0)
+    }
+
+    /// Why the scan should stop, or `None` to go on.
+    pub fn why(&self) -> Option<StopWhy> {
+        match self.0.load(std::sync::atomic::Ordering::SeqCst) {
+            0 => None,
+            1 => Some(StopWhy::Asked),
+            _ => Some(StopWhy::TimeLimit),
+        }
+    }
+}
+
+impl StopWhy {
+    /// `stopped when you pressed Stop` / `stopped at the time limit`.
+    pub fn words(self) -> &'static str {
+        match self {
+            StopWhy::Asked => "stopped when you pressed Stop",
+            StopWhy::TimeLimit => "stopped at the time limit",
+        }
+    }
+}
+
 impl Limits {
     pub const DEFAULT_MAX_FILE_BYTES: u64 = 20 * 1024 * 1024;
     pub const DEFAULT_MAX_ZIP_ENTRIES: u32 = 500;

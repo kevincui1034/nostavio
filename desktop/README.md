@@ -553,6 +553,7 @@ Every method returns `not_implemented` from its stub until its area lands.
 | `import.review` | `ImportReviewParams` | `ImportReview` | paired | `ImportService::review` (C) |
 | `import.apply` | `ImportApplyParams` | `BankSnapshot` | paired | `ImportService::apply` (C) |
 | `import.find_projects` (300 s) | `{}` | `ImportBatch` | host PC | `ImportService::find_projects` (C) |
+| `import.stop_find` | `{}` | `{}` | host PC | `ImportService::stop_find`: the running scan stops between folders and answers its own call with what it found so far; the time limit (270 s) stops it the same way |
 | `import.github` (180 s) | `ImportGithubParams` | `ImportBatch` | paired | `ImportService::github` (C) |
 | `import.draft_bullets` (720 s) | `DraftBulletsParams` | `BankSnapshot` | paired | `ImportService::draft_bullets` (C) |
 | `history.list` / `history.remove` | `{}` / `HistoryIdParams` | `PastApplication[]` / `{}` | paired | `ImportService::history_list` / `history_remove` (C) |
@@ -1175,6 +1176,7 @@ folder) does not apply to it.
 `tauri-plugin-updater` 2.14.1 (rustls only), driven by the shell's own commands
 (`crates/nv-shell/src/updates.rs`; the plugin's commands are not granted to the page):
 `update_state`, `update_check`, `update_download { install, acknowledged_waiting? }`,
+`update_cancel` (stops a running download; the update is offered again),
 `update_install { acknowledged_waiting? }`, event
 `update://state`, main window only (`capabilities/main.json`). The page: Settings › About ›
 `UPDATES` (`ui/src/settings/updates.tsx`, words in `updates.logic.ts`, state in

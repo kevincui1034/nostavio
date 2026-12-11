@@ -12,7 +12,8 @@
 // (`Look up`, `Not now`), answered from the host PC's window only.
 
 import { useEffect, useState, type FormEvent } from "react";
-import { answerGithubOffer, cancelWebView, linkWebView, loadWebViewLink, openUrl, setWebsiteToken, unlinkWebView } from "../host/actions";
+import { answerGithubOffer, cancelWebView, linkWebView, loadWebViewLink, setWebsiteToken, unlinkWebView } from "../host/actions";
+import { openLink } from "../host/links";
 import { useWebViewLink } from "../host/store";
 import { useNow } from "../host/time";
 import { asHostError } from "../host/transport";
@@ -76,7 +77,7 @@ export function WebViewSection({ s, st, remote, marks, run, save }: Kit) {
               {origin && (
                 <>
                   {" "}
-                  <button type="button" className={styles.link} onClick={() => void openUrl(privacyUrl(origin))}>
+                  <button type="button" className={styles.link} onClick={() => void openLink(privacyUrl(origin))}>
                     What is sent
                   </button>
                 </>
@@ -198,7 +199,7 @@ function Linking({ view, remote, busy, onCancel }: { view: Extract<WebViewView, 
       ) : null}
       <div className={styles.actions}>
         {!remote && view.verifyUrl && (
-          <InkPill icon="arrowUpRight" onClick={() => view.verifyUrl && void openUrl(view.verifyUrl)}>
+          <InkPill icon="arrowUpRight" onClick={() => view.verifyUrl && void openLink(view.verifyUrl)}>
             Open the website
           </InkPill>
         )}
@@ -254,7 +255,7 @@ function Connected({ account, lastSentAt, origin, failing = false }: { account: 
       <StateWord tone={failing ? "warn" : "ok"}>{failing ? "ON · NOT SENDING" : connectedWords(account)}</StateWord>
       <span className={styles.mono}>{lastSentWords(lastSentAt, now)}</span>
       {origin && (
-        <button type="button" className={settings.small} onClick={() => void openUrl(statusPageUrl(origin))}>
+        <button type="button" className={settings.small} onClick={() => void openLink(statusPageUrl(origin))}>
           Open my status page
         </button>
       )}

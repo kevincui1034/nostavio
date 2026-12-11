@@ -7,7 +7,8 @@
 // that PC, as the Jobs page does).
 
 import { useState, type ReactNode } from "react";
-import { LONG, launchJobs, openUrl, setupChrome } from "../host/actions";
+import { LONG, launchJobs, setupChrome } from "../host/actions";
+import { openLink } from "../host/links";
 import { refreshAgents } from "../host/actions-chat";
 import type { JobCard } from "../host/gen";
 import { useLong, type Loadable } from "../host/store";
@@ -81,7 +82,7 @@ function BlockerLine({ blocker, remote }: { blocker: Blocker; remote: boolean })
           <ThatPcOnly />
         </>
       ) : (
-        <button type="button" className={styles.fix} onClick={() => void openUrl(CHROME_URL).catch(() => {})}>
+        <button type="button" className={styles.fix} onClick={() => void openLink(CHROME_URL)}>
           Get Chrome
         </button>
       );

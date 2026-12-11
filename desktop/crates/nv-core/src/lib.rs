@@ -25,7 +25,7 @@
 //! | [`flow`] | `AppEvent`, `Effect`, `step` (with the usage budget), the well-known need answers | done; round-3 events ignored until owner E |
 //! | `demo` | fictional workspace (feature `demo`) | done (round 3 data included) |
 //!
-//! Round 3 (`nostavio-jobs-portals-build.md` §4). Signatures final; bodies `todo!` unless noted.
+//! Round 3 (`nostavio-jobs-portals-build.md` §4). All built; the Owner column is who built each.
 //!
 //! | Module | What | Owner |
 //! |---|---|---|

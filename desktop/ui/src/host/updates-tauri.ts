@@ -1,5 +1,6 @@
 // The shell's update commands (nv-shell `updates.rs`): `update_state`, `update_check`,
-// `update_download { install, acknowledged_waiting? }`, `update_install { acknowledged_waiting? }`,
+// `update_download { install, acknowledged_waiting? }`, `update_cancel`,
+// `update_install { acknowledged_waiting? }`,
 // and the `update://state` event. Granted to the main window only; the updater plugin's own
 // commands are not reachable from the page.
 
@@ -24,6 +25,7 @@ export function tauriUpdates(): UpdateDriver {
     check: () => command("update_check"),
     // `acknowledged_waiting` (the bridge's snake_case) only when the user pressed `Update anyway`.
     download: (install, acknowledgedWaiting) => command("update_download", acknowledgedWaiting ? { install, acknowledged_waiting: true } : { install }),
+    cancel: () => command("update_cancel"),
     install: (acknowledgedWaiting) => command("update_install", acknowledgedWaiting ? { acknowledged_waiting: true } : {}),
     onState(fn) {
       let off: (() => void) | null = null;

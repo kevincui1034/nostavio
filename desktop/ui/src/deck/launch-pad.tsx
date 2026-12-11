@@ -31,6 +31,7 @@ import type { RejectedLink } from "../host/gen";
 import { useRanking } from "../host/ranking";
 import { agoWords, useNow } from "../host/time";
 import { Icon, cx } from "../theme/parts";
+import { messageMs } from "../theme/marks";
 import type { LaunchPadProps } from "./contracts";
 import { PAGE_SIZE, padRoles, pageCount, pageLabel, seeAllOpensJobs, useRolesPage, useTaken, type PadRole } from "./launch-pad-data";
 import { launchFlights, originOf, reducedMotion, type Point } from "./launch-flight";
@@ -39,8 +40,6 @@ import { navigate } from "../shell/router";
 import styles from "./launch-pad.module.css";
 
 const TOP = 3;
-const MESSAGE_MS = 2400;
-const DETAIL_MS = 7000;
 const HAND_OVER_MS = 900;
 const EXIT_MS = 260;
 const GROW_MS = 420;
@@ -582,7 +581,13 @@ export function LaunchPad({ variant, search, onLaunchLinks, onLaunchRoles, onRef
   const say = (next: Message | null) => {
     window.clearTimeout(timer.current);
     setMessage(next);
-    if (next) hideIn(next.details?.length ? DETAIL_MS : MESSAGE_MS);
+    if (next) settle(next);
+  };
+
+  /** Start (again) the time `m` stays; refused links stay until replaced or the field is edited. */
+  const settle = (m: Message) => {
+    const ms = messageMs(m);
+    if (ms !== null) hideIn(ms);
   };
 
   const shake = () => {
@@ -791,7 +796,11 @@ export function LaunchPad({ variant, search, onLaunchLinks, onLaunchRoles, onRef
             autoCorrect="off"
             spellCheck={false}
             aria-invalid={message?.text === "NOT A LINK" ? true : undefined}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => {
+              setValue(event.target.value);
+              // The refused links are being fixed: their message has done its work.
+              if (message?.details?.length) say(null);
+            }}
             onKeyDown={(event) => {
               if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
                 event.preventDefault();
@@ -807,8 +816,8 @@ export function LaunchPad({ variant, search, onLaunchLinks, onLaunchRoles, onRef
             role="status"
             data-on={message ? "" : undefined}
             data-details={message?.details?.length ? "" : undefined}
-            onPointerEnter={() => message?.details && window.clearTimeout(timer.current)}
-            onPointerLeave={() => message?.details && hideIn(MESSAGE_MS)}
+            onPointerEnter={() => window.clearTimeout(timer.current)}
+            onPointerLeave={() => message && settle(message)}
           >
             {message?.details?.length ? (
               <span className={styles.why} tabIndex={0} aria-describedby={refusedId}>

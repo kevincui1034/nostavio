@@ -240,6 +240,9 @@ methods! {
     ImportApply = "import.apply": ImportApplyParams => ImportApplied;
     /// Find project folders by `ScanRules` and read their fact cards (host PC only).
     ImportFindProjects = "import.find_projects" timeout_secs 300: Empty => ImportBatch;
+    /// Ask the running project scan to stop; it answers its own call with what it found so far
+    /// (host PC only). Nothing running: nothing happens.
+    ImportStopFind = "import.stop_find": Empty => Empty;
     /// A GitHub user's repositories (public API, cached; private ones through the PC's `gh`).
     ImportGithub = "import.github" timeout_secs 180: ImportGithubParams => ImportBatch;
     /// Draft bullets from fact cards in one batched small-model run, behind `AI USE`.

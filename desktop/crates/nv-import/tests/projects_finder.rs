@@ -10,8 +10,8 @@ mod projects_support;
 use std::time::Instant;
 
 use nv_core::{ScanMode, ScanRules};
-use nv_import::Limits;
 use nv_import::projects::{self, roots, scan};
+use nv_import::{Limits, Stop, StopWhy};
 use projects_support::{CANARY, EXPECTED, Profile, link_dir, rel, rules};
 
 fn found(
@@ -144,6 +144,59 @@ fn a_picked_folder_may_itself_be_a_project() {
             .iter()
             .any(|s| s.what.contains("not-there") && s.why.contains("not a folder"))
     );
+}
+
+#[test]
+fn a_stop_request_ends_the_scan_with_what_it_has() {
+    let p = Profile::new();
+    let home = p.home();
+    let r = rules(ScanRules::default());
+    let rs = roots(&home, &r.scan);
+
+    // Never requested: the same as a plain scan.
+    let stop = Stop::new();
+    let all = projects::scan_until(&rs, &r, &Limits::default(), &stop);
+    assert_eq!(all.stopped, None);
+    assert_eq!(all.projects, scan(&rs, &r, &Limits::default()).projects);
+
+    // Requested before it starts: nothing is looked at, and it says so.
+    stop.request(StopWhy::Asked);
+    // The first reason is the one kept.
+    stop.request(StopWhy::TimeLimit);
+    let none = projects::scan_until(&rs, &r, &Limits::default(), &stop);
+    assert!(none.projects.is_empty());
+    assert_eq!(none.entries_seen, 0);
+    let why = none.stopped.unwrap();
+    assert!(why.starts_with("stopped when you pressed Stop"), "{why}");
+
+    // Reading the projects: none is read, and the count of those left is handed back.
+    let now = nv_core::Timestamp::from_unix(1_764_000_000);
+    let (batch, unread) =
+        projects::read_folders_until(&all.projects, &r, None, &Limits::default(), now, &stop);
+    assert!(batch.entries.is_empty());
+    assert_eq!(unread, all.projects.len());
+    let line = projects::unread_line(unread, StopWhy::Asked);
+    assert!(
+        line.what.ends_with("projects that were found"),
+        "{}",
+        line.what
+    );
+    assert_eq!(line.why, "not read: the scan stopped when you pressed Stop");
+    assert_eq!(
+        projects::unread_line(1, StopWhy::TimeLimit).why,
+        "not read: the scan stopped at the time limit"
+    );
+
+    // A fresh request reads them all.
+    let (batch, unread) = projects::read_folders_until(
+        &all.projects,
+        &r,
+        None,
+        &Limits::default(),
+        now,
+        &Stop::new(),
+    );
+    assert_eq!((batch.entries.len(), unread), (all.projects.len(), 0));
 }
 
 #[test]

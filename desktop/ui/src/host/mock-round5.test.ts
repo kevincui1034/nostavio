@@ -92,6 +92,26 @@ describe("the import mock", () => {
     await expect(Promise.resolve().then(() => h["import.find_projects"]({}))).rejects.toMatchObject({ code: "forbidden" });
   });
 
+  it("stops the scan of this PC with what it found so far, and says what it left out", async () => {
+    const { ctx } = makeCtx();
+    const h = importHandlers(ctx);
+    const whole = await h["import.find_projects"]({});
+    // Nothing running: stopping is nothing at all.
+    expect(h["import.stop_find"]({})).toEqual({});
+
+    const running = h["import.find_projects"]({});
+    await Promise.resolve();
+    h["import.stop_find"]({});
+    const part = await running;
+    expect(part.entries.length).toBeLessThan(whole.entries.length);
+    expect(part.notImported.map((s) => s.what)).toContain("the rest of the scan");
+    expect(part.notImported.some((s) => s.why === "not read: the scan stopped when you pressed Stop")).toBe(true);
+    expect(part.reader.score).toBeLessThanOrEqual(70);
+
+    // The next scan is whole again.
+    expect((await h["import.find_projects"]({})).entries.length).toBe(whole.entries.length);
+  }, 15_000);
+
   it("adds application rows to the history", async () => {
     const { ctx, db } = makeCtx();
     const h = importHandlers(ctx);

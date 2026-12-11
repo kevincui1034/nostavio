@@ -13,6 +13,7 @@ import { useEffect, useMemo, useState } from "react";
 import { refreshRoles, saveSettings } from "../host/actions";
 import { useAgents } from "../host/actions-chat";
 import type { BankSnapshot, HostStatus, Preferences, Settings } from "../host/gen";
+import { noticeFailure } from "../host/notice";
 import { useBank, useConn, useSettings, useStatus } from "../host/store";
 import { navigate } from "../shell/router";
 import { clearDrafts, remember, setDraft, useDrafts, useFlowMemory } from "./draft-store";
@@ -134,7 +135,7 @@ export function useBoarding(): Boarding {
       if (!set) return;
       await saveSettings({ ...set, preferences: prefs });
       // The feed refreshes in the background; the deck shows it when it lands.
-      void refreshRoles().catch(() => {});
+      void refreshRoles().catch(noticeFailure("The roles were not refreshed"));
       setOpened(null);
       setCleared(true);
       // The flow ends here: its entries are all saved.

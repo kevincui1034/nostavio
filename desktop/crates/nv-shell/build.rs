@@ -27,6 +27,7 @@ const COMMANDS: &[&str] = &[
     "update_state",
     "update_check",
     "update_download",
+    "update_cancel",
     "update_install",
 ];
 

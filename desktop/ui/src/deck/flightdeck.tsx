@@ -13,6 +13,7 @@
 
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { addLinks, addRoles, approveBatch, createBatch, refreshRoles, revokeBatch } from "../host/actions";
+import { noticeFailure } from "../host/notice";
 import { useApps, useConn, useDeckApps, useDeckRoles, useSettings, useTrackingAll } from "../host/store";
 import { asHostError } from "../host/transport";
 import { canGoBack, navigate } from "../shell/router";
@@ -306,7 +307,7 @@ export function Flightdeck({ appId, sheet = null }: { appId: string | null; shee
               search={search}
               onLaunchLinks={launchLinks}
               onLaunchRoles={launchRoles}
-              onRefresh={() => void refreshRoles().catch(() => undefined)}
+              onRefresh={() => void refreshRoles().catch(noticeFailure("The roles were not refreshed"))}
               onClose={pad === "overlay" ? closePad : undefined}
             />
           )}

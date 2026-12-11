@@ -52,7 +52,7 @@ use nv_core::{
     FoundSkill, ImportBatch, ImportReview, ImportSource, NoteBullet, NoteKind, PastApplication,
     ReaderReport, ResumeImport,
 };
-use nv_import::{ImportError, Limits};
+use nv_import::{ImportError, Limits, Stop, StopWhy};
 use nv_proto::{
     BankSnapshot, DraftBulletsParams, Empty, ErrorCode, HistoryIdParams, ImportAiParams,
     ImportApplied, ImportApplyParams, ImportGithubParams, ImportReadParams, ImportReviewParams,
@@ -66,8 +66,11 @@ use crate::services::ai_use::{AiCall, request_gate};
 
 /// How long one reader may run (the method's own timeout is longer).
 pub const READ_TIMEOUT: Duration = Duration::from_secs(240);
-/// How long the project finder may run.
+/// How long the project finder may run before it is asked to stop.
 pub const FIND_TIMEOUT: Duration = Duration::from_secs(270);
+/// How long a finder asked to stop has to hand back what it found (it stops between folders
+/// and between projects; with [`FIND_TIMEOUT`] this stays under the method's own 300 seconds).
+pub const FIND_GRACE: Duration = Duration::from_secs(20);
 /// How long a GitHub read may run.
 pub const GITHUB_TIMEOUT: Duration = Duration::from_secs(160);
 /// Fact cards read at once.
@@ -95,8 +98,11 @@ pub struct ImportService {
     gh_program: Mutex<Option<PathBuf>>,
     /// Test seam: the profile folder the usual places are under; `None`: the user's profile.
     profile_root: Mutex<Option<PathBuf>>,
-    /// One project scan at a time.
-    scan_lock: tokio::sync::Mutex<()>,
+    /// One project scan at a time. Held by the scanning thread itself until it has really
+    /// ended, so a scan that outlives its request never runs beside the next one.
+    scan_lock: Arc<tokio::sync::Mutex<()>>,
+    /// The scan that is running, for `import.stop_find`.
+    scan_stop: Mutex<Option<Stop>>,
     /// One apply at a time.
     apply_lock: tokio::sync::Mutex<()>,
 }
@@ -136,6 +142,37 @@ async fn blocking<T: Send + 'static>(
         )),
         Ok(Err(_)) => Err(ProtoError::internal("the reader stopped")),
         Ok(Ok(r)) => r.map_err(import_err),
+    }
+}
+
+/// Run a scan `f` on a blocking thread. At `timeout` it is asked to stop (`stop`, the one `f`
+/// looks at) and has `grace` to hand back what it has so far, which is then the answer; only a
+/// scan that does not come back in that time is an error.
+async fn blocking_until<T: Send + 'static>(
+    timeout: Duration,
+    grace: Duration,
+    stop: &Stop,
+    f: impl FnOnce() -> Result<T, ImportError> + Send + 'static,
+) -> Result<T, ProtoError> {
+    let mut h = tokio::task::spawn_blocking(f);
+    let joined = match tokio::time::timeout(timeout, &mut h).await {
+        Ok(joined) => joined,
+        Err(_) => {
+            stop.request(StopWhy::TimeLimit);
+            match tokio::time::timeout(grace, &mut h).await {
+                Ok(joined) => joined,
+                Err(_) => {
+                    return Err(ProtoError::new(
+                        ErrorCode::Unavailable,
+                        "Reading took too long and was stopped.",
+                    ));
+                }
+            }
+        }
+    };
+    match joined {
+        Err(_) => Err(ProtoError::internal("the reader stopped")),
+        Ok(r) => r.map_err(import_err),
     }
 }
 
@@ -378,14 +415,19 @@ fn read_projects(
     rules: &EffectiveRules,
     me: Option<&nv_import::projects::GitIdentity>,
     limits: &Limits,
+    stop: &Stop,
 ) -> ImportBatch {
     let now = nv_import::projects::clock_now();
     let per = folders.len().div_ceil(CARD_THREADS).max(1);
     let chunks: Vec<Vec<PathBuf>> = folders.chunks(per).map(<[PathBuf]>::to_vec).collect();
-    let parts: Vec<ImportBatch> = std::thread::scope(|s| {
+    let parts: Vec<(ImportBatch, usize)> = std::thread::scope(|s| {
         let handles: Vec<_> = chunks
             .into_iter()
-            .map(|c| s.spawn(move || nv_import::projects::read_folders(&c, rules, me, limits, now)))
+            .map(|c| {
+                s.spawn(move || {
+                    nv_import::projects::read_folders_until(&c, rules, me, limits, now, stop)
+                })
+            })
             .collect();
         handles
             .into_iter()
@@ -396,9 +438,17 @@ fn read_projects(
         source: ImportSource::Projects,
         ..ImportBatch::default()
     };
-    for p in parts {
+    let mut unread = 0;
+    for (p, left) in parts {
         batch.entries.extend(p.entries);
         batch.not_imported.extend(p.not_imported);
+        unread += left;
+    }
+    // A stopped scan: one line for the projects it found and did not get to.
+    if let (Some(why), true) = (stop.why(), unread > 0) {
+        batch
+            .not_imported
+            .push(nv_import::projects::unread_line(unread, why));
     }
     batch.skills = nv_import::projects::skills_of_entries(&batch.entries);
     batch.reader = ReaderReport {
@@ -874,9 +924,34 @@ impl ImportService {
         })
     }
 
-    /// `import.find_projects` (host PC only), by the stored `ScanRules`.
+    /// `import.stop_find` (host PC only): ask the project scan that is running to stop. It
+    /// answers its own call with what it found so far and says what it left out. Nothing
+    /// running: nothing happens.
+    pub async fn stop_find(&self, _ctx: &Arc<HostCtx>) -> Result<Empty, ProtoError> {
+        let running = self
+            .scan_stop
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .clone();
+        if let Some(stop) = running {
+            stop.request(StopWhy::Asked);
+        }
+        Ok(Empty {})
+    }
+
+    /// The scan `stop` belongs to has answered: forget it, unless the next scan already put
+    /// its own in place.
+    fn clear_scan_stop(&self, stop: &Stop) {
+        let mut slot = self.scan_stop.lock().unwrap_or_else(|p| p.into_inner());
+        if slot.as_ref().is_some_and(|s| s.same(stop)) {
+            *slot = None;
+        }
+    }
+
+    /// `import.find_projects` (host PC only), by the stored `ScanRules`. A scan stopped by the
+    /// user (`import.stop_find`) or by the time limit answers with what it found so far.
     pub async fn find_projects(&self, ctx: &Arc<HostCtx>) -> Result<ImportBatch, ProtoError> {
-        let _g = self.scan_lock.lock().await;
+        let scanning = self.scan_lock.clone().lock_owned().await;
         let rules = crate::services::rules::effective(ctx);
         let limits = Limits::default();
         // The usual places only under a known profile; a sandbox, the demo or a test host scans
@@ -899,9 +974,15 @@ impl ImportService {
                 .flatten()
         };
         let r2 = rules.clone();
-        let mut batch = blocking(FIND_TIMEOUT, move || {
-            let report = nv_import::projects::scan(&roots, &r2, &limits);
-            let mut b = read_projects(report.projects, &r2, me.as_ref(), &limits);
+        let stop = Stop::new();
+        *self.scan_stop.lock().unwrap_or_else(|p| p.into_inner()) = Some(stop.clone());
+        let seen = stop.clone();
+        let found = blocking_until(FIND_TIMEOUT, FIND_GRACE, &stop, move || {
+            // Released when this thread ends, not when its caller stops waiting.
+            let _scanning = scanning;
+            let stop = seen;
+            let report = nv_import::projects::scan_until(&roots, &r2, &limits, &stop);
+            let mut b = read_projects(report.projects, &r2, me.as_ref(), &limits, &stop);
             for m in &report.missing {
                 b.not_imported.push(nv_core::Skipped {
                     what: m.display().to_string(),
@@ -917,7 +998,9 @@ impl ImportService {
             }
             Ok(b)
         })
-        .await?;
+        .await;
+        self.clear_scan_stop(&stop);
+        let mut batch = found?;
         if no_home {
             batch.not_imported.push(nv_core::Skipped {
                 what: "the usual places".into(),
@@ -1194,5 +1277,79 @@ impl ImportService {
             })?;
         ctx.services.jobs.bump_rev();
         Ok(Empty {})
+    }
+}
+
+#[cfg(test)]
+mod stop_tests {
+    use super::*;
+
+    const SHORT: Duration = Duration::from_millis(150);
+
+    /// A stand-in scan: works until it is asked to stop, then hands back what it has.
+    fn scan_that_obeys(stop: Stop) -> impl FnOnce() -> Result<&'static str, ImportError> {
+        move || {
+            while stop.why().is_none() {
+                std::thread::sleep(Duration::from_millis(10));
+            }
+            Ok("what it found so far")
+        }
+    }
+
+    #[tokio::test]
+    async fn a_scan_at_its_time_limit_is_asked_to_stop_and_answers_with_what_it_has() {
+        let stop = Stop::new();
+        let out = blocking_until(SHORT, SHORT * 20, &stop, scan_that_obeys(stop.clone())).await;
+        assert_eq!(out.ok(), Some("what it found so far"));
+        assert_eq!(stop.why(), Some(StopWhy::TimeLimit));
+    }
+
+    #[tokio::test]
+    async fn a_scan_the_user_stops_answers_at_once_and_keeps_that_reason() {
+        let stop = Stop::new();
+        let asked = stop.clone();
+        tokio::spawn(async move {
+            tokio::time::sleep(SHORT / 3).await;
+            asked.request(StopWhy::Asked);
+        });
+        let out = blocking_until(SHORT * 40, SHORT, &stop, scan_that_obeys(stop.clone())).await;
+        assert_eq!(out.ok(), Some("what it found so far"));
+        assert_eq!(stop.why(), Some(StopWhy::Asked));
+    }
+
+    #[tokio::test]
+    async fn a_scan_that_does_not_come_back_is_an_error_and_still_holds_the_lock() {
+        let service = ImportService::default();
+        let scanning = service.scan_lock.clone().lock_owned().await;
+        let stop = Stop::new();
+        let (done, wait) = std::sync::mpsc::channel::<()>();
+        let out = blocking_until(SHORT, SHORT, &stop, move || {
+            // Ignores the request for a while, as one large project's walk would.
+            let _scanning = scanning;
+            let _ = wait.recv();
+            Ok(())
+        })
+        .await;
+        assert_eq!(
+            out.unwrap_err().message,
+            "Reading took too long and was stopped."
+        );
+        // The thread is still at it: the next scan may not start beside it.
+        assert!(service.scan_lock.clone().try_lock_owned().is_err());
+        let _ = done.send(());
+        let _next = tokio::time::timeout(SHORT * 40, service.scan_lock.clone().lock_owned())
+            .await
+            .expect("the lock is released when the scanning thread ends");
+    }
+
+    #[tokio::test]
+    async fn a_finished_scan_does_not_forget_the_next_scans_stop() {
+        let service = ImportService::default();
+        let (first, second) = (Stop::new(), Stop::new());
+        *service.scan_stop.lock().unwrap() = Some(second.clone());
+        service.clear_scan_stop(&first);
+        assert!(service.scan_stop.lock().unwrap().is_some());
+        service.clear_scan_stop(&second);
+        assert!(service.scan_stop.lock().unwrap().is_none());
     }
 }

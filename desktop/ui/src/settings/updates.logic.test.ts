@@ -45,7 +45,8 @@ describe("the status row", () => {
 
     const half = show({ state: "downloading", offer, received: 42, total: 100 });
     expect([half.line, half.progress]).toEqual(["Downloading 42%", 0.42]);
-    expect(half.buttons).toEqual([]);
+    // A download can be stopped: the update is then offered again.
+    expect(buttons(half)).toEqual(["Cancel"]);
 
     const ready = show({ state: "ready", offer });
     expect([ready.line, ready.mono]).toEqual(["0.3.2 is ready", "RESTART TO UPDATE"]);
@@ -188,7 +189,7 @@ describe("the update card", () => {
     const blocked = cardDisplay(v, offer, 2, null);
     expect([blocked.primary?.disabled, blocked.blocked]).toEqual([true, "2 applications are running. Install when they finish."]);
     const dl = cardDisplay(view({ state: "downloading", offer, received: 42, total: 100 }), offer, 0, null);
-    expect([dl.status, dl.progress, dl.primary]).toEqual(["Downloading 42%", 0.42, null]);
+    expect([dl.status, dl.progress, dl.primary, dl.secondary?.label]).toEqual(["Downloading 42%", 0.42, null, "Cancel"]);
     const ready = cardDisplay(view({ state: "ready", offer }), offer, 1, null);
     expect([ready.status, ready.primary?.label, ready.primary?.disabled, ready.blocked]).toEqual(["Ready", "Restart to update", true, "1 application is running. Install when it finishes."]);
     const failed = cardDisplay(view({ state: "failed", sentence: "The download did not finish. Check the connection and try again.", retry: "download", offer }), offer, 0, null);

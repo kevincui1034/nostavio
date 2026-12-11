@@ -8,11 +8,12 @@
 // apply and the bullet drafts after it.
 
 import { useSyncExternalStore } from "react";
-import { draftBulletsNow, findProjectsNow, readGithubNow, readOne, readOneWithAi, reviewBatches, applyReview, takeFoundNow } from "../host/actions-import";
+import { draftBulletsNow, findProjectsNow, stopFindProjects, readGithubNow, readOne, readOneWithAi, reviewBatches, applyReview, takeFoundNow } from "../host/actions-import";
 import type { AppliedNote, ColumnMap, FoundImport, ImportApplied, ImportBatch } from "../host/gen";
 import { onHostEvent, onRefreshAll } from "../host/store";
 import { nowMs } from "../host/time";
 import { asHostError } from "../host/transport";
+import { noticeFailure } from "../host/notice";
 import { familiesOf, type FamilyKey } from "../boarding/roles";
 import { baseName, kindOf, sourceFor } from "./kinds";
 import { NO_PROJECTS, projectsReducer, withTicked, type ProjectsAction, type ProjectsState } from "./projects";
@@ -237,6 +238,14 @@ async function runProjects(row: SourceRow): Promise<void> {
   } catch (e) {
     sources({ type: "failed", id: row.id, reason: asHostError(e).message });
   }
+}
+
+/**
+ * `Stop` on the projects row while it is looking: the row then ends with what was found so far.
+ * A refusal (the host went away) is said; the row goes on as it was.
+ */
+export function stopProjects(): Promise<void> {
+  return stopFindProjects().catch(noticeFailure("The scan was not stopped"));
 }
 
 /** `Find my projects` (host PC only), by the stored scan rules. */

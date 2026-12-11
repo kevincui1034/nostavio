@@ -20,9 +20,10 @@
 //! | `term_detach` | `session_id` | null |
 //! | `takeover_open` | `application_id`, `company?` | null |
 //! | `takeover_frames` | `application_id`, `on_frame` (Channel) | null |
-//! | `update_state` | | `UpdateView` (main window only, as the three below) |
+//! | `update_state` | | `UpdateView` (main window only, as the four below) |
 //! | `update_check` | | `UpdateView` once the check is over |
 //! | `update_download` | `install`, `acknowledged_waiting?` | `UpdateView` at once (the download runs on) |
+//! | `update_cancel` | | `UpdateView`; a running download stops and the update is offered again |
 //! | `update_install` | `acknowledged_waiting?` | refused while an application runs here, or waits on the user without `acknowledged_waiting: true`; else the window closes |
 //!
 //! Events: `host://event` (an `EventEnvelope`, except `term.output` and `tab.frame`, which go
@@ -73,6 +74,11 @@ pub fn update_download(
         install,
         acknowledged_waiting == Some(true),
     )
+}
+
+#[tauri::command(rename_all = "snake_case")]
+pub fn update_cancel(updates: Ups<'_>) -> UpdateView {
+    updates.cancel()
 }
 
 /// `acknowledged_waiting: true` only after the user pressed `Update anyway`; absent, any

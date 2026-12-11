@@ -91,6 +91,7 @@ export interface Methods {
   "import.review": { params: ImportReviewParams; result: ImportReview };
   "import.apply": { params: ImportApplyParams; result: ImportApplied };
   "import.find_projects": { params: Empty; result: ImportBatch };
+  "import.stop_find": { params: Empty; result: Empty };
   "import.github": { params: ImportGithubParams; result: ImportBatch };
   "import.draft_bullets": { params: DraftBulletsParams; result: BankSnapshot };
   "history.list": { params: Empty; result: Array<PastApplication> };
@@ -221,6 +222,7 @@ export const METHOD_NAMES = [
   "import.review",
   "import.apply",
   "import.find_projects",
+  "import.stop_find",
   "import.github",
   "import.draft_bullets",
   "history.list",

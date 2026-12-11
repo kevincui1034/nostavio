@@ -6,7 +6,7 @@
 // site shows where it really goes first (security round, H9h).
 
 import { memo, useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { openUrl } from "../host/actions";
+import { openLink } from "../host/links";
 import { copyText } from "../terminals/clipboard";
 import { useConfirmOnce } from "../theme/confirm";
 import { Icon } from "../theme/parts";
@@ -45,7 +45,7 @@ export function Inlines({ nodes }: { nodes: readonly Inline[] }): ReactNode {
 }
 
 function open(href: string) {
-  void openUrl(href).catch(() => {});
+  void openLink(href);
 }
 
 /**

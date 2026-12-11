@@ -1,13 +1,14 @@
 //! In-app updates of the installed window (Windows, NSIS), through `tauri-plugin-updater`.
 //!
 //! The page never reaches the plugin: no `updater:*` permission is granted, and the shell's own
-//! four commands (main window only, `capabilities/main.json`) drive it, with one event:
+//! five commands (main window only, `capabilities/main.json`) drive it, with one event:
 //!
 //! | Command | Arguments | Resolves to |
 //! |---|---|---|
 //! | `update_state` | | [`UpdateView`] |
 //! | `update_check` | | [`UpdateView`] once the check is over |
 //! | `update_download` | `install`, `acknowledged_waiting?` | [`UpdateView`] at once; the download runs on, and with `install` the update is installed when it is through (the window closes) |
+//! | `update_cancel` | | [`UpdateView`]; a download that is running stops, and the update is offered again |
 //! | `update_install` | `acknowledged_waiting?` | refused (`conflict`, one sentence) while an application runs on this PC's host, or while applications wait on the user there and `acknowledged_waiting` is not `true`; otherwise the window closes and the installer runs |
 //!
 //! Event `update://state` (to the main window): an [`UpdateView`] on every change (download
@@ -39,6 +40,11 @@
 //!   warns again at `Restart to update`.
 //! - **The relaunch** carries the window's own arguments exactly, or does not happen
 //!   ([`crate::relaunch`]).
+//! - **A download has no time limit, only a stall limit.** The check may take 30 seconds. The
+//!   plugin would hold the installer download to the same limit, which counts the whole
+//!   response, so a slow connection could never finish it; the download instead runs as long as
+//!   bytes keep arriving, and stops when none arrive for a minute ([`STALL_AFTER`]) or the user
+//!   cancels it.
 //! - Versions only go up (the plugin's default comparison); the signature is checked on download
 //!   and again before installing, and must name the version the manifest announces
 //!   (`requireSignedVersion`, in `tauri.conf.json`).
@@ -53,6 +59,7 @@ use serde::Serialize;
 use serde_json::{Value, json};
 use tauri::{AppHandle, Emitter};
 use tauri_plugin_updater::{Error as UpdaterError, Update, UpdaterExt};
+use tokio::sync::Notify;
 
 use crate::hosts::ActiveHost;
 use crate::state::{BridgeError, Shell};
@@ -73,6 +80,8 @@ pub const NOTES_MAX: usize = 2000;
 
 const CHECK_TIMEOUT: Duration = Duration::from_secs(30);
 const PROGRESS_EVERY: Duration = Duration::from_millis(200);
+/// A download that receives nothing for this long is stopped.
+const STALL_AFTER: Duration = Duration::from_secs(60);
 
 /// A version offered by the manifest.
 #[derive(Debug, Clone, PartialEq, Serialize)]
@@ -149,6 +158,8 @@ struct Inner {
     update: Option<Update>,
     bytes: Option<Arc<Vec<u8>>>,
     busy: bool,
+    /// Stops the download that is running (`update_cancel`); one per download.
+    cancel: Option<Arc<Notify>>,
 }
 
 /// Managed state: one per app.
@@ -180,6 +191,7 @@ impl Updates {
                 update: None,
                 bytes: None,
                 busy: false,
+                cancel: None,
             }),
         }
     }
@@ -279,7 +291,7 @@ impl Updates {
         acknowledged: bool,
     ) -> UpdateView {
         enum Next {
-            Start(Box<Update>, Offer),
+            Start(Box<Update>, Offer, Arc<Notify>),
             Install,
             Nothing,
         }
@@ -299,13 +311,15 @@ impl Updates {
                 _ if ready && install => Next::Install,
                 (Some(offer), Some(update)) if !i.busy => {
                     i.busy = true;
-                    Next::Start(Box::new(update), offer)
+                    let cancel = Arc::new(Notify::new());
+                    i.cancel = Some(cancel.clone());
+                    Next::Start(Box::new(update), offer, cancel)
                 }
                 _ => Next::Nothing,
             }
         };
-        let (update, offer) = match next {
-            Next::Start(update, offer) => (update, offer),
+        let (mut update, offer, cancel) = match next {
+            Next::Start(update, offer, cancel) => (update, offer, cancel),
             Next::Install => {
                 let (me, app, shell) = (self.clone(), app.clone(), shell.clone());
                 let ack = Acknowledged::from_flag(acknowledged);
@@ -345,36 +359,41 @@ impl Updates {
             let progress_app = app.clone();
             let progress_me = me.clone();
             let progress_offer = offer.clone();
-            let result = update
-                .download(
-                    move |chunk, total| {
-                        received += chunk as u64;
-                        if last.elapsed() >= PROGRESS_EVERY {
-                            last = Instant::now();
-                            progress_me.set(
-                                &progress_app,
-                                Phase::Downloading {
-                                    offer: progress_offer.clone(),
-                                    received,
-                                    total,
-                                },
-                            );
-                        }
-                    },
-                    || {},
-                )
-                .await;
+            // The check's 30 seconds would also cap the whole download (see the module comment).
+            update.timeout = None;
+            let beat = Beat::new();
+            let progress_beat = beat.clone();
+            let work = update.download(
+                move |chunk, total| {
+                    progress_beat.mark();
+                    received += chunk as u64;
+                    if last.elapsed() >= PROGRESS_EVERY {
+                        last = Instant::now();
+                        progress_me.set(
+                            &progress_app,
+                            Phase::Downloading {
+                                offer: progress_offer.clone(),
+                                received,
+                                total,
+                            },
+                        );
+                    }
+                },
+                || {},
+            );
+            let ended = guarded(work, &beat, STALL_AFTER, &cancel).await;
             {
                 let mut i = me.lock();
                 i.busy = false;
-                match result {
-                    Ok(bytes) => {
+                i.cancel = None;
+                match ended {
+                    Guarded::Done(Ok(bytes)) => {
                         i.bytes = Some(Arc::new(bytes));
                         i.phase = Phase::Ready {
                             offer: offer.clone(),
                         };
                     }
-                    Err(e) => {
+                    Guarded::Done(Err(e)) => {
                         let f = Failure::Download(e);
                         tracing::info!("updates: download: {}", f.detail());
                         i.bytes = None;
@@ -382,6 +401,25 @@ impl Updates {
                             sentence: f.sentence().unwrap_or_else(|| DOWNLOAD_STOPPED.into()),
                             retry: Retry::Download,
                             offer: Some(offer.clone()),
+                        };
+                    }
+                    Guarded::Stalled => {
+                        tracing::info!(
+                            "updates: download: nothing received for {} s",
+                            STALL_AFTER.as_secs()
+                        );
+                        i.bytes = None;
+                        i.phase = Phase::Failed {
+                            sentence: DOWNLOAD_STOPPED.into(),
+                            retry: Retry::Download,
+                            offer: Some(offer.clone()),
+                        };
+                    }
+                    Guarded::Cancelled => {
+                        tracing::info!("updates: download: cancelled");
+                        i.bytes = None;
+                        i.phase = Phase::Available {
+                            offer: offer.clone(),
                         };
                     }
                 }
@@ -395,6 +433,24 @@ impl Updates {
             }
         });
         view
+    }
+
+    /// `update_cancel`: stop the download that is running; the update is offered again
+    /// (`Available`) once it has stopped, and nothing is installed. Anything else: no change.
+    pub fn cancel(&self) -> UpdateView {
+        let cancel = {
+            let mut i = self.lock();
+            if matches!(i.phase, Phase::Downloading { .. }) {
+                i.cancel.take()
+            } else {
+                None
+            }
+        };
+        if let Some(cancel) = cancel {
+            // A stored permit: the download stops even if it is not waiting on this yet.
+            cancel.notify_one();
+        }
+        self.view()
     }
 
     /// `update_install`: run the downloaded installer (the window closes) unless an
@@ -481,6 +537,56 @@ impl Updates {
             }
         };
         builder.build().map_err(Failure::Check)
+    }
+}
+
+/// When a download last received bytes.
+#[derive(Clone)]
+struct Beat(Arc<Mutex<Instant>>);
+
+impl Beat {
+    fn new() -> Beat {
+        Beat(Arc::new(Mutex::new(Instant::now())))
+    }
+
+    fn mark(&self) {
+        *self.0.lock().unwrap_or_else(|p| p.into_inner()) = Instant::now();
+    }
+
+    fn last(&self) -> Instant {
+        *self.0.lock().unwrap_or_else(|p| p.into_inner())
+    }
+}
+
+/// How a guarded piece of work ended.
+#[derive(Debug, PartialEq)]
+enum Guarded<T> {
+    Done(T),
+    /// Nothing was received for the stall limit; the work was dropped.
+    Stalled,
+    /// The user stopped it; the work was dropped.
+    Cancelled,
+}
+
+/// Run `work` until it ends, `cancel` is notified, or `beat` has not been marked for `stall`.
+async fn guarded<T>(
+    work: impl Future<Output = T>,
+    beat: &Beat,
+    stall: Duration,
+    cancel: &Notify,
+) -> Guarded<T> {
+    tokio::pin!(work);
+    loop {
+        let quiet = beat.last().elapsed();
+        if quiet >= stall {
+            return Guarded::Stalled;
+        }
+        tokio::select! {
+            biased;
+            _ = cancel.notified() => return Guarded::Cancelled,
+            out = &mut work => return Guarded::Done(out),
+            _ = tokio::time::sleep(stall - quiet) => {}
+        }
     }
 }
 
@@ -896,6 +1002,71 @@ pub fn install_refusal(items: &[Value], ack: &Acknowledged) -> Option<BridgeErro
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    const SHORT: Duration = Duration::from_millis(80);
+
+    #[tokio::test]
+    async fn a_download_that_keeps_receiving_outlives_the_stall_limit() {
+        let beat = Beat::new();
+        let marks = beat.clone();
+        // Four times the stall limit in all, but never quiet for as long as the limit.
+        let work = async move {
+            for _ in 0..16 {
+                tokio::time::sleep(SHORT / 4).await;
+                marks.mark();
+            }
+            "through"
+        };
+        let ended = guarded(work, &beat, SHORT, &Notify::new()).await;
+        assert_eq!(ended, Guarded::Done("through"));
+    }
+
+    #[tokio::test]
+    async fn a_download_that_receives_nothing_is_stopped() {
+        let beat = Beat::new();
+        let marks = beat.clone();
+        let work = async move {
+            marks.mark();
+            std::future::pending::<()>().await;
+        };
+        let started = Instant::now();
+        assert_eq!(
+            guarded(work, &beat, SHORT, &Notify::new()).await,
+            Guarded::Stalled
+        );
+        assert!(started.elapsed() >= SHORT);
+    }
+
+    #[tokio::test]
+    async fn a_cancel_stops_the_download_even_when_it_came_first() {
+        // Pressed before the download waits on it: the permit is kept.
+        let cancel = Notify::new();
+        cancel.notify_one();
+        let ended = guarded(
+            std::future::pending::<()>(),
+            &Beat::new(),
+            Duration::from_secs(30),
+            &cancel,
+        )
+        .await;
+        assert_eq!(ended, Guarded::Cancelled);
+
+        // Pressed while it runs.
+        let cancel = Arc::new(Notify::new());
+        let later = cancel.clone();
+        tokio::spawn(async move {
+            tokio::time::sleep(SHORT / 4).await;
+            later.notify_one();
+        });
+        let ended = guarded(
+            std::future::pending::<()>(),
+            &Beat::new(),
+            Duration::from_secs(30),
+            &cancel,
+        )
+        .await;
+        assert_eq!(ended, Guarded::Cancelled);
+    }
 
     #[test]
     fn the_release_configuration_may_not_loosen_the_updater() {

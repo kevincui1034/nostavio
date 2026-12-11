@@ -448,6 +448,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ImportReviewBatches,
         ImportApply,
         ImportFindProjects,
+        ImportStopFind,
         ImportGithub,
         ImportDraftBullets,
         HistoryList,

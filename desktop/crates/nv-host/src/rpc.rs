@@ -200,6 +200,8 @@ pub const ACCESS: &[(&str, Access)] = &[
     ("import.review", Access::Paired),
     ("import.apply", Access::Paired),
     ("import.find_projects", Access::LocalOnly),
+    // Stopping the scan of this PC is the host PC's too.
+    ("import.stop_find", Access::LocalOnly),
     ("import.github", Access::Paired),
     ("import.draft_bullets", Access::Paired),
     ("history.list", Access::Paired),
@@ -725,6 +727,9 @@ pub async fn dispatch_as(
         "import.apply" => call::<m::ImportApply, _, _>(params, |p| s.import.apply(ctx, p)).await,
         "import.find_projects" => {
             call::<m::ImportFindProjects, _, _>(params, |_| s.import.find_projects(ctx)).await
+        }
+        "import.stop_find" => {
+            call::<m::ImportStopFind, _, _>(params, |_| s.import.stop_find(ctx)).await
         }
         "import.github" => call::<m::ImportGithub, _, _>(params, |p| s.import.github(ctx, p)).await,
         "import.draft_bullets" => {

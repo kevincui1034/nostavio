@@ -7,10 +7,11 @@
 // `Update anyway`, `Later`; `interrupted.logic.ts`), and focus moves to `Later`.
 
 import { useEffect, useRef } from "react";
-import { openUrl } from "../host/actions";
+import { openLink } from "../host/links";
 import { useApps, useConn } from "../host/store";
 import { useNow } from "../host/time";
 import {
+  cancelUpdate,
   checkForUpdates,
   downloadAndInstall,
   installUpdate,
@@ -31,6 +32,7 @@ import styles from "./updates.module.css";
 const RUN: Record<UpdateAction, () => void> = {
   check: () => void checkForUpdates(),
   download: () => void downloadAndInstall("about"),
+  cancel: () => void cancelUpdate(),
   install: () => void installUpdate("about"),
   later: updateLater,
   retry: () => void retryUpdate(),
@@ -136,7 +138,7 @@ function Notes({ version, notes }: { version: string; notes: string }) {
       <p className={styles.notesText}>
         {noteParts(notes).map((p, i) =>
           p.kind === "link" ? (
-            <button key={i} type="button" className={styles.link} onClick={() => void openUrl(p.url).catch(() => {})}>
+            <button key={i} type="button" className={styles.link} onClick={() => void openLink(p.url)}>
               {p.text}
             </button>
           ) : (

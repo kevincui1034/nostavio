@@ -11,7 +11,7 @@ import { nowMs, useNow } from "../host/time";
 import { useConfirmOnce } from "../theme/confirm";
 import { cx, Icon, LongCall, Tag } from "../theme/parts";
 import { KIND_WORD } from "./kinds";
-import { readRowWithAi, readWithColumns, removeRow, retryRow } from "./session";
+import { readRowWithAi, readWithColumns, removeRow, retryRow, stopProjects } from "./session";
 import { resultLine, type SourceRow } from "./sources";
 import styles from "./source-list.module.css";
 
@@ -63,6 +63,14 @@ function SourceItem({ row, seconds, aiGate, agent }: { row: SourceRow; seconds: 
   const line = resultLine(row, seconds);
   const reading = row.state === "reading" || row.state === "ai";
   const batch = row.batch;
+  // The scan of this PC can be stopped; it then ends with what it found so far.
+  const stoppable = row.state === "reading" && row.source?.kind === "projects";
+  const [stopping, setStopping] = useState(false);
+  if (stopping && !stoppable) setStopping(false);
+  const stop = () => {
+    setStopping(true);
+    void stopProjects();
+  };
   return (
     <li className={styles.row} data-state={row.state}>
       <Tag tone={row.state === "poor" ? "citron" : "plain"} className={styles.kind}>
@@ -74,7 +82,17 @@ function SourceItem({ row, seconds, aiGate, agent }: { row: SourceRow; seconds: 
         </p>
         <p className={styles.line}>
           {reading ? (
-            <LongCall word={row.state === "ai" ? `${(row.aiReader ?? agent).toUpperCase()} IS READING` : row.source?.kind === "projects" ? "LOOKING" : "READING"} seconds={seconds} />
+            <>
+              <LongCall
+                word={row.state === "ai" ? `${(row.aiReader ?? agent).toUpperCase()} IS READING` : stopping ? "STOPPING" : row.source?.kind === "projects" ? "LOOKING" : "READING"}
+                seconds={seconds}
+              />
+              {stoppable && !stopping && (
+                <button type="button" className={styles.stop} onClick={stop}>
+                  Stop
+                </button>
+              )}
+            </>
           ) : (
             <>
               <StateGlyph row={row} />

@@ -582,6 +582,47 @@ fn quiet_output(cmd: &mut Command) -> &mut Command {
     quiet(cmd).stdout(Stdio::piped())
 }
 
+/// How long the process list may take. Windows' process service can hang (a broken WMI
+/// repository, a machine under load); the lookup then fails instead of blocking its caller.
+const LIST_PROCESSES_LIMIT: Duration = Duration::from_secs(10);
+
+/// Run `cmd` (its stdout piped, see [`quiet_output`]) and return what it wrote. A command that
+/// has not ended within `limit` is killed and the call fails with `TimedOut`. Blocking.
+fn output_within(cmd: &mut Command, limit: Duration) -> std::io::Result<Vec<u8>> {
+    use std::io::Read;
+    let mut child = cmd.spawn()?;
+    let mut stdout = child.stdout.take();
+    // Read while it runs: a full pipe would otherwise stop the command from ever ending.
+    let reader = std::thread::spawn(move || {
+        let mut buf = Vec::new();
+        if let Some(out) = stdout.as_mut() {
+            let _ = out.read_to_end(&mut buf);
+        }
+        buf
+    });
+    let deadline = Instant::now() + limit;
+    loop {
+        match child.try_wait() {
+            Ok(Some(_)) => break,
+            Ok(None) if Instant::now() < deadline => {
+                std::thread::sleep(Duration::from_millis(20));
+            }
+            ended => {
+                let _ = child.kill();
+                let _ = child.wait();
+                return Err(match ended {
+                    Err(e) => e,
+                    Ok(_) => std::io::Error::new(
+                        std::io::ErrorKind::TimedOut,
+                        "the command did not end in time",
+                    ),
+                });
+            }
+        }
+    }
+    Ok(reader.join().unwrap_or_default())
+}
+
 /// `true` when `cmdline` runs on the profile `dirs` (one of its spellings).
 fn cmdline_uses_profile(cmdline: &str, dirs: &[String]) -> bool {
     let line = cmdline.replace('/', "\\").to_lowercase();
@@ -637,14 +678,16 @@ pub fn kill_profile_processes(profile_dir: &Path) -> crate::Result<usize> {
 fn list_processes() -> crate::Result<Vec<(u32, String)>> {
     let script = "Get-CimInstance Win32_Process -Filter \"Name='chrome.exe' OR Name='msedge.exe'\" \
                   | ForEach-Object { \"$($_.ProcessId)`t$($_.CommandLine)\" }";
-    let o = quiet_output(Command::new("powershell").args([
-        "-NoProfile",
-        "-NonInteractive",
-        "-Command",
-        script,
-    ]))
-    .output()?;
-    let text = String::from_utf8_lossy(&o.stdout);
+    let out = output_within(
+        quiet_output(Command::new("powershell").args([
+            "-NoProfile",
+            "-NonInteractive",
+            "-Command",
+            script,
+        ])),
+        LIST_PROCESSES_LIMIT,
+    )?;
+    let text = String::from_utf8_lossy(&out);
     Ok(text
         .lines()
         .filter_map(|l| {
@@ -671,8 +714,11 @@ pub fn parse_ps_args(text: &str) -> Vec<(u32, String)> {
 
 #[cfg(not(windows))]
 fn list_processes() -> crate::Result<Vec<(u32, String)>> {
-    let o = quiet_output(Command::new("ps").args(PS_ARGS)).output()?;
-    Ok(parse_ps_args(&String::from_utf8_lossy(&o.stdout)))
+    let out = output_within(
+        quiet_output(Command::new("ps").args(PS_ARGS)),
+        LIST_PROCESSES_LIMIT,
+    )?;
+    Ok(parse_ps_args(&String::from_utf8_lossy(&out)))
 }
 
 fn kill_tree_blocking(pid: u32) {
@@ -713,6 +759,43 @@ async fn pid_alive(pid: u32) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// A stand-in command: prints `hi`, or sleeps for 30 seconds.
+    fn stand_in(sleeps: bool) -> Command {
+        #[cfg(windows)]
+        {
+            let mut c = Command::new("powershell");
+            c.args(["-NoProfile", "-NonInteractive", "-Command"]);
+            c.arg(if sleeps { "Start-Sleep 30" } else { "'hi'" });
+            c
+        }
+        #[cfg(not(windows))]
+        {
+            let mut c = Command::new("sh");
+            c.args(["-c", if sleeps { "sleep 30" } else { "echo hi" }]);
+            c
+        }
+    }
+
+    #[test]
+    fn a_command_that_ends_gives_its_output() {
+        let out =
+            output_within(quiet_output(&mut stand_in(false)), Duration::from_secs(60)).unwrap();
+        assert_eq!(String::from_utf8_lossy(&out).trim(), "hi");
+    }
+
+    #[test]
+    fn a_command_that_hangs_is_killed_at_the_limit() {
+        let started = Instant::now();
+        let err = output_within(
+            quiet_output(&mut stand_in(true)),
+            Duration::from_millis(1500),
+        )
+        .unwrap_err();
+        assert_eq!(err.kind(), std::io::ErrorKind::TimedOut);
+        // Killed, not waited out.
+        assert!(started.elapsed() < Duration::from_secs(20));
+    }
 
     #[test]
     fn parses_devtools_port() {

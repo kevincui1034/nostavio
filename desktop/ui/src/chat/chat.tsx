@@ -10,6 +10,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { saveSettings } from "../host/actions";
 import { loadAgentPerms, loadAgents } from "../host/actions-chat";
 import type { TextSize } from "../host/gen";
+import { noticeFailure } from "../host/notice";
 import { getState, useChats, useConn, useSettings, useStatus } from "../host/store";
 import { useNow } from "../host/time";
 import { navigate } from "../shell/router";
@@ -40,7 +41,7 @@ export function ChatView({ chatId }: ChatViewProps) {
   const setSize = useCallback((next: TextSize) => {
     storeSize(next);
     const s = getState().settings;
-    if (s.status === "ready" && s.value.chat) void saveSettings({ ...s.value, chat: { ...s.value.chat, textSize: next } }).catch(() => {});
+    if (s.status === "ready" && s.value.chat) void saveSettings({ ...s.value, chat: { ...s.value.chat, textSize: next } }).catch(noticeFailure("The text size is kept for this window only"));
   }, []);
 
   // The rail: the user's choice for this window, else a strip on a narrow window with a chat open.

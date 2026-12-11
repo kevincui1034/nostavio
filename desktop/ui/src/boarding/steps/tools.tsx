@@ -8,7 +8,8 @@
 
 import { useState } from "react";
 import { AGENT_INSTALL } from "../../chat/agents.logic";
-import { LONG, openUrl, refreshStatus, setupChrome } from "../../host/actions";
+import { LONG, refreshStatus, setupChrome } from "../../host/actions";
+import { openLink } from "../../host/links";
 import { refreshAgents } from "../../host/actions-chat";
 import { useLong } from "../../host/store";
 import { asHostError } from "../../host/transport";
@@ -116,7 +117,7 @@ export function ToolsFace({ b }: { b: Boarding }) {
                   {claude.installing ? "Watch the installer" : `Install ${automationAgentName("claude")}`}
                   <Icon name={claude.installing || claude.offer.kind === "run" ? "terminal" : "arrowUpRight"} size={14} />
                 </button>
-                <button type="button" className={styles.act} onClick={() => void openUrl(AGENT_INSTALL.codex).catch(() => {})}>
+                <button type="button" className={styles.act} onClick={() => void openLink(AGENT_INSTALL.codex)}>
                   Install {automationAgentName("codex")}
                   <Icon name="arrowUpRight" size={14} />
                 </button>
@@ -148,7 +149,7 @@ export function ToolsFace({ b }: { b: Boarding }) {
         {!chromeReady && (
           <div className={styles.acts}>
             {!chromeFound ? (
-              <button type="button" className={styles.act} data-first={(!firstAgent) || undefined} onClick={() => void openUrl(CHROME).catch(() => {})}>
+              <button type="button" className={styles.act} data-first={(!firstAgent) || undefined} onClick={() => void openLink(CHROME)}>
                 Install
                 <Icon name="arrowUpRight" size={14} />
               </button>

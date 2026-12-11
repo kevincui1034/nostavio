@@ -1,0 +1,67 @@
+/* The window's notice: bottom left of the main window, above every view, not modal. */
+
+.notice {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 45;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  width: max-content;
+  max-width: min(440px, calc(100vw - 48px));
+  padding: 0.7rem 0.6rem 0.7rem 1rem;
+  border: 1px solid var(--glass-border);
+  border-left: 2px solid var(--ink);
+  border-radius: 12px;
+  background: var(--glass);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  box-shadow: var(--shadow-card);
+  color: var(--ink);
+  animation: rise 220ms var(--ease-out) both;
+}
+
+/* Over the chat, clear of the composer. */
+.notice[data-on-view="chat"] {
+  bottom: 150px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.text {
+  margin: 0;
+  padding-top: 0.15rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.close:hover {
+  background: rgba(21, 45, 59, 0.06);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    animation: none;
+  }
+}

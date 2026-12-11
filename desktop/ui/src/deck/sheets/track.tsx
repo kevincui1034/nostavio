@@ -40,6 +40,7 @@ import {
   shortDay,
   type NodeState,
 } from "./track.logic";
+import { clearUnsent, keepUnsent, unsentFor } from "./unsent-notes";
 import styles from "./track.module.css";
 
 /** Notes save this long after the last key. */
@@ -61,6 +62,9 @@ function useMark() {
   }, []);
   return [mark, set] as const;
 }
+
+/** The notes field's line for text an earlier visit could not save (`. Kept here.` follows). */
+const NOT_SAVED_BEFORE = "These notes were not saved last time";
 
 const reasonOf = (e: unknown) => asHostError(e).message.replace(/\.$/, "");
 
@@ -389,16 +393,20 @@ function FollowUpRow({ appId, day: value }: { appId: string; day: string | null 
 /**
  * Saves on a pause and on blur. The typed text is the truth until the host has it: a failed
  * save keeps it (and says so), and a newer value from the host only replaces it when nothing is
- * waiting to be saved.
+ * waiting to be saved. Text whose save never went through (the sheet was left, or the window
+ * closed, while it was failing) is kept by unsent-notes.ts: it comes back here as the unsaved
+ * draft and is sent again.
  */
 function Notes({ appId, notes }: { appId: string; notes: string }) {
-  const [draft, setDraft] = useState(notes);
-  const [dirty, setDirty] = useState(false);
+  // What an earlier visit typed and the host never got (null: nothing).
+  const [restored] = useState(() => unsentFor(appId, notes));
+  const [draft, setDraft] = useState(restored ?? notes);
+  const [dirty, setDirty] = useState(restored !== null);
   const [seen, setSeen] = useState(notes);
   const [mark, setMark] = useMark();
-  const [failed, setFailed] = useState<string | null>(null);
+  const [failed, setFailed] = useState<string | null>(restored !== null ? NOT_SAVED_BEFORE : null);
   const timer = useRef<number | undefined>(undefined);
-  const pending = useRef<string | null>(null);
+  const pending = useRef<string | null>(restored);
   const seq = useRef(0);
   const id = useId();
 
@@ -416,6 +424,7 @@ function Notes({ appId, notes }: { appId: string; notes: string }) {
       setMark({ state: "saving" });
       setTracking(appId, { kind: "notes", text }).then(
         () => {
+          clearUnsent(appId, text);
           if (n !== seq.current) return;
           // Keys typed since this save keep the field the user's until they are saved too.
           if (pending.current === null) setDirty(false);
@@ -423,6 +432,8 @@ function Notes({ appId, notes }: { appId: string; notes: string }) {
           setMark({ state: "saved" });
         },
         (e) => {
+          // Kept past this sheet too, until a save goes through.
+          keepUnsent(appId, text);
           if (n !== seq.current) return;
           // The text stays in the field; the next pause, blur or leaving tries again.
           if (pending.current === null) pending.current = text;
@@ -435,11 +446,26 @@ function Notes({ appId, notes }: { appId: string; notes: string }) {
     [appId, setMark],
   );
 
-  // Leaving the sheet or the application: what was typed is still sent.
+  // Text brought back from an earlier visit is sent again at once (once).
+  const resent = useRef(false);
+  useEffect(() => {
+    if (restored === null || resent.current) return;
+    resent.current = true;
+    save(restored);
+  }, [restored, save]);
+
+  // Leaving the sheet or the application: what was typed is still sent. Nobody is here to see
+  // that save fail, so the text is kept first and forgotten only when the host has it.
   useEffect(
     () => () => {
       window.clearTimeout(timer.current);
-      if (pending.current !== null) void setTracking(appId, { kind: "notes", text: pending.current }).catch(() => {});
+      const text = pending.current;
+      if (text === null) return;
+      keepUnsent(appId, text);
+      void setTracking(appId, { kind: "notes", text }).then(
+        () => clearUnsent(appId, text),
+        () => {},
+      );
     },
     [appId],
   );

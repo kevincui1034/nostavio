@@ -9,7 +9,8 @@
 // Advanced (a model override), the rest is Basic.
 
 import { useEffect, useRef, useState } from "react";
-import { openUrl, saveSettings } from "../host/actions";
+import { saveSettings } from "../host/actions";
+import { openLink } from "../host/links";
 import { refreshAgents, useAgents } from "../host/actions-chat";
 import type { AgentInfo, Capability, ChatSettings } from "../host/gen";
 import { useConn, useSettings } from "../host/store";
@@ -128,7 +129,7 @@ export function AgentsSection() {
                 </li>
               ) : (
                 <li key={k}>
-                  <button type="button" className={styles.install} onClick={() => void openUrl(AGENT_INSTALL[k]).catch(() => {})}>
+                  <button type="button" className={styles.install} onClick={() => void openLink(AGENT_INSTALL[k])}>
                     {AGENT_NAME[k]}
                     <Icon name="arrowUpRight" size={12} />
                   </button>

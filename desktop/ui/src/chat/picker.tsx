@@ -11,9 +11,11 @@
 // Esc or a click outside closes it; focus stays inside while open and returns to what opened it.
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import { pickFile, openUrl, saveSettings } from "../host/actions";
+import { pickFile, saveSettings } from "../host/actions";
+import { openLink } from "../host/links";
 import { newChat, refreshAgents, setChatAgent, useAgentPerms, useAgents } from "../host/actions-chat";
 import type { AgentInfo, AgentKind, Chat } from "../host/gen";
+import { noticeFailure } from "../host/notice";
 import { getState, useConn, useSettings } from "../host/store";
 import { asHostError } from "../host/transport";
 import { startSignIn, useClaudeInstall } from "../setup/agent-setup";
@@ -177,7 +179,7 @@ export function Picker({ mode, chats, onClose }: { mode: PickerMode; chats: read
         const chat = await newChat(final.cwd!, final.agent!, final.model);
         remembered = rememberPick(remembered, final);
         const s = getState().settings;
-        if (s.status === "ready") void saveSettings({ ...s.value, chat: settingsAfterStart(s.value.chat, final) }).catch(() => {});
+        if (s.status === "ready") void saveSettings({ ...s.value, chat: settingsAfterStart(s.value.chat, final) }).catch(noticeFailure("This choice was not remembered for the next chat"));
         navigate({ view: "chat", chatId: chat.id });
         requestAnimationFrame(() => document.querySelector<HTMLTextAreaElement>(`[data-chat-composer="${CSS.escape(chat.id)}"]`)?.focus());
       }
@@ -262,7 +264,7 @@ export function Picker({ mode, chats, onClose }: { mode: PickerMode; chats: read
                   </li>
                 ) : (
                   <li key={k}>
-                    <button type="button" className={styles.install} onClick={() => void openUrl(AGENT_INSTALL[k]).catch(() => {})}>
+                    <button type="button" className={styles.install} onClick={() => void openLink(AGENT_INSTALL[k])}>
                       {AGENT_NAME[k]}
                       <Icon name="arrowUpRight" size={12} />
                     </button>
@@ -417,7 +419,7 @@ function AgentRow({ uid, agent: a, checked, preset, onPick, onSignIn }: { uid: s
         <p className={styles.agentNote}>
           {a.note}
           {a.kind === "gemini" && a.note && (
-            <button type="button" className={styles.noteLink} onClick={() => void openUrl(GEMINI_TERMS).catch(() => {})}>
+            <button type="button" className={styles.noteLink} onClick={() => void openLink(GEMINI_TERMS)}>
               Read the terms
               <Icon name="arrowUpRight" size={11} />
             </button>

@@ -1,5 +1,5 @@
 // In-app updates as the page sees them: this window's own installation, whatever host it shows.
-// The shell owns the state (nv-shell `updates.rs`: four commands and `update://state`); this
+// The shell owns the state (nv-shell `updates.rs`: five commands and `update://state`); this
 // module holds the latest view for the page, runs the timed checks (about 10 s after start,
 // then every 6 hours), starts the background download when `Automatic updates` is on, and keeps
 // `Later` for the session, and the bottom-right card's session (which version it came up for,
@@ -48,6 +48,8 @@ export interface UpdateDriver {
    * `acknowledgedWaiting`: the user pressed `Update anyway` (covers those waiting now).
    */
   download(install: boolean, acknowledgedWaiting?: boolean): Promise<UpdateView>;
+  /** Stops a running download: the update is offered again and nothing is installed. */
+  cancel(): Promise<UpdateView>;
   /**
    * Rejects (a `HostError`) while an application runs on this PC's host, or while one waits on
    * the user there and `acknowledgedWaiting` is not true (`data.waiting` names them).
@@ -269,6 +271,19 @@ export async function retryUpdate(): Promise<void> {
     put(await driver.download(lastInstall, lastInstall && lastAck));
   } else {
     await checkForUpdates();
+  }
+}
+
+/**
+ * `Cancel` while downloading: the shell stops the download and offers the update again. With
+ * `Automatic updates` on it does not start again by itself for this version.
+ */
+export async function cancelUpdate(): Promise<void> {
+  if (!driver || state.view?.state !== "downloading") return;
+  try {
+    put(await driver.cancel());
+  } catch {
+    // The shell's next event says where the download is.
   }
 }
 

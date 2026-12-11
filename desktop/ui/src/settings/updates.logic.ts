@@ -61,13 +61,15 @@ export function runningSentence(n: number): string {
 /* The status row                                                      */
 /* ------------------------------------------------------------------ */
 
-export type UpdateAction = "check" | "download" | "install" | "later" | "retry" | "anyway";
+export type UpdateAction = "check" | "download" | "cancel" | "install" | "later" | "retry" | "anyway";
 
 export type ActionButton = { id: UpdateAction; label: string; disabled: boolean };
 
 /** The warning's two answers: go ahead (the shell is told the user agreed), or not now. */
 const ANYWAY: ActionButton = { id: "anyway", label: "Update anyway", disabled: false };
 const NOT_NOW: ActionButton = { id: "later", label: "Later", disabled: false };
+/** While downloading: stop it (the update is offered again, nothing is installed). */
+const CANCEL: ActionButton = { id: "cancel", label: "Cancel", disabled: false };
 
 export type UpdateDisplay = {
   /** Plain words: `Up to date`, `0.3.2 is available`, `Downloading 42%`. */
@@ -158,6 +160,7 @@ export function display({ view, running, dismissed, installError, now, warning =
         // Before the first bytes the size is not known yet: just `Downloading`.
         mono: pct === null && view.received > 0 ? megabytes(view.received) : null,
         progress: pct === null ? null : pct / 100,
+        buttons: [CANCEL],
         offer: view.offer,
       };
     }
@@ -327,7 +330,7 @@ export type CardDisplay = {
   status: string | null;
   progress: number | null;
   primary: ActionButton | null;
-  /** Beside the primary button while the warning shows: `Later`. */
+  /** Beside the primary button while the warning shows: `Later`. While downloading: `Cancel`. */
   secondary: ActionButton | null;
   blocked: string | null;
   tone: "quiet" | "offer" | "fail";
@@ -346,7 +349,7 @@ export function cardDisplay(view: UpdateView, offer: Offer, running: number, ins
   switch (view.state) {
     case "downloading": {
       const pct = percentOf(view.received, view.total);
-      return { ...base, title: available, status: pct === null ? "Downloading" : `Downloading ${pct}%`, progress: pct === null ? null : pct / 100 };
+      return { ...base, title: available, status: pct === null ? "Downloading" : `Downloading ${pct}%`, progress: pct === null ? null : pct / 100, secondary: CANCEL };
     }
     case "ready":
       return {

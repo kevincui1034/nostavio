@@ -77,6 +77,10 @@ fn a_device_imports_only_files_it_uploads() {
         code(&device(), "import.find_projects", &json!({})),
         Some(ErrorCode::Forbidden)
     );
+    assert_eq!(
+        code(&device(), "import.stop_find", &json!({})),
+        Some(ErrorCode::Forbidden)
+    );
     for (m, p) in [
         ("import.github", json!({ "user": "juno-marsh" })),
         ("import.review", json!({ "batches": [] })),
@@ -275,6 +279,8 @@ async fn every_round5_method_reaches_its_stub() {
         ("import.review", json!({ "batches": [] })),
         ("import.apply", json!({ "review": {} })),
         ("import.find_projects", json!({})),
+        // Nothing is scanning by now: stopping is then nothing at all.
+        ("import.stop_find", json!({})),
         ("import.github", json!({ "user": "juno-marsh" })),
         ("import.draft_bullets", json!({ "noteIds": [] })),
         ("history.list", json!({})),

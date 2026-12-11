@@ -239,6 +239,11 @@ export function mockUpdates(): UpdateDriver {
       }, 150);
       return v;
     },
+    async cancel() {
+      if (phase.state !== "downloading") return view();
+      window.clearInterval(timer);
+      return emit({ state: "available", offer: phase.offer });
+    },
     install: (acknowledgedWaiting) => install(acknowledgedWaiting === true),
     onState(fn) {
       listeners.add(fn);

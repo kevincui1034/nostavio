@@ -9,6 +9,7 @@ import { getInterrupted, resetInterrupted } from "./interrupted";
 import { setState } from "./store";
 import { HostError } from "./transport";
 import {
+  cancelUpdate,
   __setUpdatesForTest,
   checkForUpdates,
   closeUpdateCard,
@@ -32,6 +33,7 @@ function fake(answers: Partial<Record<"check" | "download" | "install", () => Pr
     state: async () => v({ state: "idle" }),
     check: () => (calls.push("check"), answers.check?.() ?? Promise.resolve(v({ state: "upToDate" }))),
     download: (install, ack) => (calls.push(`download:${install}${ack ? ":ack" : ""}`), answers.download?.() ?? Promise.resolve(v({ state: "downloading", offer, received: 0, total: 10 }))),
+    cancel: () => (calls.push("cancel"), Promise.resolve(v({ state: "available", offer }))),
     install: (ack) => (calls.push(`install${ack ? ":ack" : ""}`), answers.install?.() ?? Promise.resolve(v({ state: "installing", offer }))),
     onState: () => () => {},
   };
@@ -221,6 +223,24 @@ describe("the update store", () => {
     // A check that finds nothing newer: the warning has nothing left to ask about.
     await checkForUpdates();
     expect(getUpdates().warning).toBeNull();
+  });
+
+  it("Cancel stops a download, offers the update again, and automatic updates do not restart it", async () => {
+    const { d, calls } = fake({ check: async () => v({ state: "available", offer }) });
+    __setUpdatesForTest(d, { automatic: true });
+    await checkForUpdates();
+    // Automatic updates started the download by themselves.
+    await Promise.resolve();
+    expect(calls).toEqual(["check", "download:false"]);
+    expect(getUpdates().view?.state).toBe("downloading");
+    await cancelUpdate();
+    expect(getUpdates().view?.state).toBe("available");
+    await Promise.resolve();
+    expect(calls).toEqual(["check", "download:false", "cancel"]);
+
+    // Outside a download there is nothing to cancel.
+    await cancelUpdate();
+    expect(calls).toEqual(["check", "download:false", "cancel"]);
   });
 
   it("never checks during a download, an install, or in a copy that is not installed", async () => {

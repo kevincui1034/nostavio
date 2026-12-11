@@ -4,7 +4,7 @@
 // rows, so it also fits first run's pass.
 
 import { AGENT_INSTALL } from "../chat/agents.logic";
-import { openUrl } from "../host/actions";
+import { openLink } from "../host/links";
 import { Icon, cx } from "../theme/parts";
 import { INSTALL_NEEDS, INSTALL_SOURCE } from "./agent-setup.logic";
 import styles from "./install-note.module.css";
@@ -14,7 +14,7 @@ export function InstallNote({ command, className }: { command: string; className
     <div className={cx(styles.note, className)} data-install-note="">
       <p className={styles.top}>
         <span className={styles.words}>RUNS {INSTALL_SOURCE}:</span>
-        <button type="button" className={styles.link} onClick={() => void openUrl(AGENT_INSTALL.claude).catch(() => {})}>
+        <button type="button" className={styles.link} onClick={() => void openLink(AGENT_INSTALL.claude)}>
           Instructions
           <Icon name="arrowUpRight" size={11} />
         </button>

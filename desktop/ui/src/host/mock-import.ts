@@ -74,12 +74,15 @@ type Methods =
   | "import.review"
   | "import.apply"
   | "import.find_projects"
+  | "import.stop_find"
   | "import.github"
   | "import.draft_bullets"
   | "history.list"
   | "history.remove";
 
 const later = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+/** Ends the running `import.find_projects` early (`import.stop_find`); null: none is running. */
+let stopFind: (() => void) | null = null;
 
 const bullet = (text: string, file: string) => ({ text, origin: { kind: "resume" as const, file } });
 
@@ -808,8 +811,29 @@ export function handlers(ctx: MockCtx): MockHandlers<Methods> {
     },
     "import.find_projects": async () => {
       if (remote()) throw new HostError("forbidden", "import.find_projects is only available on the host PC");
-      await later(reads.includes("slow") ? 8000 : 2000);
-      return projectsBatch(ctx, Number(ctx.flag("projects") ?? 0) || 0);
+      // As the host: `import.stop_find` ends the scan early with what it found so far.
+      const stopped = await Promise.race([later(reads.includes("slow") ? 8000 : 2000).then(() => false), new Promise<boolean>((r) => (stopFind = () => r(true)))]);
+      stopFind = null;
+      const batch = projectsBatch(ctx, Number(ctx.flag("projects") ?? 0) || 0);
+      if (!stopped) return batch;
+      const kept = batch.entries.slice(0, 1);
+      const left = batch.entries.length - kept.length;
+      return {
+        ...batch,
+        entries: kept,
+        skills: batch.skills.filter((s) => s.seenIn.some((name) => kept.some((e) => e.name === name))),
+        notImported: [
+          ...batch.notImported,
+          { what: "the rest of the scan", why: "stopped when you pressed Stop; C:\\Users\\demo\\Documents and what follows were not looked at" },
+          ...(left > 0 ? [{ what: left === 1 ? "1 project that was found" : `${left} projects that were found`, why: "not read: the scan stopped when you pressed Stop" }] : []),
+        ],
+        reader: { ...batch.reader, score: Math.min(batch.reader.score, 70) },
+      };
+    },
+    "import.stop_find": () => {
+      if (remote()) throw new HostError("forbidden", "import.stop_find is only available on the host PC");
+      stopFind?.();
+      return {};
     },
     "import.github": async ({ user, private: includePrivate }) => {
       await later(1500);

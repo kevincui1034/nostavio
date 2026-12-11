@@ -802,6 +802,7 @@ mod bridge_coverage {
         "import.review",
         "import.apply",
         "import.find_projects",
+        "import.stop_find",
         "import.github",
         "import.draft_bullets",
         "history.list",

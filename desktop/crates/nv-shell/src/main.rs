@@ -257,6 +257,7 @@ fn main() -> anyhow::Result<()> {
             commands::update_state,
             commands::update_check,
             commands::update_download,
+            commands::update_cancel,
             commands::update_install,
         ])
         .setup(move |app| {

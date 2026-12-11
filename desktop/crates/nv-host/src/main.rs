@@ -181,30 +181,93 @@ fn sandbox_agent(args: &Args) -> Option<nv_core::AgentKind> {
 /// Rotate the log file at this size.
 const LOG_ROTATE_BYTES: u64 = 10 << 20;
 
+/// The log file: `host.log`, moved to `host.log.1` (replacing the last one) when it passes the
+/// limit, at start and while the host runs. A host left running for weeks therefore keeps at
+/// most two files of that size.
+#[derive(Default)]
+struct LogFile {
+    file: Option<File>,
+    path: Option<PathBuf>,
+    /// Bytes in the file now.
+    written: u64,
+}
+
+impl LogFile {
+    /// Open (or go on with) `host.log` in `logs`, rotating first when it is over `limit`.
+    fn open(logs: &Path, limit: u64) -> std::io::Result<LogFile> {
+        let path = logs.join("host.log");
+        let mut log = LogFile {
+            file: None,
+            written: std::fs::metadata(&path).map(|m| m.len()).unwrap_or(0),
+            path: Some(path),
+        };
+        if log.written > limit {
+            log.rotate();
+        }
+        log.reopen()?;
+        Ok(log)
+    }
+
+    fn reopen(&mut self) -> std::io::Result<()> {
+        if let Some(path) = &self.path {
+            self.file = Some(OpenOptions::new().create(true).append(true).open(path)?);
+        }
+        Ok(())
+    }
+
+    /// Move the file aside. It is closed first (Windows does not rename an open file); if the
+    /// move fails the same file is gone on with, and the next write tries again.
+    fn rotate(&mut self) {
+        let Some(path) = self.path.clone() else {
+            return;
+        };
+        self.file = None;
+        if std::fs::rename(&path, path.with_extension("log.1")).is_ok() {
+            self.written = 0;
+        }
+    }
+
+    /// Never logs (this is the log's own writer); a failure only loses the line.
+    fn write(&mut self, buf: &[u8], limit: u64) {
+        if self.path.is_none() {
+            return;
+        }
+        if self.written > limit {
+            self.rotate();
+        }
+        if self.file.is_none() && self.reopen().is_err() {
+            return;
+        }
+        if let Some(f) = self.file.as_mut()
+            && f.write_all(buf).is_ok()
+        {
+            self.written += buf.len() as u64;
+        }
+    }
+}
+
 /// Log output: stderr always, plus the log file once it is attached.
 #[derive(Clone, Default)]
 struct Sink {
-    file: Arc<Mutex<Option<File>>>,
+    file: Arc<Mutex<LogFile>>,
 }
 
 struct SinkWriter {
-    file: Arc<Mutex<Option<File>>>,
+    file: Arc<Mutex<LogFile>>,
 }
 
 impl Write for SinkWriter {
     fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
         let _ = std::io::stderr().write_all(buf);
-        if let Ok(mut f) = self.file.lock()
-            && let Some(f) = f.as_mut()
-        {
-            let _ = f.write_all(buf);
+        if let Ok(mut f) = self.file.lock() {
+            f.write(buf, LOG_ROTATE_BYTES);
         }
         Ok(buf.len())
     }
 
     fn flush(&mut self) -> std::io::Result<()> {
         if let Ok(mut f) = self.file.lock()
-            && let Some(f) = f.as_mut()
+            && let Some(f) = f.file.as_mut()
         {
             let _ = f.flush();
         }
@@ -223,14 +286,10 @@ impl<'a> tracing_subscriber::fmt::MakeWriter<'a> for Sink {
 
 impl Sink {
     fn attach(&self, logs: &Path) {
-        let path = logs.join("host.log");
-        if std::fs::metadata(&path).is_ok_and(|m| m.len() > LOG_ROTATE_BYTES) {
-            let _ = std::fs::rename(&path, logs.join("host.log.1"));
-        }
-        match OpenOptions::new().create(true).append(true).open(&path) {
-            Ok(f) => {
+        match LogFile::open(logs, LOG_ROTATE_BYTES) {
+            Ok(log) => {
                 if let Ok(mut slot) = self.file.lock() {
-                    *slot = Some(f);
+                    *slot = log;
                 }
             }
             Err(e) => tracing::warn!("cannot open the log file: {}", e.kind()),
@@ -387,4 +446,57 @@ fn main() -> anyhow::Result<()> {
         host.shutdown().await;
         anyhow::Ok(())
     })
+}
+
+#[cfg(test)]
+mod log_tests {
+    use super::*;
+
+    fn size(p: &Path) -> u64 {
+        std::fs::metadata(p).map(|m| m.len()).unwrap_or(0)
+    }
+
+    #[test]
+    fn the_log_rotates_while_the_host_runs() {
+        let dir = tempfile::tempdir().unwrap();
+        let (now, old) = (dir.path().join("host.log"), dir.path().join("host.log.1"));
+        let mut log = LogFile::open(dir.path(), 100).unwrap();
+        let line = [b'x'; 60];
+
+        log.write(&line, 100);
+        log.write(&line, 100);
+        // Over the limit now; the next line starts a new file.
+        assert_eq!((size(&now), old.exists()), (120, false));
+        log.write(&line, 100);
+        assert_eq!((size(&now), size(&old)), (60, 120));
+
+        // The next rotation replaces the last one: never more than two files.
+        log.write(&line, 100);
+        log.write(&line, 100);
+        assert_eq!((size(&now), size(&old)), (60, 120));
+        assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 2);
+    }
+
+    #[test]
+    fn a_large_log_is_rotated_at_start_and_a_small_one_is_gone_on_with() {
+        let dir = tempfile::tempdir().unwrap();
+        let (now, old) = (dir.path().join("host.log"), dir.path().join("host.log.1"));
+        std::fs::write(&now, [b'x'; 50]).unwrap();
+        let mut log = LogFile::open(dir.path(), 100).unwrap();
+        log.write(b"more", 100);
+        assert_eq!((size(&now), old.exists()), (54, false));
+        drop(log);
+
+        std::fs::write(&now, [b'x'; 150]).unwrap();
+        let mut log = LogFile::open(dir.path(), 100).unwrap();
+        log.write(b"new", 100);
+        assert_eq!((size(&now), size(&old)), (3, 150));
+    }
+
+    #[test]
+    fn a_sink_with_no_file_attached_writes_nothing() {
+        let mut log = LogFile::default();
+        log.write(b"early line", 100);
+        assert!(log.file.is_none());
+    }
 }

@@ -59,6 +59,14 @@ export function findProjectsNow(): Promise<ImportBatch> {
   return t().call("import.find_projects", {});
 }
 
+/**
+ * `Stop` on that row: the host's scan stops between folders and answers `findProjectsNow` with
+ * what it found so far (and says what it left out).
+ */
+export async function stopFindProjects(): Promise<void> {
+  await t().call("import.stop_find", {});
+}
+
 /** A GitHub user's repositories for the import screen's row (its own progress). */
 export function readGithubNow(user: string, includePrivate = false): Promise<ImportBatch> {
   return t().call("import.github", { user, private: includePrivate });

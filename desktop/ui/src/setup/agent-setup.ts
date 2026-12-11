@@ -9,7 +9,8 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { AGENT_INSTALL, AGENT_NAME, SIGN_IN_COMMAND } from "../chat/agents.logic";
-import { installClaude, openTerminal, openUrl, signInClaude, termInput } from "../host/actions";
+import { installClaude, openTerminal, signInClaude, termInput } from "../host/actions";
+import { openLink } from "../host/links";
 import type { AgentKind } from "../host/gen";
 import { onHostEvent, useConn, useStatus } from "../host/store";
 import { asHostError } from "../host/transport";
@@ -130,7 +131,7 @@ export function useClaudeInstall(from: Route, leave?: () => void): {
       return;
     }
     if (offer.kind !== "run") {
-      void openUrl(AGENT_INSTALL.claude).catch(() => {});
+      void openLink(AGENT_INSTALL.claude);
       return;
     }
     setBusy(true);

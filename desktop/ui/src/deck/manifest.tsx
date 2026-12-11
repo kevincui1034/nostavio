@@ -30,6 +30,7 @@ import { clock, day, nowMs, useNow } from "../host/time";
 import { useInterruptedMarks } from "../host/interrupted-marks";
 import { MARK_TAG } from "../settings/interrupted.logic";
 import { CHECK_LABEL, Icon, ProgressGlyph, STAGE_LABEL, STATUS_LABEL, Tag, cx } from "../theme/parts";
+import { messageMs } from "../theme/marks";
 import type { BatchProps, LaunchResult, ManifestProps } from "./contracts";
 import { FlightHost, launchFlights, reducedMotion } from "./launch-flight";
 import { batchIds, toggleTick } from "./manifest-batch";
@@ -48,9 +49,6 @@ const CELLS: { status: Status; label: string; count: (t: Tally) => number }[] = 
   { status: "submitted", label: "SENT", count: (t) => t.submitted },
 ];
 
-const MESSAGE_MS = 2400;
-/** A list of refused links stays long enough to be read (and while it is hovered). */
-const DETAIL_MS = 7000;
 
 type Message = { text: string; details?: RejectedLink[] };
 
@@ -445,7 +443,13 @@ export function Manifest({
   const say = (next: Message | null) => {
     window.clearTimeout(timerRef.current);
     setMessage(next);
-    if (next) hideIn(next.details?.length ? DETAIL_MS : MESSAGE_MS);
+    if (next) stayFor(next);
+  };
+
+  /** Start (again) the time `m` stays; refused links stay until replaced or the field is edited. */
+  const stayFor = (m: Message) => {
+    const ms = messageMs(m);
+    if (ms !== null) hideIn(ms);
   };
 
   const shake = () => {
@@ -678,7 +682,11 @@ export function Manifest({
                 inputMode="url"
                 enterKeyHint="go"
                 value={value}
-                onChange={(event) => setValue(event.target.value)}
+                onChange={(event) => {
+                  setValue(event.target.value);
+                  // The refused links are being fixed: their message has done its work.
+                  if (message?.details?.length) say(null);
+                }}
                 onPaste={onPaste}
                 placeholder="Paste a job link"
                 aria-label="Job link, or several"
@@ -700,11 +708,11 @@ export function Manifest({
             role="status"
             data-on={message ? "" : undefined}
             data-details={message?.details?.length ? "" : undefined}
-            onPointerEnter={() => message?.details && window.clearTimeout(timerRef.current)}
-            onPointerLeave={() => message?.details && hideIn(MESSAGE_MS)}
+            onPointerEnter={() => window.clearTimeout(timerRef.current)}
+            onPointerLeave={() => message && stayFor(message)}
           >
             {message?.details?.length ? (
-              <span className={styles.why} tabIndex={0} aria-describedby={detailsId} onBlur={() => hideIn(MESSAGE_MS)} onFocus={() => window.clearTimeout(timerRef.current)}>
+              <span className={styles.why} tabIndex={0} aria-describedby={detailsId} onBlur={() => message && stayFor(message)} onFocus={() => window.clearTimeout(timerRef.current)}>
                 {message.text}
                 <span className={styles.whyMark} aria-hidden="true">
                   ?

@@ -20,6 +20,8 @@ import { useStatus } from "../host/store";
 import { SettingsView } from "../settings/settings";
 import { TerminalsView } from "../terminals/terminals";
 import { Backdrop } from "./backdrop";
+import { ErrorBoundary } from "./error-boundary";
+import { NoticeBar } from "./notice";
 import { navigate, type Route, type ViewName } from "./router";
 import { TopBar } from "./top-bar";
 import { UpdateCard } from "./update-card";
@@ -115,7 +117,10 @@ function ViewHost({ route }: { route: Route }) {
             inert={out}
             aria-hidden={out || undefined}
           >
-            {renderView(v.route)}
+            {/* A view that throws while drawing shows its own message; the rest of the window goes on. */}
+            <ErrorBoundary scope="view" view={v.key}>
+              {renderView(v.route)}
+            </ErrorBoundary>
           </div>
         );
       })}
@@ -156,6 +161,8 @@ export function Shell({ route }: { route: Route }) {
       </div>
       {/* This window's update, bottom right, over every view (not modal; update-card.tsx). */}
       <UpdateCard route={route} />
+      {/* Something went wrong where the page has no line of its own, bottom left (notice.tsx). */}
+      <NoticeBar view={route.view} />
     </div>
   );
 }
